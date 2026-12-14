@@ -42,7 +42,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 code,.mono{font-family:var(--mono)}
 .kw{color:var(--kw)}.str{color:var(--str)}.fn{color:var(--fn)}.cm{color:var(--cm)}
 .eb{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:13.5px;font-weight:500;color:var(--slate);margin-bottom:14px;padding:6px 12px;border-radius:10px;background:light-dark(rgba(255,255,255,.6),rgba(255,255,255,.06));border:1px solid var(--glb);max-width:100%;overflow:hidden;white-space:nowrap}
-.eb .pr{color:#e0a800;font-weight:700}
+.eb .pr{color:#e0a800;font-weight:700;margin-inline-end:6px;flex:none}
+@media(max-width:640px){.eb{display:flex;align-items:flex-start;white-space:normal;font-size:12px;line-height:1.5;width:100%}.eb code{overflow-wrap:anywhere}}
 .eb code::after{content:"▋";margin-inline-start:2px;color:#e0a800;animation:blink 1s steps(1) infinite}
 .eb.done code::after{content:""}
 @keyframes blink{50%{opacity:0}}
@@ -73,7 +74,9 @@ nav .links a::after{content:"";position:absolute;left:0;right:0;bottom:2px;heigh
 nav .links a:hover,nav .links a.on{color:var(--ink)}nav .links a:hover::after,nav .links a.on::after{transform:scaleX(1)}
 #bar{position:absolute;left:18px;bottom:-1px;height:3px;border-radius:3px;background:var(--y);width:0;max-width:calc(100% - 36px);box-shadow:0 0 12px rgba(255,216,74,.9)}
 .lsw{position:relative;z-index:6}
-#lbtn{min-height:42px;padding:0 14px}
+#lbtn{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:0 10px;border-radius:999px;background:transparent;border:1px solid var(--line);color:var(--mut);font-family:var(--mono);font-size:12.5px;font-weight:700;transition:color .2s,border-color .2s,background .2s}
+#lbtn:hover,#lbtn[aria-expanded=true]{color:var(--ink);border-color:var(--glb);background:light-dark(rgba(255,255,255,.5),rgba(255,255,255,.06))}
+#lbtn .fl{width:18px;height:12px;opacity:.9}
 .car{font-size:11px;transition:transform .25s}#lbtn[aria-expanded=true] .car{transform:rotate(180deg)}
 .fl{width:22px;height:15px;border-radius:3px;display:block;box-shadow:0 0 0 1px rgba(0,0,0,.18);overflow:hidden;flex:none}
 #lmenu{position:absolute;right:0;top:calc(100% + 10px);border-radius:18px;padding:6px;min-width:190px;animation:pop .25s cubic-bezier(.2,.8,.2,1.3)}
@@ -84,7 +87,7 @@ nav .links a:hover,nav .links a.on{color:var(--ink)}nav .links a:hover::after,na
 #lmenu button[aria-checked=true]{background:var(--y);color:#101418}
 @media(max-width:980px){nav .in2{row-gap:0;padding-top:6px}nav .links{order:3;flex-basis:100%;overflow-x:auto;scrollbar-width:none;gap:22px;margin:0 -10px 0 -20px;padding:0 20px 8px;-webkit-mask:linear-gradient(90deg,transparent,#000 16px,#000 calc(100% - 28px),transparent)}nav .links::-webkit-scrollbar{display:none}nav .links a{flex:none;white-space:nowrap}}
 </style>
-<nav><div class="in2 glass"><b>Mohammad Shafaee</b><span class="links"><a href="#danieli" data-i="nExp">Experience</a><a href="#builds" data-i="nBld">Builds</a><a href="#skills" data-i="nSk">Skills</a><a href="#certs" data-i="nCe">Certs</a><a href="#path" data-i="nPa">Path</a><a href="#more" data-i="nMo">More</a><a href="#contact" data-i="nCo">Contact</a></span><div class="lsw"><button id="lbtn" class="btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Language"><span id="lflag"></span><span id="lcode">EN</span><span class="car">▾</span></button><div id="lmenu" class="glass" role="menu" hidden></div></div><div id="bar"></div></div></nav>
+<nav><div class="in2 glass"><b>Mohammad Shafaee</b><span class="links"><a href="#danieli" data-i="nExp">Experience</a><a href="#builds" data-i="nBld">Builds</a><a href="#skills" data-i="nSk">Skills</a><a href="#certs" data-i="nCe">Certs</a><a href="#path" data-i="nPa">Path</a><a href="#more" data-i="nMo">More</a><a href="#contact" data-i="nCo">Contact</a></span><div class="lsw"><button id="lbtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Language"><span id="lflag"></span><span id="lcode">EN</span><span class="car">▾</span></button><div id="lmenu" class="glass" role="menu" hidden></div></div><div id="bar"></div></div></nav>
 
 <style>
 .hero{padding:64px 0 72px}

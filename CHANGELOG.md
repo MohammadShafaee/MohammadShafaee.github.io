@@ -8,3 +8,4 @@ Every version is saved as its own branch on GitHub, so any of them can be restor
 | v2 | `version-2` | Shorter result-focused copy, Python & PySpark, hard/soft skills with evidence, skill pop-up, swipeable/pinned builds, liquid-glass design, scroll effects, CV preview top / download bottom |
 | v3 | `version-3` | Eurodisplay AI voice agent (client project + CEO thank-you), Databricks World Tour photo, small H-Farm graduation photo, new Personal tab (restaurant work in Venice, camping) |
 | v4 | `version-4` | Coding vibe (SQL in the hero demo, code prompts on every section, data ticker, neural-network background, monospace numbers), builds reordered (Futsal, TikTok with autoplay demo, Eurodisplay, AI Study Agent), Tripstory and toolkit removed, consistent photo crops, green dot removed |
+| v5 | `version-5` | Mobile fix: code prompts wrap instead of being cut off; quieter language switcher |
