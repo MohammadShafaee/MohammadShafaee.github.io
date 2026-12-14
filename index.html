@@ -42,9 +42,21 @@ nav a{text-decoration:none;color:var(--mut);font-weight:600;font-size:15px;paddi
 nav a::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:2px;background:var(--y);transform:scaleX(0);transition:transform .25s}
 nav a:hover{color:var(--ink)}nav a:hover::after{transform:scaleX(1)}
 #bar{position:absolute;left:0;bottom:-1px;height:3px;background:var(--y);width:0}
-@media(max-width:700px){nav .links{display:none}}
+nav .links{display:flex;gap:20px}
+@media(max-width:980px){nav .links{display:none}}
+.lsw{position:relative}
+#lbtn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-weight:800;font-size:14px;transition:border-color .2s}
+#lbtn:hover,#lbtn[aria-expanded=true]{border-color:var(--ink)}
+.car{font-size:11px;transition:transform .25s}#lbtn[aria-expanded=true] .car{transform:rotate(180deg)}
+.fl{width:22px;height:15px;border-radius:3px;display:block;box-shadow:0 0 0 1px rgba(0,0,0,.18);overflow:hidden;flex:none}
+#lmenu{position:absolute;right:0;top:calc(100% + 8px);background:var(--bg);border:1.5px solid var(--ink);border-radius:14px;padding:6px;min-width:180px;box-shadow:6px 6px 0 var(--y);animation:pop .2s ease}
+#lmenu[hidden]{display:none}
+@keyframes pop{from{opacity:0;transform:translateY(-6px)}}
+#lmenu button{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:0 12px;border:0;border-radius:9px;background:none;color:var(--ink);font-weight:700;font-size:15px;text-align:start}
+#lmenu button:hover{background:var(--card)}
+#lmenu button[aria-checked=true]{background:var(--y);color:#101418}
 </style>
-<nav><div class="w"><b>Mohammad Shafaee</b><span class="links" style="display:flex;gap:20px"><a href="#danieli">Experience</a><a href="#builds">Builds</a><a href="#skills">Skills</a><a href="#certs">Certs</a><a href="#path">Path</a><a href="#more">More</a><a href="#contact">Contact</a></span></div><div id="bar"></div></nav>
+<nav><div class="w"><b>Mohammad Shafaee</b><span class="links"><a href="#danieli" data-i="nExp">Experience</a><a href="#builds" data-i="nBld">Builds</a><a href="#skills" data-i="nSk">Skills</a><a href="#certs" data-i="nCe">Certs</a><a href="#path" data-i="nPa">Path</a><a href="#more" data-i="nMo">More</a><a href="#contact" data-i="nCo">Contact</a></span><div class="lsw"><button id="lbtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Language"><span id="lflag"></span><span id="lcode">EN</span><span class="car">▾</span></button><div id="lmenu" role="menu" hidden></div></div></div><div id="bar"></div></nav>
 
 <style>
 .hero{padding:56px 0 64px}
@@ -88,23 +100,23 @@ nav a:hover{color:var(--ink)}nav a:hover::after{transform:scaleX(1)}
 </style>
 <header class="hero"><div class="w">
  <div class="rv">
-  <span class="tag">Business data analyst · BI & AI for analytics · Udine & Venice, Italy</span>
-  <h1>I turn industrial data into reports people trust, and AI agents they can ask.</h1>
-  <p>Business data analyst at a global steel-plant engineering group since January 2025. I own Power BI reporting end to end, keep the corporate reporting estate running, and build AI agents on Copilot and Databricks. Proficient across the Databricks and Microsoft Azure stack, from Spark and SQL pipelines to Power BI and Copilot Studio. Economics brain, software-engineering hands.</p>
-  <div class="tech"><span class="tl">Daily stack</span><span class="tp"><img src="logo-databricks-icon.png" alt="" width="119" height="128">Databricks</span><span class="tp"><img src="logo-azure.png" alt="" width="200" height="188">Azure</span><span class="tp"><img src="logo-powerbi.png" alt="" width="89" height="120">Power BI</span><span class="tp"><img src="logo-sap.png" alt="SAP" width="200" height="105" class="sap"></span></div>
-  <div class="cta"><a class="btn p" href="CV-Mohammad-Shafaee.pdf" download="CV Mohammad Shafaee.pdf">Download CV ↓</a><a class="btn" href="CV-Mohammad-Shafaee.pdf" target="_blank" rel="noopener">Preview CV</a><a class="btn" href="#contact">Get in touch</a></div>
+  <span class="tag" data-i="tag">Business data analyst · BI & AI for analytics · Udine & Venice, Italy</span>
+  <h1 data-i="h1">I turn industrial data into reports people trust, and AI agents they can ask.</h1>
+  <p data-i="hp">Business data analyst at a global steel-plant engineering group since January 2025. I own Power BI reporting end to end, keep the corporate reporting estate running, and build AI agents on Copilot and Databricks. Proficient across the Databricks and Microsoft Azure stack, from Spark and SQL pipelines to Power BI and Copilot Studio. Economics brain, software-engineering hands.</p>
+  <div class="tech"><span class="tl" data-i="stack">Daily stack</span><span class="tp"><img src="logo-databricks-icon.png" alt="" width="119" height="128">Databricks</span><span class="tp"><img src="logo-azure.png" alt="" width="200" height="188">Azure</span><span class="tp"><img src="logo-powerbi.png" alt="" width="89" height="120">Power BI</span><span class="tp"><img src="logo-sap.png" alt="SAP" width="200" height="105" class="sap"></span></div>
+  <div class="cta"><a class="btn p" href="CV-Mohammad-Shafaee.pdf" download="CV Mohammad Shafaee.pdf" data-i="dl">Download CV ↓</a><a class="btn" href="CV-Mohammad-Shafaee.pdf" target="_blank" rel="noopener" data-i="pv">Preview CV</a><a class="btn" href="#contact" data-i="touch">Get in touch</a></div>
   <div class="stats">
-   <div><strong data-n="50" data-s="+">50+</strong>corporate reports maintained</div>
-   <div><strong data-n="400" data-s="+">400+</strong>business tickets solved in 2025</div>
-   <div><strong data-n="5" data-s="+">5+</strong>AI agents built</div>
+   <div><strong data-n="50" data-s="+">50+</strong><span data-i="s1">corporate reports maintained</span></div>
+   <div><strong data-n="400" data-s="+">400+</strong><span data-i="s2">business tickets solved in 2025</span></div>
+   <div><strong data-n="5" data-s="+">5+</strong><span data-i="s3">AI agents built</span></div>
   </div>
  </div>
  <div class="ask rv">
   <div class="win" aria-label="Animated demo: a manager asks a data question in plain language and an AI agent answers with a chart">
-   <div class="wt"><i></i><i></i><i></i><span>Ask your data</span></div>
+   <div class="wt"><i></i><i></i><i></i><span data-i="askT">Ask your data</span></div>
    <div class="wb"><div class="q" id="q" aria-live="polite"></div><div class="a" id="a"></div></div>
   </div>
-  <small>What I build: plain-language questions in, governed answers out. Illustrative demo with sample data.</small>
+  <small data-i="askS">What I build: plain-language questions in, governed answers out. Illustrative demo with sample data.</small>
  </div>
 </div></header>
 
@@ -129,16 +141,16 @@ nav a:hover{color:var(--ink)}nav a:hover::after{transform:scaleX(1)}
 .note{margin:18px 0 0;font-size:14px;opacity:.65}
 </style>
 <section id="danieli"><div class="w">
- <div class="top rv"><div><span class="lg"><img src="logo-danieli.png" alt="Danieli logo" width="369" height="71"></span><h2>Danieli & C. Officine Meccaniche</h2><div class="role">Business Data Analyst · Udine · permanent contract</div></div><span class="when">Jan 2025 – present</span></div>
+ <div class="top rv"><div><span class="lg"><img src="logo-danieli.png" alt="Danieli logo" width="369" height="71"></span><h2>Danieli & C. Officine Meccaniche</h2><div class="role" data-i="role">Business Data Analyst · Udine · permanent contract</div></div><span class="when" data-i="when">Jan 2025 – present</span></div>
  <div class="nums">
-  <div class="rv"><strong data-n="10" data-s="+">10+</strong>Power BI reports I own, from data model to final design</div>
-  <div class="rv"><strong data-n="50" data-s="+">50+</strong>official corporate reports maintained in Power BI and SAP BO</div>
-  <div class="rv"><strong data-n="400" data-s="+">400+</strong>business-user tickets resolved in 2025</div>
-  <div class="rv"><strong data-n="5" data-s="+">5+</strong>AI agents built on Copilot and Databricks</div>
+  <div class="rv"><strong data-n="10" data-s="+">10+</strong><span data-i="n1">Power BI reports I own, from data model to final design</span></div>
+  <div class="rv"><strong data-n="50" data-s="+">50+</strong><span data-i="n2">official corporate reports maintained in Power BI and SAP BO</span></div>
+  <div class="rv"><strong data-n="400" data-s="+">400+</strong><span data-i="n3">business-user tickets resolved in 2025</span></div>
+  <div class="rv"><strong data-n="5" data-s="+">5+</strong><span data-i="n4">AI agents built on Copilot and Databricks</span></div>
  </div>
- <h3 class="sub rv">Results</h3>
+ <h3 class="sub rv" data-i="res">Results</h3>
  <div class="dl" id="dl"></div>
- <p class="note rv">Company work is summarised at a high level to respect confidentiality.</p>
+ <p class="note rv" data-i="note">Company work is summarised at a high level to respect confidentiality.</p>
 </div></section>
 
 <style>
@@ -167,7 +179,7 @@ nav a:hover{color:var(--ink)}nav a:hover::after{transform:scaleX(1)}
 .pj a.gh{font-weight:700;font-size:14px}
 </style>
 <section id="builds"><div class="w">
- <div class="head rv"><h2>Independent builds</h2><p>Things I made on my own time, to learn fast and test ideas. Open any card for details and demos.</p></div>
+ <div class="head rv"><h2 data-i="bH">Independent builds</h2><p data-i="bP">Things I made on my own time, to learn fast and test ideas. Open any card for details and demos.</p></div>
  <div class="grid" id="grid"></div>
 </div></section>
 
@@ -188,11 +200,11 @@ nav a:hover{color:var(--ink)}nav a:hover::after{transform:scaleX(1)}
 .lang em{font-style:normal;color:#ffd84a;font-weight:600;margin-inline-start:6px}
 </style>
 <section id="skills"><div class="w">
- <h2 class="rv">Skills</h2>
- <p class="rv">Tap a skill to light up where I used it.</p>
+ <h2 class="rv" data-i="skH">Skills</h2>
+ <p class="rv" data-i="skP">Tap a skill to light up where I used it.</p>
  <div class="sg rv" id="sg"></div>
  <div id="sknote" aria-live="polite"></div>
- <div class="lang rv"><span>Dari<em>native</em></span><span>Italian<em>advanced</em></span><span>English<em>advanced</em></span><span>Persian<em>advanced</em></span></div>
+ <div class="lang rv" data-i="langs"><span>Dari<em>native</em></span><span>Italian<em>advanced</em></span><span>English<em>advanced</em></span><span>Persian<em>advanced</em></span></div>
 </div></section>
 
 <style>
@@ -206,12 +218,12 @@ nav a:hover{color:var(--ink)}nav a:hover::after{transform:scaleX(1)}
 .ce small{color:var(--mut);font-size:13px;margin-top:auto}
 </style>
 <section id="certs"><div class="w">
- <h2 class="rv">Certifications</h2>
+ <h2 class="rv" data-i="ceH">Certifications</h2>
  <div class="cg">
-  <div class="ce rv"><span>Databricks · Sep 2026</span><h3>Academy Accreditation: AI Agent Fundamentals</h3><small>Credential ID 194183687</small></div>
-  <div class="ce rv"><span>Anthropic · Sep 2026</span><h3>Building with the Claude API</h3><small>Credential ID iios86soxg77</small></div>
-  <div class="ce rv"><span>Anthropic · Aug 2026</span><h3>Claude 101</h3><small>Credential ID v5k5mdxocp8j</small></div>
-  <div class="ce rv"><span>Anthropic · Aug 2026</span><h3>AI Fluency: Framework & Foundations</h3><small>Credential ID kfqqdotcp63x</small></div>
+  <div class="ce rv"><span data-i="cm0">Databricks · Sep 2026</span><h3>Academy Accreditation: AI Agent Fundamentals</h3><small><span data-i="cid">Credential ID</span> 194183687</small></div>
+  <div class="ce rv"><span data-i="cm1">Anthropic · Sep 2026</span><h3>Building with the Claude API</h3><small><span data-i="cid">Credential ID</span> iios86soxg77</small></div>
+  <div class="ce rv"><span data-i="cm2">Anthropic · Aug 2026</span><h3>Claude 101</h3><small><span data-i="cid">Credential ID</span> v5k5mdxocp8j</small></div>
+  <div class="ce rv"><span data-i="cm3">Anthropic · Aug 2026</span><h3>AI Fluency: Framework & Foundations</h3><small><span data-i="cid">Credential ID</span> kfqqdotcp63x</small></div>
  </div>
 </div></section>
 
@@ -241,22 +253,22 @@ figcaption{font-size:13px;color:var(--mut);margin-top:22px}
 @media(max-width:820px){.ms{grid-template-columns:minmax(0,1fr);gap:28px}}
 </style>
 <section id="path"><div class="w">
- <h2 class="rv">Path so far</h2>
+ <h2 class="rv" data-i="paH">Path so far</h2>
  <div class="st2">
   <div class="ms">
-   <div class="rv"><span class="when">2022 – 2025</span><h3>Bachelor's in Digital Management</h3><p>Ca' Foscari University of Venice together with H-Farm College: business, technology and digital strategy in one degree. It's why I read both a P&L and a SQL query.</p><div class="lgs"><span class="lg"><img src="logo-cafoscari.png" alt="Ca' Foscari University of Venice logo" width="600" height="237"></span><span class="lg"><img src="logo-hfarm.png" alt="H-Farm logo" width="387" height="300"></span></div></div>
-   <figure class="rv"><div class="fr"><img src="graduation.jpg" alt="Mohammad in a graduation cap receiving his degree at the Ca' Foscari ceremony in Piazza San Marco, Venice" loading="lazy" width="1400" height="932"></div><figcaption>Graduation day, Piazza San Marco, Venice.</figcaption></figure>
+   <div class="rv"><span class="when">2022 – 2025</span><h3 data-i="degH">Bachelor's in Digital Management</h3><p data-i="degP">Ca' Foscari University of Venice together with H-Farm College: business, technology and digital strategy in one degree. It's why I read both a P&L and a SQL query.</p><div class="lgs"><span class="lg"><img src="logo-cafoscari.png" alt="Ca' Foscari University of Venice logo" width="600" height="237"></span><span class="lg"><img src="logo-hfarm.png" alt="H-Farm logo" width="387" height="300"></span></div></div>
+   <figure class="rv"><div class="fr"><img src="graduation.jpg" alt="Mohammad in a graduation cap receiving his degree at the Ca' Foscari ceremony in Piazza San Marco, Venice" loading="lazy" width="1400" height="932"></div><figcaption data-i="gradC">Graduation day, Piazza San Marco, Venice.</figcaption></figure>
   </div>
   <div class="ms">
-   <div class="rv"><span class="when">Featured in a book</span><h3>"Come espugnare Ca' Foscari"</h3><p>I was interviewed for <i>25 storie di accoglienza, solidarietà, autonomia</i> (Altreconomia), and my journey from Kabul to Ca' Foscari, and on to data work at Danieli, became one of its chapters.</p></div>
-   <figure class="rv"><div class="bookpair"><div class="fr"><img src="book-cover.jpg" alt="Cover of the book 25 storie di accoglienza, solidarietà, autonomia" loading="lazy" width="842" height="1000"></div><div class="fr"><img src="book.jpg" alt="First page of the chapter Come espugnare Ca' Foscari" loading="lazy" width="675" height="1200"></div></div><figcaption>The book and the opening page of my chapter.</figcaption></figure>
+   <div class="rv"><span class="when" data-i="bkW">Featured in a book</span><h3>"Come espugnare Ca' Foscari"</h3><p data-i="bkP">I was interviewed for <i>25 storie di accoglienza, solidarietà, autonomia</i> (Altreconomia), and my journey from Kabul to Ca' Foscari, and on to data work at Danieli, became one of its chapters.</p></div>
+   <figure class="rv"><div class="bookpair"><div class="fr"><img src="book-cover.jpg" alt="Cover of the book 25 storie di accoglienza, solidarietà, autonomia" loading="lazy" width="842" height="1000"></div><div class="fr"><img src="book.jpg" alt="First page of the chapter Come espugnare Ca' Foscari" loading="lazy" width="675" height="1200"></div></div><figcaption data-i="bkC">The book and the opening page of my chapter.</figcaption></figure>
   </div>
   <div class="ms">
-   <div class="rv"><span class="when">On stage · university group project</span><h3>The ethics of AI in healthcare</h3><p>Presenting our group's work to a live audience: how a hospital should use AI models to help doctors diagnose a fatal disease, and why equity has to sit at the centre of that decision.</p></div>
-   <figure class="rv"><div class="fr talk"><video src="ethics.mp4" poster="ethics-poster.jpg" controls playsinline preload="none" aria-label="Video of Mohammad presenting on AI ethics in healthcare"></video></div><figcaption>23 seconds from the talk. Tap to play with sound.</figcaption></figure>
+   <div class="rv"><span class="when" data-i="tkW">On stage · university group project</span><h3 data-i="tkH">The ethics of AI in healthcare</h3><p data-i="tkP">Presenting our group's work to a live audience: how a hospital should use AI models to help doctors diagnose a fatal disease, and why equity has to sit at the centre of that decision.</p></div>
+   <figure class="rv"><div class="fr talk"><video src="ethics.mp4" poster="ethics-poster.jpg" controls playsinline preload="none" aria-label="Video of Mohammad presenting on AI ethics in healthcare"></video></div><figcaption data-i="tkC">23 seconds from the talk. Tap to play with sound.</figcaption></figure>
   </div>
  </div>
- <div class="mini rv"><div><b>High-school diploma</b><small>Ariana Afghan-Turk, Kabul · 2015 – 2021</small></div><div><b>Business Data Analyst</b><small>Danieli · Jan 2025 – present</small></div></div>
+ <div class="mini rv"><div><b data-i="dipH">High-school diploma</b><small data-i="dipS">Ariana Afghan-Turk, Kabul · 2015 – 2021</small></div><div><b>Business Data Analyst</b><small data-i="jobS">Danieli · Jan 2025 – present</small></div></div>
 </div></section>
 
 <style>
@@ -284,15 +296,15 @@ figcaption{font-size:13px;color:var(--mut);margin-top:22px}
 .it.tall video{max-height:520px;object-fit:contain}
 </style>
 <section id="more"><div class="w">
- <div class="intro rv"><div><h2>Beyond the CV</h2><p>Hackathons and the sport that keeps me sharp.</p></div><button class="btn p" id="tog" aria-expanded="false" aria-controls="extra">Explore more about me<span class="ar">↓</span></button></div>
+ <div class="intro rv"><div><h2 data-i="moH">Beyond the CV</h2><p data-i="moP">Hackathons and the sport that keeps me sharp.</p></div><button class="btn p" id="tog" aria-expanded="false" aria-controls="extra"><span id="togt">Explore more about me</span><span class="ar">↓</span></button></div>
  <div id="extra"><div>
-  <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-p="p1">Events</button><button role="tab" aria-selected="false" data-p="p2">Sport</button></div>
+  <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-p="p1" data-i="tab1">Events</button><button role="tab" aria-selected="false" data-p="p2" data-i="tab2">Sport</button></div>
   <div class="pane" id="p1" role="tabpanel">
-   <article class="it"><img src="hackathon.jpg" alt="Mohammad and a teammate with H-ACK lanyards at the H-Farm hackathon" loading="lazy" width="750" height="1000"><div class="tx"><span>Hackathon</span><h3>H-ACK at H-Farm</h3><p>Took part in H-Farm's hackathon with a teammate: build, pitch, repeat, against the clock.</p></div></article>
+   <article class="it"><img src="hackathon.jpg" alt="Mohammad and a teammate with H-ACK lanyards at the H-Farm hackathon" loading="lazy" width="750" height="1000"><div class="tx"><span>Hackathon</span><h3 data-i="hkH">H-ACK at H-Farm</h3><p data-i="hkP">Took part in H-Farm's hackathon with a teammate: build, pitch, repeat, against the clock.</p></div></article>
   </div>
   <div class="pane" id="p2" role="tabpanel" hidden>
-   <article class="it"><img src="marathon.jpg" alt="Mohammad running through Piazza San Marco during the Venice Marathon" loading="lazy" width="1400" height="933"><div class="tx"><span>October 2025</span><h3>Venice Marathon</h3><p>42 km, finishing through Piazza San Marco.</p></div></article>
-   <article class="it"><img src="spartan.jpg" alt="Mohammad with his finisher medal after a Spartan Race" loading="lazy" width="721" height="1000"><div class="tx"><span>2026</span><h3>Spartan Race</h3><p>An obstacle race built on endurance: mud, walls, carries and no shortcuts.</p></div></article>
+   <article class="it"><img src="marathon.jpg" alt="Mohammad running through Piazza San Marco during the Venice Marathon" loading="lazy" width="1400" height="933"><div class="tx"><span data-i="mrW">October 2025</span><h3 data-i="mrH">Venice Marathon</h3><p data-i="mrP">42 km, finishing through Piazza San Marco.</p></div></article>
+   <article class="it"><img src="spartan.jpg" alt="Mohammad with his finisher medal after a Spartan Race" loading="lazy" width="721" height="1000"><div class="tx"><span>2026</span><h3>Spartan Race</h3><p data-i="spP">An obstacle race built on endurance: mud, walls, carries and no shortcuts.</p></div></article>
   </div>
  </div></div>
 </div></section>
@@ -308,86 +320,228 @@ figcaption{font-size:13px;color:var(--mut);margin-top:22px}
 .mail{font-size:clamp(20px,3vw,28px);font-weight:800;word-break:break-all;margin-top:16px}
 footer{padding:24px 0 40px;color:var(--mut);font-size:14px}
 </style>
-<div class="focus"><div class="w rv"><h3>Where I'm heading</h3><p>Becoming the go-to person for AI in analytics in manufacturing: taking old reporting stacks, rebuilding them on modern data platforms, and putting natural-language and agentic AI on top, safely.</p></div></div>
+<div class="focus"><div class="w rv"><h3 data-i="fcH">Where I'm heading</h3><p data-i="fcP">Becoming the go-to person for AI in analytics in manufacturing: taking old reporting stacks, rebuilding them on modern data platforms, and putting natural-language and agentic AI on top, safely.</p></div></div>
 <section id="contact"><div class="w rv">
- <h2>Let's talk data.</h2>
- <p>Got reports nobody trusts, or data you'd like to simply ask questions of? Tell me about it.</p>
+ <h2 data-i="coH">Let's talk data.</h2>
+ <p data-i="coP">Got reports nobody trusts, or data you'd like to simply ask questions of? Tell me about it.</p>
  <div class="mail">shafaee2021@gmail.com</div>
- <div class="cl"><a class="btn p" href="mailto:shafaee2021@gmail.com">Email me</a><button class="btn" id="copy" type="button">Copy email</button><a class="btn" href="CV-Mohammad-Shafaee.pdf" download="CV Mohammad Shafaee.pdf">Download CV</a><a class="btn" href="https://github.com/MohammadShafaee">GitHub</a></div>
+ <div class="cl"><a class="btn p" href="mailto:shafaee2021@gmail.com" data-i="em">Email me</a><button class="btn" id="copy" type="button">Copy email</button><a class="btn" href="CV-Mohammad-Shafaee.pdf" download="CV Mohammad Shafaee.pdf" data-i="dl2">Download CV</a><a class="btn" href="https://github.com/MohammadShafaee">GitHub</a></div>
 </div></section>
-<footer><div class="w">Mohammad Shafaee · Udine & Venice, Italy</div></footer>
+<footer><div class="w" data-i="foot">Mohammad Shafaee · Udine & Venice, Italy</div></footer>
 
 <script>
 {
-const D=[
- {t:"AI agents",r:"Built 5+ AI agents on Copilot and Databricks, including natural-language \"chat with your data\", so business users get answers without waiting for a new report.",k:["Copilot Studio","Databricks","AI agents (RAG, harness, benchmark)","LLMs"]},
- {t:"Engineering dashboard",r:"End-to-end dashboard that measures engineering output and efficiency.",k:["Power BI","DAX","M","SQL","Data modelling"]},
- {t:"Sales break-even dashboard",r:"Shows order intake, EBITDA and each department's cost share, supporting management decisions.",k:["Power BI","DAX","Data modelling","Excel & PowerPoint"]},
- {t:"Project management dashboard",r:"Designed and architected a dashboard for project managers to track order progress and prevent delivery delays.",k:["Power BI","Data modelling","UX design"]},
- {t:"Quality dashboard",r:"Analyses non-conformity reports with one aim: fewer errors.",k:["Power BI","DAX","SQL"]},
- {t:"Health & Safety dashboard",r:"Designed and architected a dashboard to monitor incidents across the whole company perimeter.",k:["Power BI","Data visualisation","UX design"]},
- {t:"Corporate reporting & support",r:"Kept 50+ official reports running in Power BI and SAP BO, and solved 400+ business-user tickets in 2025.",k:["Power BI","SAP BO","SQL"]},
- {t:"Data mesh & ERP migration",r:"Worked on the ontology of a data-mesh project, and gave technical support to the ERP data migration from Oracle to SAP.",k:["Data mesh & ontology","SAP","Spark","Databricks"]}
+const LANGS=[["en","English"],["it","Italiano"],["de","Deutsch"],["fr","Français"]];
+const TITLE={en:"Mohammad Shafaee — AI for analytics",it:"Mohammad Shafaee — AI per l'analisi dei dati",de:"Mohammad Shafaee — KI für Analytics",fr:"Mohammad Shafaee — IA pour l'analytique"};
+const T={
+en:{nExp:"Experience",nBld:"Builds",nSk:"Skills",nCe:"Certs",nPa:"Path",nMo:"More",nCo:"Contact",
+tag:"Business data analyst · BI & AI for analytics · Udine & Venice, Italy",
+h1:"I turn industrial data into reports people trust, and AI agents they can ask.",
+hp:"Business data analyst at a global steel-plant engineering group since January 2025. I own Power BI reporting end to end, keep the corporate reporting estate running, and build AI agents on Copilot and Databricks. Proficient across the Databricks and Microsoft Azure stack, from Spark and SQL pipelines to Power BI and Copilot Studio. Economics brain, software-engineering hands.",
+stack:"Daily stack",dl:"Download CV ↓",pv:"Preview CV",touch:"Get in touch",s1:"corporate reports maintained",s2:"business tickets solved in 2025",s3:"AI agents built",
+askT:"Ask your data",askS:"What I build: plain-language questions in, governed answers out. Illustrative demo with sample data.",
+role:"Business Data Analyst · Udine · permanent contract",when:"Jan 2025 – present",
+n1:"Power BI reports I own, from data model to final design",n2:"official corporate reports maintained in Power BI and SAP BO",n3:"business-user tickets resolved in 2025",n4:"AI agents built on Copilot and Databricks",
+res:"Results",rl:"Result",note:"Company work is summarised at a high level to respect confidentiality.",
+bH:"Independent builds",bP:"Things I made on my own time, to learn fast and test ideas. Open any card for details and demos.",
+det:"Details",detv:"Details & demo video",gh:"View on GitHub →",
+skH:"Skills",skP:"Tap a skill to light up where I used it.",daily:s=>`${s}: part of how I work every day.`,cnt:(s,a,c)=>`${s}: ${a} at Danieli, ${c} independent.`,show:"Show me ↑",
+langs:"<span>Dari<em>native</em></span><span>Italian<em>advanced</em></span><span>English<em>advanced</em></span><span>Persian<em>advanced</em></span>",
+ceH:"Certifications",cm0:"Databricks · Sep 2026",cm1:"Anthropic · Sep 2026",cm2:"Anthropic · Aug 2026",cm3:"Anthropic · Aug 2026",cid:"Credential ID",
+paH:"Path so far",degH:"Bachelor's in Digital Management",degP:"Ca' Foscari University of Venice together with H-Farm College: business, technology and digital strategy in one degree. It's why I read both a P&L and a SQL query.",
+gradC:"Graduation day, Piazza San Marco, Venice.",bkW:"Featured in a book",bkP:"I was interviewed for <i>25 storie di accoglienza, solidarietà, autonomia</i> (Altreconomia), and my journey from Kabul to Ca' Foscari, and on to data work at Danieli, became one of its chapters.",bkC:"The book and the opening page of my chapter.",
+tkW:"On stage · university group project",tkH:"The ethics of AI in healthcare",tkP:"Presenting our group's work to a live audience: how a hospital should use AI models to help doctors diagnose a fatal disease, and why equity has to sit at the centre of that decision.",tkC:"23 seconds from the talk. Tap to play with sound.",
+dipH:"High-school diploma",dipS:"Ariana Afghan-Turk, Kabul · 2015 – 2021",jobS:"Danieli · Jan 2025 – present",
+moH:"Beyond the CV",moP:"Hackathons and the sport that keeps me sharp.",tog:"Explore more about me",less:"Show less",tab1:"Events",tab2:"Sport",
+hkH:"H-ACK at H-Farm",hkP:"Took part in H-Farm's hackathon with a teammate: build, pitch, repeat, against the clock.",mrW:"October 2025",mrH:"Venice Marathon",mrP:"42 km, finishing through Piazza San Marco.",spP:"An obstacle race built on endurance: mud, walls, carries and no shortcuts.",
+fcH:"Where I'm heading",fcP:"Becoming the go-to person for AI in analytics in manufacturing: taking old reporting stacks, rebuilding them on modern data platforms, and putting natural-language and agentic AI on top, safely.",
+coH:"Let's talk data.",coP:"Got reports nobody trusts, or data you'd like to simply ask questions of? Tell me about it.",em:"Email me",cp:"Copy email",cpd:"Copied ✓",cps:"Select the address above",dl2:"Download CV",foot:"Mohammad Shafaee · Udine & Venice, Italy",
+cat:{side:"Side build",concept:"Concept"},st:{built:"Built",proto:"Prototype",live:"Live",concept:"Concept"},
+grp:{data:"Data & BI",ai:"AI",plat:"Platforms",work:"Ways of working"},
+L:{},
+D:[["AI agents","Built 5+ AI agents on Copilot and Databricks, including natural-language \"chat with your data\", so business users get answers without waiting for a new report."],["Engineering dashboard","End-to-end dashboard that measures engineering output and efficiency."],["Sales break-even dashboard","Shows order intake, EBITDA and each department's cost share, supporting management decisions."],["Project management dashboard","Designed and architected a dashboard for project managers to track order progress and prevent delivery delays."],["Quality dashboard","Analyses non-conformity reports with one aim: fewer errors."],["Health & Safety dashboard","Designed and architected a dashboard to monitor incidents across the whole company perimeter."],["Corporate reporting & support","Kept 50+ official reports running in Power BI and SAP BO, and solved 400+ business-user tickets in 2025."],["Data mesh & ERP migration","Worked on the ontology of a data-mesh project, and gave technical support to the ERP data migration from Oracle to SAP."]],
+P:[["TikTok Comment Analyzer","Paste a TikTok link, get AI sentiment on every comment: positive vs negative, trends and timestamps, exported as CSV and charts.",["Hugging Face sentiment models.","Positive vs negative breakdown and a timestamp feature.","Clean CSV export plus visual summaries."]],["Futsal player tracking","Computer vision that detects and tracks every player from a single match camera, turning footage into movement data for coaches.",["Player detection and tracking on real match footage.","Built for a need I heard first-hand: a local Serie B coach analyses every match by hand.","Vision: movement analytics for any team sport."]],["AI Study Agent","A personal AI tutor that learns from my own study material and quizzes me with spaced repetition.",["RAG over my notes with ChromaDB.","Chainlit chat interface with several teaching modes.","Deployed on Render.com."]],["Agentic development toolkit","Hands-on work with AI coding agents and mobile tooling to ship prototypes fast on my own.",["Claude Code for agent-assisted development.","React Native / Expo for mobile prototypes.","A multi-agent personal assistant: one orchestrator routing to specialist agents."]],["Tripstory","A group travel app where friends capture the trip together and get an AI-narrated story video each day.",["Full MVP stack, business model and pitch drafted.","Real-time shared capture.","AI narration on top of everyone's media."]]],
+Q:[{q:"Which plant had the most quality issues last month?",l:["Plant A","Plant B","Plant C","Plant D"],a:"Plant A: 42 non-conformities, 44% of the total."},{q:"Are we on track with deliveries this month?",l:["Week 1","Week 2","Week 3","Week 4"],a:"89% on time overall. Week 4 is slipping."},{q:"Safety incidents this quarter vs last?",l:["Last Q","This Q"],a:"Down 36% on last quarter."}]},
+it:{nExp:"Esperienza",nBld:"Progetti",nSk:"Competenze",nCe:"Certificazioni",nPa:"Percorso",nMo:"Altro",nCo:"Contatti",
+tag:"Business data analyst · BI e AI per l'analisi dei dati · Udine e Venezia",
+h1:"Trasformo i dati industriali in report di cui fidarsi e in agenti AI a cui fare domande.",
+hp:"Business data analyst da gennaio 2025 in un gruppo globale di impiantistica siderurgica. Gestisco la reportistica Power BI end-to-end, mantengo in funzione i report aziendali e sviluppo agenti AI su Copilot e Databricks. Competente su tutto lo stack Databricks e Microsoft Azure, dalle pipeline Spark e SQL fino a Power BI e Copilot Studio. Testa da economista, mani da ingegnere del software.",
+stack:"Stack quotidiano",dl:"Scarica CV ↓",pv:"Anteprima CV",touch:"Contattami",s1:"report aziendali gestiti",s2:"ticket business risolti nel 2025",s3:"agenti AI sviluppati",
+askT:"Chiedi ai tuoi dati",askS:"Cosa costruisco: domande in linguaggio naturale, risposte affidabili e governate. Demo illustrativa con dati di esempio.",
+role:"Business Data Analyst · Udine · tempo indeterminato",when:"Gen 2025 – oggi",
+n1:"report Power BI di cui sono owner, dal modello dati al design finale",n2:"report ufficiali aziendali gestiti in Power BI e SAP BO",n3:"ticket degli utenti business risolti nel 2025",n4:"agenti AI sviluppati su Copilot e Databricks",
+res:"Risultati",rl:"Risultato",note:"I progetti aziendali sono descritti ad alto livello per rispetto della riservatezza.",
+bH:"Progetti personali",bP:"Progetti che ho realizzato nel tempo libero, per imparare in fretta e testare idee. Apri una scheda per dettagli e demo.",
+det:"Dettagli",detv:"Dettagli e video demo",gh:"Vedi su GitHub →",
+skH:"Competenze",skP:"Tocca una competenza per vedere dove l'ho usata.",daily:s=>`${s}: fa parte del mio lavoro di ogni giorno.`,cnt:(s,a,c)=>`${s}: ${a} in Danieli, ${c} personali.`,show:"Mostrami ↑",
+langs:"<span>Dari<em>madrelingua</em></span><span>Italiano<em>avanzato</em></span><span>Inglese<em>avanzato</em></span><span>Persiano<em>avanzato</em></span>",
+ceH:"Certificazioni",cm0:"Databricks · set 2026",cm1:"Anthropic · set 2026",cm2:"Anthropic · ago 2026",cm3:"Anthropic · ago 2026",cid:"ID credenziale",
+paH:"Il mio percorso",degH:"Laurea triennale in Digital Management",degP:"Università Ca' Foscari di Venezia insieme a H-Farm College: business, tecnologia e strategia digitale in un'unica laurea. È per questo che leggo sia un conto economico sia una query SQL.",
+gradC:"Il giorno della laurea, Piazza San Marco, Venezia.",bkW:"Protagonista di un libro",bkP:"Sono stato intervistato per <i>25 storie di accoglienza, solidarietà, autonomia</i> (Altreconomia), e il mio percorso da Kabul a Ca' Foscari, fino al lavoro sui dati in Danieli, è diventato uno dei suoi capitoli.",bkC:"Il libro e la prima pagina del mio capitolo.",
+tkW:"Sul palco · progetto di gruppo universitario",tkH:"L'etica dell'AI in sanità",tkP:"Presentazione del lavoro del nostro gruppo davanti al pubblico: come un ospedale dovrebbe usare i modelli di AI per aiutare i medici a diagnosticare una malattia mortale, e perché l'equità deve essere al centro di questa decisione.",tkC:"23 secondi dalla presentazione. Tocca per riprodurre con l'audio.",
+dipH:"Diploma",dipS:"Ariana Afghan-Turk, Kabul · 2015 – 2021",jobS:"Danieli · gen 2025 – oggi",
+moH:"Oltre il CV",moP:"Hackathon e lo sport che mi tiene in forma.",tog:"Scopri di più su di me",less:"Mostra meno",tab1:"Eventi",tab2:"Sport",
+hkH:"H-ACK a H-Farm",hkP:"Ho partecipato all'hackathon di H-Farm con un compagno di squadra: costruire, presentare, ripetere, contro il tempo.",mrW:"Ottobre 2025",mrH:"Venicemarathon",mrP:"42 km, con il finale che attraversa Piazza San Marco.",spP:"Una corsa a ostacoli tutta resistenza: fango, muri, trasporto di pesi e nessuna scorciatoia.",
+fcH:"Dove sto andando",fcP:"Diventare il punto di riferimento per l'AI nell'analisi dei dati nel manifatturiero: prendere vecchi sistemi di reportistica, ricostruirli su piattaforme dati moderne e aggiungere sopra un'AI conversazionale e agentica, in modo sicuro.",
+coH:"Parliamo di dati.",coP:"Hai report di cui nessuno si fida, o dati a cui vorresti semplicemente fare domande? Raccontami.",em:"Scrivimi",cp:"Copia email",cpd:"Copiata ✓",cps:"Seleziona l'indirizzo qui sopra",dl2:"Scarica CV",foot:"Mohammad Shafaee · Udine e Venezia",
+cat:{side:"Progetto personale",concept:"Concept"},st:{built:"Realizzato",proto:"Prototipo",live:"Online",concept:"Concept"},
+grp:{data:"Data & BI",ai:"AI",plat:"Piattaforme",work:"Modo di lavorare"},
+L:{"Data modelling":"Modellazione dati","Data visualisation":"Visualizzazione dati","AI agents (RAG, harness, benchmark)":"Agenti AI (RAG, harness, benchmark)","Data mesh & ontology":"Data mesh e ontologia","Proactivity":"Proattività","Teamwork":"Lavoro di squadra"},
+D:[["Agenti AI","Sviluppati più di 5 agenti AI su Copilot e Databricks, tra cui una \"chat con i tuoi dati\" in linguaggio naturale: gli utenti business ottengono risposte senza aspettare un nuovo report."],["Dashboard Engineering","Dashboard end-to-end che misura output ed efficienza dell'ingegneria."],["Dashboard break-even Sales","Mostra order intake, MOL e l'incidenza dei costi di ogni reparto, a supporto delle decisioni del management."],["Dashboard Project Management","Progettata e architettata una dashboard per i project manager, per seguire l'avanzamento degli ordini e prevenire ritardi nelle consegne."],["Dashboard Qualità","Analizza i report di non conformità con un obiettivo: meno errori."],["Dashboard Salute e Sicurezza","Progettata e architettata una dashboard per monitorare gli incidenti in tutto il perimetro aziendale."],["Reportistica aziendale e supporto","Gestiti più di 50 report ufficiali in Power BI e SAP BO e risolti oltre 400 ticket degli utenti business nel 2025."],["Data mesh e migrazione ERP","Ho lavorato all'ontologia di un progetto di data mesh e dato supporto tecnico alla migrazione dei dati ERP da Oracle a SAP."]],
+P:[["TikTok Comment Analyzer","Incolli un link TikTok e ottieni il sentiment AI di ogni commento: positivi e negativi, trend e timestamp, esportati in CSV e grafici.",["Modelli di sentiment di Hugging Face.","Ripartizione positivi/negativi e funzione timestamp.","Export CSV pulito più riepiloghi visivi."]],["Tracking dei giocatori di calcio a 5","Computer vision che riconosce e segue ogni giocatore da una sola telecamera, trasformando le riprese in dati di movimento per gli allenatori.",["Rilevamento e tracking dei giocatori su riprese di partite reali.","Nato da un'esigenza ascoltata di persona: un allenatore di Serie B della zona analizza ogni partita a mano.","Visione: analisi del movimento per qualsiasi sport di squadra."]],["Tutor AI per lo studio","Un tutor AI personale che impara dal mio materiale di studio e mi interroga con la ripetizione dilazionata.",["RAG sui miei appunti con ChromaDB.","Interfaccia chat Chainlit con diverse modalità didattiche.","Pubblicato su Render.com."]],["Toolkit di sviluppo agentico","Lavoro sul campo con agenti AI di coding e strumenti mobile, per realizzare prototipi in fretta in autonomia.",["Claude Code per lo sviluppo assistito da agenti.","React Native / Expo per prototipi mobile.","Un assistente personale multi-agente: un orchestratore che smista le richieste ad agenti specializzati."]],["Tripstory","Un'app di viaggio di gruppo in cui gli amici raccontano il viaggio insieme e ricevono ogni giorno un video-storia narrato dall'AI.",["Stack MVP completo, modello di business e pitch preparati.","Raccolta condivisa in tempo reale.","Narrazione AI sui contenuti di tutti."]]],
+Q:[{q:"Quale stabilimento ha avuto più problemi di qualità il mese scorso?",l:["Stab. A","Stab. B","Stab. C","Stab. D"],a:"Stabilimento A: 42 non conformità, il 44% del totale."},{q:"Siamo in linea con le consegne di questo mese?",l:["Sett. 1","Sett. 2","Sett. 3","Sett. 4"],a:"89% puntuali nel complesso. La settimana 4 è in ritardo."},{q:"Incidenti di sicurezza: questo trimestre vs il precedente?",l:["Trim. prec.","Questo trim."],a:"In calo del 36% rispetto al trimestre precedente."}]},
+de:{nExp:"Erfahrung",nBld:"Projekte",nSk:"Kompetenzen",nCe:"Zertifikate",nPa:"Werdegang",nMo:"Mehr",nCo:"Kontakt",
+tag:"Business Data Analyst · BI & KI für Analytics · Udine & Venedig, Italien",
+h1:"Ich verwandle Industriedaten in Berichte, denen man vertraut, und in KI-Agenten, die man einfach fragen kann.",
+hp:"Seit Januar 2025 Business Data Analyst bei einem weltweit tätigen Anlagenbauer für die Stahlindustrie. Ich verantworte das Power-BI-Reporting von Anfang bis Ende, halte das Konzernreporting am Laufen und entwickle KI-Agenten auf Copilot und Databricks. Versiert im gesamten Databricks- und Microsoft-Azure-Stack, von Spark- und SQL-Pipelines bis zu Power BI und Copilot Studio. Denken wie ein Ökonom, bauen wie ein Softwareentwickler.",
+stack:"Täglicher Stack",dl:"Lebenslauf herunterladen ↓",pv:"Lebenslauf ansehen",touch:"Kontakt aufnehmen",s1:"gepflegte Konzernberichte",s2:"gelöste Business-Tickets 2025",s3:"entwickelte KI-Agenten",
+askT:"Fragen Sie Ihre Daten",askS:"Was ich baue: Fragen in Alltagssprache rein, verlässliche Antworten raus. Beispiel-Demo mit fiktiven Daten.",
+role:"Business Data Analyst · Udine · unbefristete Festanstellung",when:"Jan. 2025 – heute",
+n1:"Power-BI-Berichte in meiner Verantwortung, vom Datenmodell bis zum finalen Design",n2:"offizielle Konzernberichte in Power BI und SAP BO gepflegt",n3:"gelöste Tickets von Fachanwendern im Jahr 2025",n4:"KI-Agenten auf Copilot und Databricks entwickelt",
+res:"Ergebnisse",rl:"Ergebnis",note:"Unternehmensprojekte sind aus Gründen der Vertraulichkeit nur allgemein beschrieben.",
+bH:"Eigene Projekte",bP:"Projekte aus meiner Freizeit, um schnell zu lernen und Ideen zu testen. Öffnen Sie eine Karte für Details und Demos.",
+det:"Details",detv:"Details & Demo-Video",gh:"Auf GitHub ansehen →",
+skH:"Kompetenzen",skP:"Tippen Sie auf eine Kompetenz, um zu sehen, wo ich sie eingesetzt habe.",daily:s=>`${s}: Teil meiner täglichen Arbeit.`,cnt:(s,a,c)=>`${s}: ${a} bei Danieli, ${c} eigene.`,show:"Zeigen ↑",
+langs:"<span>Dari<em>Muttersprache</em></span><span>Italienisch<em>fortgeschritten</em></span><span>Englisch<em>fortgeschritten</em></span><span>Persisch<em>fortgeschritten</em></span>",
+ceH:"Zertifizierungen",cm0:"Databricks · Sept. 2026",cm1:"Anthropic · Sept. 2026",cm2:"Anthropic · Aug. 2026",cm3:"Anthropic · Aug. 2026",cid:"Nachweis-ID",
+paH:"Mein Werdegang",degH:"Bachelor in Digital Management",degP:"Universität Ca' Foscari Venedig gemeinsam mit dem H-Farm College: Business, Technologie und digitale Strategie in einem Studium. Deshalb lese ich eine GuV genauso wie eine SQL-Abfrage.",
+gradC:"Abschlussfeier auf dem Markusplatz, Venedig.",bkW:"In einem Buch porträtiert",bkP:"Ich wurde für <i>25 storie di accoglienza, solidarietà, autonomia</i> (Altreconomia) interviewt, und mein Weg von Kabul an die Ca' Foscari und weiter zur Datenarbeit bei Danieli wurde eines seiner Kapitel.",bkC:"Das Buch und die erste Seite meines Kapitels.",
+tkW:"Auf der Bühne · Gruppenprojekt an der Universität",tkH:"Ethik der KI im Gesundheitswesen",tkP:"Präsentation unserer Gruppenarbeit vor Publikum: wie ein Krankenhaus KI-Modelle einsetzen sollte, um Ärzten bei der Diagnose einer tödlichen Krankheit zu helfen, und warum Fairness dabei im Mittelpunkt stehen muss.",tkC:"23 Sekunden aus dem Vortrag. Zum Abspielen mit Ton antippen.",
+dipH:"Schulabschluss",dipS:"Ariana Afghan-Turk, Kabul · 2015 – 2021",jobS:"Danieli · Jan. 2025 – heute",
+moH:"Mehr als der Lebenslauf",moP:"Hackathons und der Sport, der mich fit hält.",tog:"Mehr über mich",less:"Weniger anzeigen",tab1:"Events",tab2:"Sport",
+hkH:"H-ACK bei H-Farm",hkP:"Teilnahme am Hackathon von H-Farm mit einem Teamkollegen: bauen, pitchen, wiederholen, gegen die Uhr.",mrW:"Oktober 2025",mrH:"Venedig-Marathon",mrP:"42 km, mit dem Zieleinlauf über den Markusplatz.",spP:"Ein Hindernislauf, der auf Ausdauer setzt: Schlamm, Wände, Lasten tragen und keine Abkürzungen.",
+fcH:"Wohin ich will",fcP:"Die erste Adresse für KI in der Datenanalyse in der Fertigung werden: alte Reporting-Landschaften auf modernen Datenplattformen neu aufbauen und darauf sicher KI in natürlicher Sprache und agentische KI einsetzen.",
+coH:"Reden wir über Daten.",coP:"Berichte, denen niemand traut, oder Daten, denen Sie einfach Fragen stellen möchten? Erzählen Sie mir davon.",em:"E-Mail schreiben",cp:"E-Mail kopieren",cpd:"Kopiert ✓",cps:"Adresse oben markieren",dl2:"Lebenslauf herunterladen",foot:"Mohammad Shafaee · Udine & Venedig, Italien",
+cat:{side:"Eigenes Projekt",concept:"Konzept"},st:{built:"Umgesetzt",proto:"Prototyp",live:"Live",concept:"Konzept"},
+grp:{data:"Data & BI",ai:"KI",plat:"Plattformen",work:"Arbeitsweise"},
+L:{"Data modelling":"Datenmodellierung","Data visualisation":"Datenvisualisierung","AI agents (RAG, harness, benchmark)":"KI-Agenten (RAG, Harness, Benchmark)","Data mesh & ontology":"Data Mesh & Ontologie","Proactivity":"Eigeninitiative","Teamwork":"Teamarbeit","Problem solving":"Problemlösung","LLMs":"LLMs","Computer vision":"Computer Vision"},
+D:[["KI-Agenten","Mehr als 5 KI-Agenten auf Copilot und Databricks entwickelt, darunter einen „Chat mit Ihren Daten“ in natürlicher Sprache: Fachanwender bekommen Antworten, ohne auf einen neuen Bericht zu warten."],["Engineering-Dashboard","End-to-End-Dashboard, das Output und Effizienz des Engineerings misst."],["Break-even-Dashboard Vertrieb","Zeigt Auftragseingang, EBITDA und den Kostenanteil jeder Abteilung als Grundlage für Managemententscheidungen."],["Projektmanagement-Dashboard","Konzeption und Architektur eines Dashboards, mit dem Projektmanager den Auftragsfortschritt verfolgen und Lieferverzögerungen vermeiden."],["Qualitäts-Dashboard","Analysiert Abweichungsberichte mit einem Ziel: weniger Fehler."],["Arbeitsschutz-Dashboard","Konzeption und Architektur eines Dashboards zur Überwachung von Vorfällen im gesamten Unternehmen."],["Konzernreporting & Support","Mehr als 50 offizielle Berichte in Power BI und SAP BO betreut und 2025 über 400 Tickets von Fachanwendern gelöst."],["Data Mesh & ERP-Migration","Mitarbeit an der Ontologie eines Data-Mesh-Projekts und technischer Support bei der ERP-Datenmigration von Oracle zu SAP."]],
+P:[["TikTok Comment Analyzer","TikTok-Link einfügen und KI-Sentiment zu jedem Kommentar erhalten: positiv oder negativ, Trends und Zeitstempel, exportiert als CSV und Diagramme.",["Sentiment-Modelle von Hugging Face.","Aufteilung positiv/negativ und Zeitstempel-Funktion.","Sauberer CSV-Export plus visuelle Zusammenfassungen."]],["Spieler-Tracking im Futsal","Computer Vision, die jeden Spieler mit einer einzigen Kamera erkennt und verfolgt und Spielaufnahmen in Bewegungsdaten für Trainer verwandelt.",["Spielererkennung und Tracking auf echten Spielaufnahmen.","Entstanden aus einem Bedarf, den ich direkt gehört habe: Ein lokaler Serie-B-Trainer analysiert jedes Spiel von Hand.","Vision: Bewegungsanalyse für jede Mannschaftssportart."]],["KI-Lernagent","Ein persönlicher KI-Tutor, der aus meinem Lernmaterial lernt und mich mit verteilter Wiederholung abfragt.",["RAG über meine Notizen mit ChromaDB.","Chainlit-Chatoberfläche mit mehreren Lernmodi.","Bereitgestellt auf Render.com."]],["Toolkit für agentische Entwicklung","Praxis mit KI-Coding-Agenten und Mobile-Tools, um eigenständig schnell Prototypen zu bauen.",["Claude Code für agentengestützte Entwicklung.","React Native / Expo für mobile Prototypen.","Ein persönlicher Multi-Agenten-Assistent: ein Orchestrator, der an spezialisierte Agenten weiterleitet."]],["Tripstory","Eine Gruppenreise-App, in der Freunde die Reise gemeinsam festhalten und jeden Tag ein von KI erzähltes Story-Video bekommen.",["Kompletter MVP-Stack, Geschäftsmodell und Pitch ausgearbeitet.","Gemeinsames Festhalten in Echtzeit.","KI-Erzählung aus den Medien aller."]]],
+Q:[{q:"Welches Werk hatte letzten Monat die meisten Qualitätsprobleme?",l:["Werk A","Werk B","Werk C","Werk D"],a:"Werk A: 42 Abweichungen, 44 % der Gesamtzahl."},{q:"Liegen wir diesen Monat bei den Lieferungen im Plan?",l:["Woche 1","Woche 2","Woche 3","Woche 4"],a:"Insgesamt 89 % pünktlich. Woche 4 hinkt hinterher."},{q:"Sicherheitsvorfälle: dieses Quartal vs. letztes?",l:["Letztes Q","Dieses Q"],a:"36 % weniger als im letzten Quartal."}]},
+fr:{nExp:"Expérience",nBld:"Projets",nSk:"Compétences",nCe:"Certifs",nPa:"Parcours",nMo:"Plus",nCo:"Contact",
+tag:"Business data analyst · BI & IA pour l'analytique · Udine & Venise, Italie",
+h1:"Je transforme les données industrielles en rapports fiables, et en agents IA qu'on peut interroger.",
+hp:"Business data analyst depuis janvier 2025 dans un groupe mondial d'ingénierie d'usines sidérurgiques. Je gère le reporting Power BI de bout en bout, assure le bon fonctionnement du reporting du groupe et développe des agents IA sur Copilot et Databricks. À l'aise sur toute la stack Databricks et Microsoft Azure, des pipelines Spark et SQL jusqu'à Power BI et Copilot Studio. Une tête d'économiste, des mains d'ingénieur logiciel.",
+stack:"Stack au quotidien",dl:"Télécharger le CV ↓",pv:"Aperçu du CV",touch:"Me contacter",s1:"rapports groupe maintenus",s2:"tickets métier résolus en 2025",s3:"agents IA développés",
+askT:"Interrogez vos données",askS:"Ce que je construis : des questions en langage naturel, des réponses fiables et gouvernées. Démo illustrative avec des données fictives.",
+role:"Business Data Analyst · Udine · CDI",when:"Janv. 2025 – aujourd'hui",
+n1:"rapports Power BI dont je suis responsable, du modèle de données au design final",n2:"rapports officiels du groupe maintenus dans Power BI et SAP BO",n3:"tickets d'utilisateurs métier résolus en 2025",n4:"agents IA développés sur Copilot et Databricks",
+res:"Résultats",rl:"Résultat",note:"Les projets d'entreprise sont résumés de façon générale, par souci de confidentialité.",
+bH:"Projets personnels",bP:"Des projets réalisés sur mon temps libre, pour apprendre vite et tester des idées. Ouvrez une fiche pour les détails et les démos.",
+det:"Détails",detv:"Détails & vidéo de démo",gh:"Voir sur GitHub →",
+skH:"Compétences",skP:"Touchez une compétence pour voir où je l'ai utilisée.",daily:s=>`${s} : fait partie de mon quotidien.`,cnt:(s,a,c)=>`${s} : ${a} chez Danieli, ${c} en perso.`,show:"Voir ↑",
+langs:"<span>Dari<em>langue maternelle</em></span><span>Italien<em>avancé</em></span><span>Anglais<em>avancé</em></span><span>Persan<em>avancé</em></span>",
+ceH:"Certifications",cm0:"Databricks · sept. 2026",cm1:"Anthropic · sept. 2026",cm2:"Anthropic · août 2026",cm3:"Anthropic · août 2026",cid:"ID de certification",
+paH:"Mon parcours",degH:"Licence en Digital Management",degP:"Université Ca' Foscari de Venise avec H-Farm College : business, technologie et stratégie digitale dans un seul diplôme. C'est pour ça que je lis aussi bien un compte de résultat qu'une requête SQL.",
+gradC:"Remise des diplômes, place Saint-Marc, Venise.",bkW:"Raconté dans un livre",bkP:"J'ai été interviewé pour <i>25 storie di accoglienza, solidarietà, autonomia</i> (Altreconomia), et mon parcours de Kaboul à Ca' Foscari, jusqu'à mon travail dans la data chez Danieli, est devenu l'un de ses chapitres.",bkC:"Le livre et la première page de mon chapitre.",
+tkW:"Sur scène · projet de groupe universitaire",tkH:"L'éthique de l'IA en santé",tkP:"Présentation du travail de notre groupe devant un public : comment un hôpital devrait utiliser des modèles d'IA pour aider les médecins à diagnostiquer une maladie mortelle, et pourquoi l'équité doit être au cœur de cette décision.",tkC:"23 secondes de la présentation. Touchez pour lire avec le son.",
+dipH:"Diplôme de fin d'études secondaires",dipS:"Ariana Afghan-Turk, Kaboul · 2015 – 2021",jobS:"Danieli · janv. 2025 – aujourd'hui",
+moH:"Au-delà du CV",moP:"Les hackathons et le sport qui me garde en forme.",tog:"En savoir plus sur moi",less:"Voir moins",tab1:"Événements",tab2:"Sport",
+hkH:"H-ACK chez H-Farm",hkP:"Participation au hackathon de H-Farm avec un coéquipier : construire, pitcher, recommencer, contre la montre.",mrW:"Octobre 2025",mrH:"Marathon de Venise",mrP:"42 km, avec une arrivée en passant par la place Saint-Marc.",spP:"Une course d'obstacles fondée sur l'endurance : boue, murs, portés de charges et aucun raccourci.",
+fcH:"Où je vais",fcP:"Devenir la référence de l'IA appliquée à l'analyse de données dans l'industrie : reprendre les anciens systèmes de reporting, les reconstruire sur des plateformes de données modernes et y ajouter, en toute sécurité, une IA conversationnelle et agentique.",
+coH:"Parlons data.",coP:"Des rapports auxquels personne ne fait confiance, ou des données que vous aimeriez simplement interroger ? Parlez-m'en.",em:"M'écrire",cp:"Copier l'e-mail",cpd:"Copié ✓",cps:"Sélectionnez l'adresse ci-dessus",dl2:"Télécharger le CV",foot:"Mohammad Shafaee · Udine & Venise, Italie",
+cat:{side:"Projet perso",concept:"Concept"},st:{built:"Réalisé",proto:"Prototype",live:"En ligne",concept:"Concept"},
+grp:{data:"Data & BI",ai:"IA",plat:"Plateformes",work:"Façon de travailler"},
+L:{"Data modelling":"Modélisation des données","Data visualisation":"Visualisation des données","AI agents (RAG, harness, benchmark)":"Agents IA (RAG, harness, benchmark)","Data mesh & ontology":"Data mesh & ontologie","Proactivity":"Proactivité","Teamwork":"Travail d'équipe","Problem solving":"Résolution de problèmes","Computer vision":"Vision par ordinateur"},
+D:[["Agents IA","Plus de 5 agents IA développés sur Copilot et Databricks, dont un « chat avec vos données » en langage naturel : les utilisateurs métier obtiennent des réponses sans attendre un nouveau rapport."],["Tableau de bord Ingénierie","Tableau de bord de bout en bout qui mesure la production et l'efficacité de l'ingénierie."],["Tableau de bord seuil de rentabilité (Ventes)","Affiche les prises de commandes, l'EBITDA et la part des coûts de chaque service, pour éclairer les décisions de la direction."],["Tableau de bord Gestion de projet","Conception et architecture d'un tableau de bord permettant aux chefs de projet de suivre l'avancement des commandes et d'éviter les retards de livraison."],["Tableau de bord Qualité","Analyse les rapports de non-conformité avec un objectif : moins d'erreurs."],["Tableau de bord Santé & Sécurité","Conception et architecture d'un tableau de bord pour suivre les incidents sur tout le périmètre de l'entreprise."],["Reporting groupe & support","Plus de 50 rapports officiels maintenus dans Power BI et SAP BO, et plus de 400 tickets d'utilisateurs métier résolus en 2025."],["Data mesh & migration ERP","Travail sur l'ontologie d'un projet de data mesh et support technique à la migration des données ERP d'Oracle vers SAP."]],
+P:[["TikTok Comment Analyzer","Collez un lien TikTok et obtenez le sentiment IA de chaque commentaire : positif ou négatif, tendances et horodatage, exportés en CSV et en graphiques.",["Modèles de sentiment Hugging Face.","Répartition positif/négatif et fonction d'horodatage.","Export CSV propre et synthèses visuelles."]],["Suivi des joueurs de futsal","Vision par ordinateur qui détecte et suit chaque joueur à partir d'une seule caméra, et transforme les images de match en données de mouvement pour les entraîneurs.",["Détection et suivi des joueurs sur de vraies images de match.","Né d'un besoin entendu de vive voix : un entraîneur local de Serie B analyse chaque match à la main.","Vision : l'analyse du mouvement pour tous les sports collectifs."]],["Agent IA d'apprentissage","Un tuteur IA personnel qui apprend de mes supports de cours et m'interroge avec la répétition espacée.",["RAG sur mes notes avec ChromaDB.","Interface de chat Chainlit avec plusieurs modes pédagogiques.","Déployé sur Render.com."]],["Boîte à outils de développement agentique","Pratique concrète des agents IA de code et des outils mobiles pour livrer seul des prototypes rapidement.",["Claude Code pour le développement assisté par agents.","React Native / Expo pour les prototypes mobiles.","Un assistant personnel multi-agents : un orchestrateur qui oriente vers des agents spécialisés."]],["Tripstory","Une appli de voyage en groupe où les amis racontent le voyage ensemble et reçoivent chaque jour une vidéo-récit narrée par l'IA.",["Stack MVP complet, modèle économique et pitch rédigés.","Capture partagée en temps réel.","Narration IA à partir des médias de chacun."]]],
+Q:[{q:"Quelle usine a eu le plus de problèmes qualité le mois dernier ?",l:["Usine A","Usine B","Usine C","Usine D"],a:"Usine A : 42 non-conformités, 44 % du total."},{q:"Sommes-nous dans les temps pour les livraisons ce mois-ci ?",l:["Sem. 1","Sem. 2","Sem. 3","Sem. 4"],a:"89 % livrées à temps au total. La semaine 4 décroche."},{q:"Incidents de sécurité : ce trimestre vs le précédent ?",l:["Trim. préc.","Ce trim."],a:"En baisse de 36 % par rapport au trimestre précédent."}]}
+};
+/* language-independent data */
+const DK=[["Copilot Studio","Databricks","AI agents (RAG, harness, benchmark)","LLMs"],["Power BI","DAX","M","SQL","Data modelling"],["Power BI","DAX","Data modelling","Excel & PowerPoint"],["Power BI","Data modelling","UX design"],["Power BI","DAX","SQL"],["Power BI","Data visualisation","UX design"],["Power BI","SAP BO","SQL"],["Data mesh & ontology","SAP","Spark","Databricks"]];
+const PK=[
+ {c:"side",s:"built",m:'<img src="tiktok.jpg" alt="TikTok Comment Analyzer home screen with a field for a video URL" loading="lazy" width="1280" height="614">',v:'<video src="tiktok-demo.mp4" controls playsinline preload="none"></video>',k:["Python","Hugging Face","NLP","Data visualisation","HTML · CSS · JSON"],g:"https://github.com/MohammadShafaee/TikTokCommentAnalyzer"},
+ {c:"side",s:"proto",m:'<video src="futsal.mp4" poster="futsal-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Prototype output: each futsal player boxed and tracked across the pitch"></video>',k:["Computer vision","Python","Product discovery"]},
+ {c:"side",s:"live",k:["Python","AI agents (RAG, harness, benchmark)","ChromaDB","Chainlit","LLMs"],g:"https://github.com/MohammadShafaee/AI_Tutor"},
+ {c:"side",s:"built",k:["Claude Code","React Native","LLMs"]},
+ {c:"concept",s:"concept",k:["Product discovery","LLMs","React Native"]}
 ];
-const P=[
- {c:"Side build",t:"TikTok Comment Analyzer",s:"Built",d:"Paste a TikTok link, get AI sentiment on every comment: positive vs negative, trends and timestamps, exported as CSV and charts.",m:'<img src="tiktok.jpg" alt="TikTok Comment Analyzer home screen with a field for a video URL" loading="lazy" width="1280" height="614">',x:["Hugging Face sentiment models.","Positive vs negative breakdown and a timestamp feature.","Clean CSV export plus visual summaries."],v:'<video src="tiktok-demo.mp4" controls playsinline preload="none"></video>',k:["Python","Hugging Face","NLP","Data visualisation","HTML · CSS · JSON"],g:"https://github.com/MohammadShafaee/TikTokCommentAnalyzer"},
- {c:"Side build",t:"Futsal player tracking",s:"Prototype",d:"Computer vision that detects and tracks every player from a single match camera, turning footage into movement data for coaches.",m:'<video src="futsal.mp4" poster="futsal-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Prototype output: each futsal player boxed and tracked across the pitch"></video>',x:["Player detection and tracking on real match footage.","Built for a need I heard first-hand: a local Serie B coach analyses every match by hand.","Vision: movement analytics for any team sport."],k:["Computer vision","Python","Product discovery"]},
- {c:"Side build",t:"AI Study Agent",s:"Live",d:"A personal AI tutor that learns from my own study material and quizzes me with spaced repetition.",x:["RAG over my notes with ChromaDB.","Chainlit chat interface with several teaching modes.","Deployed on Render.com."],k:["Python","AI agents (RAG, harness, benchmark)","ChromaDB","Chainlit","LLMs"],g:"https://github.com/MohammadShafaee/AI_Tutor"},
- {c:"Side build",t:"Agentic development toolkit",s:"Built",d:"Hands-on work with AI coding agents and mobile tooling to ship prototypes fast on my own.",x:["Claude Code for agent-assisted development.","React Native / Expo for mobile prototypes.","A multi-agent personal assistant: one orchestrator routing to specialist agents."],k:["Claude Code","React Native","LLMs"]},
- {c:"Concept",t:"Tripstory",s:"Concept",d:"A group travel app where friends capture the trip together and get an AI-narrated story video each day.",x:["Full MVP stack, business model and pitch drafted.","Real-time shared capture.","AI narration on top of everyone's media."],k:["Product discovery","LLMs","React Native"]}
-];
-const S={"Data & BI":["SQL","Python","Spark","Power BI","DAX","M","SAP BO","Data modelling","Data visualisation","Excel & PowerPoint"],"AI":["AI agents (RAG, harness, benchmark)","LLMs","Copilot Studio","Hugging Face","NLP","Computer vision","Claude Code"],"Platforms":["Databricks","Azure","Azure DevOps","Postman","SAP","Data mesh & ontology","ChromaDB","Chainlit","React Native","HTML · CSS · JSON"],"Ways of working":["UX design","Product discovery","Proactivity","Teamwork","Problem solving"]};
-const e=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
-const tl=k=>`<div class="tools">${k.map(x=>`<span>${e(x)}</span>`).join('')}</div>`;
-const dl=document.getElementById('dl'),grid=document.getElementById('grid'),note=document.getElementById('sknote');
-dl.innerHTML=D.map(d=>`<div class="di rv"><span class="lb">Result</span><h4>${e(d.t)}</h4><p>${e(d.r)}</p>${tl(d.k)}</div>`).join('');
-grid.innerHTML=P.map(p=>`<article class="pj rv"><span class="k">${e(p.c)}</span><h3>${e(p.t)}</h3><span class="st${p.s=="Concept"?" c":""}">${e(p.s)}</span>${p.m?`<div class="media">${p.m}</div>`:''}<p>${e(p.d)}</p>${tl(p.k)}<details><summary>${p.v?'Details & demo video':'Details'}</summary><ul>${p.x.map(x=>`<li>${e(x)}</li>`).join('')}</ul>${p.v||''}${p.g?`<p style="margin-top:10px"><a class="gh" href="${p.g}">View on GitHub →</a></p>`:''}</details></article>`).join('');
-const dItems=[...dl.children],pItems=[...grid.children];
-let skill=null;
-function paint(){dItems.forEach((el,i)=>el.classList.toggle('dim',!!skill&&!D[i].k.includes(skill)));pItems.forEach((el,i)=>el.classList.toggle('dim',!!skill&&!P[i].k.includes(skill)))}
-const sg=document.getElementById('sg');
-sg.innerHTML=Object.entries(S).map(([g,l])=>`<div><h3>${e(g)}</h3><div class="sk">${l.map(s=>`<button aria-pressed="false" data-s="${e(s)}">${e(s)}</button>`).join('')}</div></div>`).join('');
-sg.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const s=b.dataset.s;skill=skill===s?null:s;sg.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.s===skill));paint();
- if(!skill){note.textContent="";return}
- const a=D.filter(d=>d.k.includes(skill)).length,c=P.filter(p=>p.k.includes(skill)).length;
- if(!a&&!c){note.textContent=`${skill}: part of how I work every day.`;return}
- note.innerHTML=`${e(skill)}: ${a} at Danieli, ${c} independent.<button id="go">Show me ↑</button>`;
- document.getElementById('go').addEventListener('click',()=>document.getElementById(a?'dl':'builds').scrollIntoView())});
+const SK={data:["SQL","Python","Spark","Power BI","DAX","M","SAP BO","Data modelling","Data visualisation","Excel & PowerPoint"],ai:["AI agents (RAG, harness, benchmark)","LLMs","Copilot Studio","Hugging Face","NLP","Computer vision","Claude Code"],plat:["Databricks","Azure","Azure DevOps","Postman","SAP","Data mesh & ontology","ChromaDB","Chainlit","React Native","HTML · CSS · JSON"],work:["UX design","Product discovery","Proactivity","Teamwork","Problem solving"]};
+const QV=[{v:[42,27,18,9],h:0,u:""},{v:[92,88,95,81],h:3,u:"%"},{v:[14,9],h:1,u:""}];
 
+const FLAG={
+ en:'<svg class="fl" viewBox="0 0 60 30" preserveAspectRatio="none"><rect width="60" height="30" fill="#012169"/><path d="M0,0 60,30M60,0 0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 60,30M60,0 0,30" stroke="#C8102E" stroke-width="2.5"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg>',
+ it:'<svg class="fl" viewBox="0 0 3 2" preserveAspectRatio="none"><rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ce2b37"/></svg>',
+ de:'<svg class="fl" viewBox="0 0 5 3" preserveAspectRatio="none"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#dd0000"/><rect y="2" width="5" height="1" fill="#ffce00"/></svg>',
+ fr:'<svg class="fl" viewBox="0 0 3 2" preserveAspectRatio="none"><rect width="1" height="2" fill="#0055a4"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ef4135"/></svg>'};
+
+const e=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-if(reduce)document.querySelectorAll('video[autoplay]').forEach(v=>{v.removeAttribute('autoplay');v.pause();v.controls=true});
+let lang="en",skill=null;
+const t=()=>T[lang];
+const lab=id=>t().L[id]||id;
+const tl=k=>`<div class="tools">${k.map(x=>`<span>${e(lab(x))}</span>`).join('')}</div>`;
+const dl=document.getElementById('dl'),grid=document.getElementById('grid'),note=document.getElementById('sknote'),sg=document.getElementById('sg');
+
+function renderDyn(){
+ const L=t();
+ dl.innerHTML=L.D.map((d,i)=>`<div class="di rv in"><span class="lb">${e(L.rl)}</span><h4>${e(d[0])}</h4><p>${e(d[1])}</p>${tl(DK[i])}</div>`).join('');
+ grid.innerHTML=PK.map((p,i)=>{const d=L.P[i];return `<article class="pj rv in"><span class="k">${e(L.cat[p.c])}</span><h3>${e(d[0])}</h3><span class="st${p.s=="concept"?" c":""}">${e(L.st[p.s])}</span>${p.m?`<div class="media">${p.m}</div>`:''}<p>${e(d[1])}</p>${tl(p.k)}<details><summary>${e(p.v?L.detv:L.det)}</summary><ul>${d[2].map(x=>`<li>${e(x)}</li>`).join('')}</ul>${p.v||''}${p.g?`<p style="margin-top:10px"><a class="gh" href="${p.g}">${e(L.gh)}</a></p>`:''}</details></article>`}).join('');
+ if(reduce)grid.querySelectorAll('video[autoplay]').forEach(v=>{v.removeAttribute('autoplay');v.pause();v.controls=true});
+ sg.innerHTML=Object.entries(SK).map(([g,l])=>`<div><h3>${e(L.grp[g])}</h3><div class="sk">${l.map(s=>`<button aria-pressed="${s===skill}" data-s="${e(s)}">${e(lab(s))}</button>`).join('')}</div></div>`).join('');
+ paint();skNote();
+}
+function paint(){[...dl.children].forEach((el,i)=>el.classList.toggle('dim',!!skill&&!DK[i].includes(skill)));[...grid.children].forEach((el,i)=>el.classList.toggle('dim',!!skill&&!PK[i].k.includes(skill)))}
+function skNote(){
+ if(!skill){note.textContent="";return}
+ const a=DK.filter(k=>k.includes(skill)).length,c=PK.filter(p=>p.k.includes(skill)).length,L=t();
+ if(!a&&!c){note.textContent=L.daily(lab(skill));return}
+ note.innerHTML=`${e(L.cnt(lab(skill),a,c))}<button id="go" type="button">${e(L.show)}</button>`;
+ document.getElementById('go').addEventListener('click',()=>document.getElementById(a?'dl':'builds').scrollIntoView());
+}
+sg.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const s=b.dataset.s;skill=skill===s?null:s;sg.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.s===skill));paint();skNote()});
 
 /* ask-your-data demo */
-const Q=[
- {q:"Which plant had the most quality issues last month?",r:[["Plant A",42],["Plant B",27],["Plant C",18],["Plant D",9]],h:"Plant A",u:"",a:"Plant A: 42 non-conformities, 44% of the total."},
- {q:"Are we on track with deliveries this month?",r:[["Week 1",92],["Week 2",88],["Week 3",95],["Week 4",81]],h:"Week 4",u:"%",a:"89% on time overall. Week 4 is slipping."},
- {q:"Safety incidents this quarter vs last?",r:[["Last Q",14],["This Q",9]],h:"This Q",u:"",a:"Down 36% on last quarter."}
-];
 const qe=document.getElementById('q'),ae=document.getElementById('a');
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
-function answer(d){const mx=Math.max(...d.r.map(x=>x[1]));
- ae.innerHTML=d.r.map(([l,v])=>`<div class="br"><span>${l}</span><div class="t"><div class="f${l==d.h?' hi':''}" data-w="${v/mx*100}"></div></div><span>${v}${d.u}</span></div>`).join('')+`<div class="ans">${d.a}</div>`}
-async function loop(){let i=0;for(;;){const d=Q[i%Q.length];qe.classList.remove('done');qe.textContent='';ae.classList.remove('on');ae.innerHTML='';await wait(400);
- for(const ch of d.q){qe.textContent+=ch;await wait(38)}qe.classList.add('done');await wait(300);
- ae.innerHTML='<div class="th"><b></b><b></b><b></b></div>';ae.classList.add('on');await wait(1100);
- answer(d);await wait(60);ae.querySelectorAll('.f').forEach(f=>f.style.width=f.dataset.w+'%');await wait(4200);i++}}
-if(reduce){qe.textContent=Q[0].q;qe.classList.add('done');answer(Q[0]);ae.classList.add('on');ae.querySelectorAll('.f').forEach(f=>f.style.width=f.dataset.w+'%')}else loop();
+let run=0;
+function answer(i){const d=t().Q[i],v=QV[i],mx=Math.max(...v.v);
+ ae.innerHTML=d.l.map((l,j)=>`<div class="br"><span>${e(l)}</span><div class="t"><div class="f${j==v.h?' hi':''}" data-w="${v.v[j]/mx*100}"></div></div><span>${v.v[j]}${v.u}</span></div>`).join('')+`<div class="ans">${e(d.a)}</div>`}
+async function loop(){const me=++run;let i=0;for(;;){const k=i%3,d=t().Q[k];qe.classList.remove('done');qe.textContent='';ae.classList.remove('on');ae.innerHTML='';await wait(400);if(me!==run)return;
+ for(const ch of d.q){qe.textContent+=ch;await wait(38);if(me!==run)return}qe.classList.add('done');await wait(300);if(me!==run)return;
+ ae.innerHTML='<div class="th"><b></b><b></b><b></b></div>';ae.classList.add('on');await wait(1100);if(me!==run)return;
+ answer(k);await wait(60);ae.querySelectorAll('.f').forEach(f=>f.style.width=f.dataset.w+'%');await wait(4200);if(me!==run)return;i++}}
+function startDemo(){if(reduce){run++;qe.textContent=t().Q[0].q;qe.classList.add('done');answer(0);ae.classList.add('on');ae.querySelectorAll('.f').forEach(f=>f.style.width=f.dataset.w+'%')}else loop()}
 
 /* explore toggle + tabs */
-const tog=document.getElementById('tog'),ex=document.getElementById('extra');
+const tog=document.getElementById('tog'),ex=document.getElementById('extra'),togt=document.getElementById('togt');
 ex.inert=true;
-tog.addEventListener('click',()=>{const o=tog.getAttribute('aria-expanded')!='true';tog.setAttribute('aria-expanded',o);ex.classList.toggle('open',o);ex.inert=!o;tog.firstChild.textContent=o?'Show less':'Explore more about me';if(!o)ex.querySelectorAll('video').forEach(v=>v.pause())});
+const togLabel=()=>{togt.textContent=tog.getAttribute('aria-expanded')=='true'?t().less:t().tog};
+tog.addEventListener('click',()=>{const o=tog.getAttribute('aria-expanded')!='true';tog.setAttribute('aria-expanded',o);ex.classList.toggle('open',o);ex.inert=!o;togLabel();if(!o)ex.querySelectorAll('video').forEach(v=>v.pause())});
 document.querySelector('.tabs').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));document.querySelectorAll('.pane').forEach(p=>{p.hidden=p.id!=b.dataset.p;if(p.hidden)p.querySelectorAll('video').forEach(v=>v.pause())})});
+
+/* language */
+const lbtn=document.getElementById('lbtn'),lmenu=document.getElementById('lmenu');
+function setLang(l,first){
+ if(!T[l])l="en";lang=l;
+ document.documentElement.lang=l;document.title=TITLE[l];
+ document.querySelectorAll('[data-i]').forEach(el=>{const v=T[l][el.dataset.i];if(typeof v=="string")el.innerHTML=v});
+ togLabel();renderDyn();startDemo();
+ document.getElementById('lflag').innerHTML=FLAG[l];document.getElementById('lcode').textContent=l.toUpperCase();
+ lmenu.innerHTML=LANGS.map(([c,n])=>`<button type="button" role="menuitemradio" aria-checked="${c==l}" data-l="${c}">${FLAG[c]}${n}</button>`).join('');
+ try{localStorage.setItem('lang',l)}catch(_){}
+ const u=new URL(location.href);if(u.searchParams.has('lang')&&!first){u.searchParams.set('lang',l);history.replaceState(null,'',u)}
+ if(!first&&!reduce)document.querySelectorAll('main,header,section,.focus').forEach(s=>s.animate([{opacity:.25,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:420,easing:'ease-out'}));
+}
+const closeMenu=()=>{lmenu.hidden=true;lbtn.setAttribute('aria-expanded','false')};
+lbtn.addEventListener('click',ev=>{ev.stopPropagation();const o=lmenu.hidden;lmenu.hidden=!o;lbtn.setAttribute('aria-expanded',o)});
+lmenu.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;closeMenu();if(b.dataset.l!==lang)setLang(b.dataset.l)});
+document.addEventListener('click',ev=>{if(!lmenu.hidden&&!ev.target.closest('.lsw'))closeMenu()});
+document.addEventListener('keydown',ev=>{if(ev.key=='Escape'&&!lmenu.hidden){closeMenu();lbtn.focus()}});
+let start="en";
+try{const q=new URL(location.href).searchParams.get('lang'),s=localStorage.getItem('lang'),n=(navigator.language||'en').slice(0,2);start=T[q]?q:T[s]?s:T[n]?n:'en'}catch(_){}
+setLang(start,true);
 
 /* reveal, counters, progress, copy */
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
-document.querySelectorAll('.rv').forEach(el=>{const sib=[...el.parentElement.children].filter(c=>c.classList.contains('rv'));el.style.transitionDelay=(sib.length>1?sib.indexOf(el)%4*90:0)+'ms';io.observe(el)});
-const cnt=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;cnt.unobserve(x.target);const el=x.target,n=+el.dataset.n,s=el.dataset.s||'';if(reduce)return;const t0=performance.now();const step=t=>{const p=Math.min(1,(t-t0)/1300);el.textContent=Math.round(n*(1-(1-p)**3))+s;if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}),{threshold:.6});
+document.querySelectorAll('.rv:not(.in)').forEach(el=>{const sib=[...el.parentElement.children].filter(c=>c.classList.contains('rv'));el.style.transitionDelay=(sib.length>1?sib.indexOf(el)%4*90:0)+'ms';io.observe(el)});
+const cnt=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;cnt.unobserve(x.target);const el=x.target,n=+el.dataset.n,s=el.dataset.s||'';if(reduce)return;const t0=performance.now();const step=tt=>{const p=Math.min(1,(tt-t0)/1300);el.textContent=Math.round(n*(1-(1-p)**3))+s;if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}),{threshold:.6});
 document.querySelectorAll('[data-n]').forEach(el=>cnt.observe(el));
 const bar=document.getElementById('bar');
 addEventListener('scroll',()=>{const h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
 const cp=document.getElementById('copy');
-cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('shafaee2021@gmail.com');cp.textContent='Copied ✓'}catch(_){cp.textContent='Select the address above'}setTimeout(()=>cp.textContent='Copy email',2000)});
+cp.dataset.i="cp";cp.textContent=t().cp;
+cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('shafaee2021@gmail.com');cp.textContent=t().cpd}catch(_){cp.textContent=t().cps}setTimeout(()=>cp.textContent=t().cp,2000)});
 }
 </script>
 <script data-goatcounter="https://mohammadshafaee.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
