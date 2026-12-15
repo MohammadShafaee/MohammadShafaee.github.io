@@ -12,3 +12,4 @@ Every version is saved as its own branch on GitHub, so any of them can be restor
 | v6 | `version-6` | New Writing section: top 3 Medium articles with hooks + button to all articles |
 | v7 | `version-7` | Evidence first: case studies (architecture, results, decisions, limitations), how-my-agents-work block, specific ticket/report impact, agents labelled as pilot, builds before experience, compact certifications, restaurant visible in Path, repo links and code removed |
 | v8 | `version-8` | Interactive architecture explorer: medallion (bronze/silver/gold), semantic & governance, BI, AI agents, plus security (private endpoints, Key Vault) and DevOps rail; each layer shows problem, tech, code, decisions, failure modes |
+| v9 | `version-9` | Mini Momo AI twin (bottom-right): animated illustrated avatar, waves and gives section tips, chat with curated answers in 4 languages, keyword matching, Show me / CV / email actions, questions counted in GoatCounter |
