@@ -10,3 +10,4 @@ Every version is saved as its own branch on GitHub, so any of them can be restor
 | v4 | `version-4` | Coding vibe (SQL in the hero demo, code prompts on every section, data ticker, neural-network background, monospace numbers), builds reordered (Futsal, TikTok with autoplay demo, Eurodisplay, AI Study Agent), Tripstory and toolkit removed, consistent photo crops, green dot removed |
 | v5 | `version-5` | Mobile fix: code prompts wrap instead of being cut off; quieter language switcher |
 | v6 | `version-6` | New Writing section: top 3 Medium articles with hooks + button to all articles |
+| v7 | `version-7` | Evidence first: case studies (architecture, results, decisions, limitations), how-my-agents-work block, specific ticket/report impact, agents labelled as pilot, builds before experience, compact certifications, restaurant visible in Path, repo links and code removed |
