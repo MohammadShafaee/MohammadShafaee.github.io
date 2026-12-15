@@ -14,3 +14,4 @@ Every version is saved as its own branch on GitHub, so any of them can be restor
 | v8 | `version-8` | Interactive architecture explorer: medallion (bronze/silver/gold), semantic & governance, BI, AI agents, plus security (private endpoints, Key Vault) and DevOps rail; each layer shows problem, tech, code, decisions, failure modes |
 | v9 | `version-9` | Mini Momo AI twin (bottom-right): animated illustrated avatar, waves and gives section tips, chat with curated answers in 4 languages, keyword matching, Show me / CV / email actions, questions counted in GoatCounter |
 | v10 | `version-10` | AI twin: FAQ-only (no free-text guessing), WhatsApp button with pre-filled message, copy-email button |
+| v11 | `version-11` | 5 hero KPIs (4+ years Python, 4 builds), smaller stack logos, thesis card under the degree, Danieli results as swipe carousel, shorter copy (KPI labels, demo caption, project cards without bullets), shorter manifesto scroll |
