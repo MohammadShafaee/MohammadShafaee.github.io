@@ -16,6 +16,7 @@ Every version is saved as its own branch on GitHub, so any of them can be restor
 | v10 | `version-10` | AI twin: FAQ-only (no free-text guessing), WhatsApp button with pre-filled message, copy-email button |
 | v11 | `version-11` | 5 hero KPIs (4+ years Python, 4 builds), smaller stack logos, thesis card under the degree, Danieli results as swipe carousel, shorter copy (KPI labels, demo caption, project cards without bullets), shorter manifesto scroll |
 | v12 | `version-12` | Recruiter-proof pass: soft-skill adjectives replaced by "Proof, not adjectives"; skills without proof hidden; Danieli cut to 5 first-person cards incl. PL/SQL to PySpark migration (90+ procedures); "a project that went wrong" story; Eurodisplay rewritten with what I actually did |
+| v20 | 2026-12-17 | /next/: full-screen scroll-driven query between sections (types as you scroll, shows its result, then the section appears) | `version-20` |
 | v19 | 2026-12-17 | /next/: typed code line under every section title; new Certifications section (Databricks + 3 Anthropic) in nav and ⌘K | `version-19` |
 | v18 | 2026-12-16 | New redesign preview at /next/ (main site unchanged): bento case studies, Danieli accordion, architecture diagram, ⌘K menu with FAQ, timeline. English only, noindex | `version-18` |
 | v17 | 2026-12-15 | "How my AI agents work" moved into a pop-up on the AI agents results card; "built by me" tag removed | `version-17` |
