@@ -343,11 +343,26 @@ dialog[open]{animation:din .45s var(--ease)}
 .toast.on{transform:translate(-50%,0)}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.45s}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+.cmd{display:block;font:13px/1.5 var(--mono);color:var(--ink2);margin:-6px 0 18px;min-height:20px;flex-wrap:wrap;word-break:break-word}
+.cmd::before{content:"$";color:var(--acct);font-weight:600;margin-right:8px}
+.cmd .caret{height:1em;vertical-align:-2px}
+.cmd .hk{color:var(--acct)}.cmd .hs{color:light-dark(#2f855a,#9ad37a)}.cmd .hf{color:light-dark(#2563eb,#7cc4ff)}.cmd .hn{color:light-dark(#b7791f,#e6c07b)}
+.xp .cmd{color:#c3c7cd;margin:0 0 18px}.xp .cmd .hs{color:#9ad37a}.xp .cmd .hf{color:#7cc4ff}
+.cg2{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:900px){.cg2{grid-template-columns:1fr 1fr}}@media(max-width:560px){.cg2{grid-template-columns:1fr}}
+.cert{border:1px solid var(--line);border-radius:18px;background:var(--card);padding:20px;display:flex;flex-direction:column;gap:6px;transition:border-color .3s,transform .4s var(--ease)}
+.cert:hover{border-color:var(--line2);transform:translateY(-2px)}
+.ci2{width:40px;height:40px;border-radius:10px;border:1px solid var(--line2);display:grid;place-items:center;margin-bottom:10px;background:var(--bg2)}
+.ci2 img{width:24px;height:24px;object-fit:contain}
+.ci2.an{background:#d97757;border-color:#d97757;color:#fff;font:700 14px var(--mono);letter-spacing:-.05em}
+.cert small{font:500 11.5px var(--mono);color:var(--mute);letter-spacing:.02em}
+.cert h3{font-size:18px;letter-spacing:-.015em;line-height:1.25}
+.cert p{margin:4px 0 0;color:var(--ink2);font-size:14px;line-height:1.5}
 </style></head><body>
 <a class="sr" href="#main">Skip to content</a>
 <header class="hd" id="hd"><div class="w">
  <a class="brand" href="#top" aria-label="Mohammad Shafaee, back to top"><span class="mk">MS</span><span>Mohammad Shafaee</span></a>
- <nav class="nav" aria-label="Sections"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#architecture">Architecture</a><a href="#skills">Skills</a><a href="#path">Path</a><a href="#writing">Writing</a></nav>
+ <nav class="nav" aria-label="Sections"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#architecture">Architecture</a><a href="#skills">Skills</a><a href="#certs">Certs</a><a href="#path">Path</a><a href="#writing">Writing</a></nav>
  <div class="hr">
   <button class="kbtn" id="kopen" type="button" aria-label="Open command menu: search, ask, navigate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="t">Ask or jump to…</span><kbd id="kk">⌘K</kbd></button>
   <button class="ib" id="theme" type="button" aria-label="Toggle light and dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
@@ -383,14 +398,14 @@ dialog[open]{animation:din .45s var(--ease)}
 </div></section>
 
 <section id="work"><div class="w">
- <div class="shd"><div><p class="eb rv">Selected work</p><h2 class="rv">Built outside the day job, to learn fast and test ideas.</h2></div><p class="lede rv" style="max-width:38ch;margin:0">Every project has a case study: architecture, results, decisions and what still breaks.</p></div>
+ <div class="shd"><div><p class="eb rv">Selected work</p><code class="cmd rv" data-c="python builds.py --list --sort=impact"></code><h2 class="rv">Built outside the day job, to learn fast and test ideas.</h2></div><p class="lede rv" style="max-width:38ch;margin:0">Every project has a case study: architecture, results, decisions and what still breaks.</p></div>
  <div class="bento" id="bento"></div>
 </div></section>
 
 <div class="xp" id="experience"><div class="ph" aria-hidden="true"></div><div class="w">
  <div class="xh">
   <div>
-   <a class="lg rv" href="https://www.danieli.com/en/" target="_blank" rel="noopener" aria-label="Danieli website (opens in a new tab)"><img src="../logo-danieli.png" alt="Danieli" width="1422" height="348"></a>
+   <code class="cmd rv" data-c="SELECT * FROM experience WHERE company = 'Danieli';"></code><a class="lg rv" href="https://www.danieli.com/en/" target="_blank" rel="noopener" aria-label="Danieli website (opens in a new tab)"><img src="../logo-danieli.png" alt="Danieli" width="1422" height="348"></a>
    <h2 class="rv">Business Data Analyst, ICT Innovation.</h2>
    <p class="lede rv">Danieli is among the world's top 3 plant makers for the metals industry: from scrap to finished steel.</p>
   </div>
@@ -407,7 +422,7 @@ dialog[open]{animation:din .45s var(--ease)}
 </div></div>
 
 <section id="architecture"><div class="w">
- <div class="shd"><div><p class="eb rv">Architecture</p><h2 class="rv">How I'd architect a data &amp; AI platform for manufacturing.</h2></div><p class="lede rv" style="max-width:40ch;margin:0">Pick a layer: the problem it solves, the code, my decisions and how it fails. An illustrative reference, not a company system.</p></div>
+ <div class="shd"><div><p class="eb rv">Architecture</p><code class="cmd rv" data-c="tree platform/ --layers --explain"></code><h2 class="rv">How I'd architect a data &amp; AI platform for manufacturing.</h2></div><p class="lede rv" style="max-width:40ch;margin:0">Pick a layer: the problem it solves, the code, my decisions and how it fails. An illustrative reference, not a company system.</p></div>
  <div class="arch rv">
   <div class="dg"><div class="dgi" id="dgi"></div></div>
   <div class="dp" id="dp"></div>
@@ -416,17 +431,27 @@ dialog[open]{animation:din .45s var(--ease)}
 </div></section>
 
 <section id="skills"><div class="w">
- <div class="shd"><div><p class="eb rv">Skills</p><h2 class="rv">A stack with receipts.</h2></div><p class="lede rv" style="max-width:38ch;margin:0">Only skills I can point to. Tap one to see exactly where I used it.</p></div>
+ <div class="shd"><div><p class="eb rv">Skills</p><code class="cmd rv" data-c="skills.groupby(&quot;type&quot;).agg(list)"></code><h2 class="rv">A stack with receipts.</h2></div><p class="lede rv" style="max-width:38ch;margin:0">Only skills I can point to. Tap one to see exactly where I used it.</p></div>
  <div class="sk rv" id="sk"></div>
  <div class="sx">
   <div class="rv"><h3>Proof, not adjectives</h3><ul class="pf" id="pf"></ul></div>
   <div class="rv"><h3>Languages</h3><div class="lgs"><div><b>Dari</b><span>native</span></div><div><b>Persian</b><span>advanced</span></div><div><b>Italian</b><span>advanced</span></div><div><b>English</b><span>advanced</span></div></div>
-   <div class="certs"><span>Databricks · AI Agent Fundamentals<em>2026</em></span><span>Anthropic · Building with the Claude API<em>2026</em></span><span>Anthropic · Claude 101<em>2026</em></span><span>Anthropic · AI Fluency<em>2026</em></span></div></div>
+</div>
+ </div>
+</div></section>
+
+<section id="certs"><div class="w">
+ <div class="shd"><div><p class="eb rv">Certifications</p><code class="cmd rv" data-c="SELECT name, issuer FROM certifications ORDER BY issued DESC;"></code><h2 class="rv">Certified on the tools I use.</h2></div><p class="lede rv" style="max-width:38ch;margin:0">Short courses that back the AI work. The proof is still in the projects above.</p></div>
+ <div class="cg2">
+  <div class="cert rv"><div class="ci2"><img src="../logo-databricks-icon.png" alt="" width="28" height="28"></div><small>Databricks Academy · Sep 2026</small><h3>AI Agent Fundamentals</h3><p>Accreditation on building and governing AI agents on Databricks.</p></div>
+  <div class="cert rv" style="--rd:1"><div class="ci2 an">A\</div><small>Anthropic · Sep 2026</small><h3>Building with the Claude API</h3><p>Tool use, prompting and building applications on the Claude API.</p></div>
+  <div class="cert rv" style="--rd:2"><div class="ci2 an">A\</div><small>Anthropic · Aug 2026</small><h3>Claude 101</h3><p>Working effectively with Claude day to day.</p></div>
+  <div class="cert rv" style="--rd:3"><div class="ci2 an">A\</div><small>Anthropic · Aug 2026</small><h3>AI Fluency: Framework &amp; Foundations</h3><p>Using AI with judgement: delegation, evaluation and responsibility.</p></div>
  </div>
 </div></section>
 
 <section id="path"><div class="w">
- <div class="shd"><div><p class="eb rv">Path</p><h2 class="rv">From Kabul to Venice to the steel industry.</h2></div></div>
+ <div class="shd"><div><p class="eb rv">Path</p><code class="cmd rv" data-c="git log --oneline --reverse"></code><h2 class="rv">From Kabul to Venice to the steel industry.</h2></div></div>
  <div class="tl" id="tl">
   <div class="st rv"><time>2015 – 2021</time><div><h3>High-school diploma</h3><p>Ariana Afghan-Turk, Kabul.</p></div></div>
   <div class="st rv"><time>2022 – 2024</time><div><h3>Restaurant work in Venice</h3><p>Two years in Venice restaurants while studying full time: speed, pressure and teamwork, every night.</p><div class="gal" style="grid-template-columns:1fr;max-width:340px"><button class="zm" type="button" data-zoom="../restaurant.jpg" id="ev-rest"><img src="../restaurant.jpg" alt="Mohammad at work in a Venice restaurant" loading="lazy" width="1200" height="900"></button></div></div></div>
@@ -442,12 +467,12 @@ dialog[open]{animation:din .45s var(--ease)}
 </div></section>
 
 <section id="writing"><div class="w">
- <div class="shd"><div><p class="eb rv">Writing</p><h2 class="rv">Essays on ethics, technology and growth.</h2></div><a class="btn sm rv" href="https://medium.com/@mohammad.shafaee" target="_blank" rel="noopener">All 7 on Medium ↗</a></div>
+ <div class="shd"><div><p class="eb rv">Writing</p><code class="cmd rv" data-c="curl medium.com/@mohammad.shafaee | head -3"></code><h2 class="rv">Essays on ethics, technology and growth.</h2></div><a class="btn sm rv" href="https://medium.com/@mohammad.shafaee" target="_blank" rel="noopener">All 7 on Medium ↗</a></div>
  <div class="wr" id="wr"></div>
 </div></section>
 
 <section id="life"><div class="w">
- <div class="shd"><div><p class="eb rv">Beyond the CV</p><h2 class="rv">Endurance, outside work too.</h2></div><div class="rnav rv"><button class="ib" type="button" id="lp" aria-label="Previous">←</button><button class="ib" type="button" id="ln" aria-label="Next">→</button></div></div>
+ <div class="shd"><div><p class="eb rv">Beyond the CV</p><code class="cmd rv" data-c="cat beyond_the_cv.md"></code><h2 class="rv">Endurance, outside work too.</h2></div><div class="rnav rv"><button class="ib" type="button" id="lp" aria-label="Previous">←</button><button class="ib" type="button" id="ln" aria-label="Next">→</button></div></div>
  <div class="rail2" id="rail">
   <figure class="lc rv"><button class="zm" type="button" data-zoom="../marathon.jpg"><img src="../marathon.jpg" alt="Mohammad running the Venice Marathon" loading="lazy" width="1400" height="933"></button><div class="tk"><span class="dot"></span>October 2025</div><h3>Venice Marathon</h3><p>42 km, finishing through Piazza San Marco.</p></figure>
   <figure class="lc rv" style="--rd:1"><button class="zm" type="button" data-zoom="../spartan.jpg"><img src="../spartan.jpg" alt="Mohammad at the Spartan Race" loading="lazy" width="721" height="1000"></button><div class="tk"><span class="dot"></span>2026</div><h3>Spartan Race</h3><p>Mud, walls, carries and no shortcuts.</p></figure>
@@ -457,7 +482,7 @@ dialog[open]{animation:din .45s var(--ease)}
 </div></section>
 
 <section class="cta" id="contact"><div class="w">
- <p class="q rv">Where I'm heading: <b>the go-to person for AI in manufacturing analytics.</b> Legacy reporting rebuilt on modern data platforms, with AI on top, safely.</p>
+ <code class="cmd rv" data-c="momo.contact(topic=&quot;data&quot;)" style="text-align:center"></code><p class="q rv">Where I'm heading: <b>the go-to person for AI in manufacturing analytics.</b> Legacy reporting rebuilt on modern data platforms, with AI on top, safely.</p>
  <h2 class="rv">Let's talk data.</h2>
  <a class="mail rv" href="mailto:shafaee2021@gmail.com" data-t="email">shafaee2021@gmail.com <span aria-hidden="true">↗</span></a>
  <div class="ctas rv"><button class="btn p" type="button" data-cmd="copy">Copy email</button><button class="btn" type="button" data-cmd="wa">WhatsApp</button><a class="btn" href="../CV-Mohammad-Shafaee.pdf" download data-t="cv-download">Download CV</a><a class="btn" href="https://github.com/MohammadShafaee" target="_blank" rel="noopener">GitHub</a></div>
@@ -506,7 +531,7 @@ function tlUpdate(){const r=tl.getBoundingClientRect(),p=(innerHeight*.6-r.top)/
 const onScroll=()=>{const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;hd.classList.toggle('s',y>8);prog.style.transform=`scaleX(${h>0?y/h:0})`;const c=$('contact').getBoundingClientRect();ask.classList.toggle('on',y>innerHeight*.8&&c.top>innerHeight*.7);tlUpdate()};
 addEventListener('scroll',onScroll,{passive:true});
 const navA=$$('.nav a');const secIO=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)navA.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+x.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
-['top','work','experience','architecture','skills','path','writing','life','contact'].forEach(id=>$(id)&&secIO.observe($(id)));
+['top','work','experience','architecture','skills','certs','path','writing','life','contact'].forEach(id=>$(id)&&secIO.observe($(id)));
 $('kk').textContent=/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent)?'⌘K':'Ctrl K';
 
 /* ---------- theme ---------- */
@@ -641,7 +666,7 @@ $('pf').innerHTML=PF.map(p=>`<li><a href="#${p[1]}" data-go="${p[1]}">${e(p[0])}
 
 /* ---------- goTo with flash ---------- */
 function goTo(id){const el=$(id);if(!el)return;closePop();if(/^dan\d$/.test(id))setAcc(+id.slice(3),true);
- const big=el.offsetHeight>innerHeight*.7;el.scrollIntoView({behavior:RM?'auto':'smooth',block:big?'start':'center'});if(!/^(work|experience|architecture|skills|path|writing|life|contact|top)$/.test(id)){el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}}
+ const big=el.offsetHeight>innerHeight*.7;el.scrollIntoView({behavior:RM?'auto':'smooth',block:big?'start':'center'});if(!/^(work|experience|architecture|skills|certs|path|writing|life|contact|top)$/.test(id)){el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}}
 document.addEventListener('click',ev=>{const a=ev.target.closest('[data-go]');if(!a)return;ev.preventDefault();goTo(a.dataset.go)});
 
 /* ---------- path timeline ---------- */
@@ -674,7 +699,7 @@ const FAQ=[["What do you do at Danieli?","I'm a Business Data Analyst in ICT Inn
 ["Where are you based?","Between Udine and Venice, Italy. I speak Italian, English, Persian and Dari.",null],
 ["Can I see your CV?","Sure, here it is.",['Open CV','cv']],
 ["How can I contact you?","Email me at "+MAIL+". I'd be glad to talk data.",['Copy email','copy']]];
-const SECS=[["Work","work"],["Experience at Danieli","experience"],["Architecture","architecture"],["Skills","skills"],["Path","path"],["Writing","writing"],["Beyond the CV","life"],["Contact","contact"]];
+const SECS=[["Work","work"],["Experience at Danieli","experience"],["Architecture","architecture"],["Skills","skills"],["Certifications","certs"],["Path","path"],["Writing","writing"],["Beyond the CV","life"],["Contact","contact"]];
 const ACT=[["Copy email","copy","@"],["Download CV","dl","↓"],["Preview CV","cv","CV"],["Message on WhatsApp","wa","W"],["GitHub","gh","GH"],["Medium articles","md","M"],["Toggle light / dark","theme","◐"]];
 const items=[...FAQ.map((f,i)=>({g:'Ask Momo',lab:f[0],ic:'?',kind:'faq',i})),...SECS.map(s=>({g:'Go to',lab:s[0],ic:'#',kind:'go',id:s[1]})),...ACT.map(a=>({g:'Actions',lab:a[0],ic:a[2],kind:'act',a:a[1]}))];
 const cmd=$('cmd'),cin=$('cin'),clist=$('clist'),cans2=$('cans2');let vis2=[],sel=0;
@@ -695,6 +720,9 @@ addEventListener('keydown',ev=>{if((ev.metaKey||ev.ctrlKey)&&ev.key.toLowerCase(
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-cmd]');if(!b)return;if(cmd.open&&b.dataset.cmd!=='ask')cmd.close();doAct(b.dataset.cmd)});
 document.addEventListener('click',ev=>{const a=ev.target.closest('[data-t]');if(a)track(a.dataset.t)});
 
+/* ---------- typed section commands ---------- */
+const cio=new IntersectionObserver(es=>es.forEach(async x=>{if(!x.isIntersecting)return;cio.unobserve(x.target);const el=x.target,c=el.dataset.c;if(RM){el.innerHTML=hlLine(c);return}await sleep(250);for(let k=1;k<=c.length;k++){el.innerHTML=hlLine(c.slice(0,k))+'<span class="caret"></span>';await sleep(22)}el.innerHTML=hlLine(c)+'<span class="caret"></span>';setTimeout(()=>{el.innerHTML=hlLine(c)},2400)}),{rootMargin:'0px 0px -12% 0px'});
+$$('.cmd[data-c]').forEach(el=>cio.observe(el));
 observeRv();onScroll();
 })();
 </script>
