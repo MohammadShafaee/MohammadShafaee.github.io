@@ -372,3 +372,8 @@ dialog[open]{animation:din .45s var(--ease)}
 .axh .stp{display:flex;gap:4px}.axh .stp i{width:16px;height:3px;border-radius:2px;background:var(--line2)}.axh .stp i.on{background:var(--acc)}
 .axn{display:flex;justify-content:space-between;gap:10px;padding:16px 24px 24px;border-top:1px solid var(--line)}
 @media(max-width:700px){#ax .sheet{width:100vw}#ax[open]{display:flex;flex-direction:column;height:100dvh;width:100vw;margin:0}.dl{padding:22px}.dc{font-size:12px;padding:20px}}
+.lw{position:relative}.lb{width:auto;padding:0 10px;gap:6px;display:flex;font:500 12.5px var(--mono);color:var(--ink2)}.lb .fl2{font-size:15px;line-height:1}
+.lmenu{position:absolute;right:0;top:42px;min-width:180px;border-radius:14px;border:1px solid var(--line2);background:var(--card);box-shadow:0 24px 60px -20px rgba(0,0,0,.45);padding:6px;z-index:60;animation:sw .25s var(--ease)}
+.lmenu a{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:9px;text-decoration:none;font-size:14.5px}
+.lmenu a:hover{background:var(--bg2)}.lmenu a[aria-current]{color:var(--acct)}.lmenu a span{margin-left:auto;font:11.5px var(--mono);color:var(--mute)}
+@media(max-width:480px){#theme{display:none}.brand span:last-child{font-size:15px}.hd .w{gap:10px}}
