@@ -251,8 +251,8 @@ section{padding:112px 0 0}
 .zm:hover img{transform:scale(1.04)}
 .zm .cap{position:absolute;left:8px;bottom:8px;right:8px;font-size:12px;color:#fff;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);padding:4px 8px;border-radius:8px;width:fit-content;max-width:calc(100% - 16px)}
 .zm.port img{aspect-ratio:3/4}
-.thc{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:center;margin-top:14px;max-width:560px;border:1px solid var(--line);border-radius:14px;padding:10px;background:var(--card);text-align:left;width:100%}
-.thc img{border-radius:8px;aspect-ratio:4/3;object-fit:cover;width:100%}
+.thc{display:grid;grid-template-columns:72px 1fr;gap:16px;align-items:center;margin-top:14px;max-width:560px;border:1px solid var(--line);border-radius:14px;padding:10px;background:var(--card);text-align:left;width:100%}
+.thc img{border-radius:10px;width:72px;height:72px;aspect-ratio:1;object-fit:cover;align-self:center;background:#fff;border:1px solid var(--line)}
 .thc small{font:500 11px var(--mono);color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
 .thc b{display:block;font-size:15px;line-height:1.35;margin-top:4px;font-weight:600}
 .thc span{display:block;font-size:13px;color:var(--mute);margin-top:4px}
@@ -372,6 +372,14 @@ dialog[open]{animation:din .45s var(--ease)}
 .qbar{position:absolute;left:0;bottom:0;height:2px;background:var(--acc);width:calc(var(--qp,0)*100%);opacity:.6}
 @media(max-width:700px){.qx{height:125vh}.qq{max-width:none;font-size:clamp(26px,7.6vw,40px)}}
 @media (prefers-reduced-motion:reduce){.qx{height:auto}.qs{position:static;height:auto;padding:90px 0 40px}.qr{opacity:1;transform:none}}
+.arch{border-radius:24px}.dg{border-bottom:0}
+.ly::after{content:"↗";position:absolute;top:8px;right:10px;font-size:11px;color:var(--mute);opacity:.6}
+#ax .sheet{width:min(1000px,calc(100vw - 24px))}
+#ax .dp{border-top:1px solid var(--line)}
+.axh{display:flex;align-items:center;gap:8px;padding:16px 64px 16px 24px;font:500 12px var(--mono);color:var(--mute);flex-wrap:wrap}
+.axh .stp{display:flex;gap:4px}.axh .stp i{width:16px;height:3px;border-radius:2px;background:var(--line2)}.axh .stp i.on{background:var(--acc)}
+.axn{display:flex;justify-content:space-between;gap:10px;padding:16px 24px 24px;border-top:1px solid var(--line)}
+@media(max-width:700px){#ax .sheet{width:100vw}#ax[open]{display:flex;flex-direction:column;height:100dvh;width:100vw;margin:0}.dl{padding:22px}.dc{font-size:12px;padding:20px}}
 </style></head><body>
 <a class="sr" href="#main">Skip to content</a>
 <header class="hd" id="hd"><div class="w">
@@ -442,9 +450,9 @@ dialog[open]{animation:din .45s var(--ease)}
  <div class="shd"><div><p class="eb rv">Architecture</p><h2 class="rv">How I'd architect a data &amp; AI platform for manufacturing.</h2></div><p class="lede rv" style="max-width:40ch;margin:0">Pick a layer: the problem it solves, the code, my decisions and how it fails. An illustrative reference, not a company system.</p></div>
  <div class="arch rv">
   <div class="dg"><div class="dgi" id="dgi"></div></div>
-  <div class="dp" id="dp"></div>
+  
  </div>
- <p class="ahint rv"><kbd>←</kbd><kbd>→</kbd> to move between layers</p>
+ <p class="ahint rv">Tap any layer to open its explanation and code.</p>
 </div></section>
 
 <div class="qx" aria-hidden="true" data-q="skills.groupby(&quot;type&quot;).agg(list)" data-r="4 groups · only skills with proof"><div class="qs"><div class="w"><div class="qh">scroll to run ↓</div><div class="qq"><span class="qp">$</span><span class="qt"></span><span class="caret"></span></div><div class="qr"></div></div></div></div>
@@ -478,7 +486,7 @@ dialog[open]{animation:din .45s var(--ease)}
   <div class="st rv"><time>2022 – 2025</time><div><h3>Bachelor's in Digital Management</h3><p>Ca' Foscari University of Venice with H-Farm College.</p>
    <div class="lg2"><img src="logo-cafoscari.png" alt="Ca' Foscari University of Venice" height="30"><img src="logo-hfarm.png" alt="H-Farm College" height="30"></div>
    <div class="gal"><button class="zm" type="button" data-zoom="graduation.jpg"><img src="graduation.jpg" alt="Graduation day in Piazza San Marco, Venice" loading="lazy" width="1400" height="932"><span class="cap">Graduation day, Piazza San Marco</span></button><button class="zm port" type="button" data-zoom="hfarm-graduation.jpg"><img src="hfarm-graduation.jpg" alt="H-Farm College graduation ceremony" loading="lazy" width="450" height="600"><span class="cap">H-Farm ceremony</span></button><button class="zm port" type="button" data-zoom="hackathon.jpg" id="ev-hack"><img src="hackathon.jpg" alt="H-ACK hackathon at H-Farm" loading="lazy" width="750" height="1000"><span class="cap">H-ACK hackathon</span></button></div>
-   <button class="thc" type="button" data-zoom="thesis.jpg"><img src="thesis.jpg" alt="Thesis title page" loading="lazy" width="900" height="745"><div><small>Bachelor thesis · 2024/25</small><b>Aligning data infrastructure with enterprise architecture</b><span>A case study in Danieli Group · supervisor Prof. Paolo Falcarin</span></div></button>
+   <button class="thc" type="button" data-zoom="thesis.jpg"><img src="thesis-thumb.jpg" alt="Ca' Foscari seal from the thesis title page" loading="lazy" width="240" height="240"><div><small>Bachelor thesis · 2024/25</small><b>Aligning data infrastructure with enterprise architecture</b><span>A case study in Danieli Group · supervisor Prof. Paolo Falcarin</span></div></button>
   </div></div>
   <div class="st rv" id="ev-talk"><time>On stage</time><div><h3>The ethics of AI in healthcare</h3><p>Presented our group's case to a live audience: how a hospital should use AI to help diagnose a fatal disease, with equity at the centre.</p><div class="gal" style="grid-template-columns:1fr;max-width:240px"><button class="zm port" type="button" data-video="ethics.mp4"><img src="ethics-poster.jpg" alt="Mohammad presenting the AI ethics talk" loading="lazy" width="540" height="960"><span class="cap">▶ 23 seconds, with sound</span></button></div></div></div>
   <div class="st rv" id="ev-book"><time>In print</time><div><h3>Featured in a book</h3><p>I was interviewed for <i>25 storie di accoglienza, solidarietà, autonomia</i> (Altreconomia). My journey from Kabul to Ca' Foscari, and on to data work at Danieli, became the chapter “Come espugnare Ca' Foscari”.</p><div class="gal" style="grid-template-columns:1fr 1fr;max-width:420px"><button class="zm port" type="button" data-zoom="book-cover.jpg"><img src="book-cover.jpg" alt="Book cover of 25 storie" loading="lazy" width="842" height="1000"></button><button class="zm port" type="button" data-zoom="book.jpg"><img src="book.jpg" alt="Opening page of the chapter about Mohammad" loading="lazy" width="675" height="1200"></button></div></div></div>
@@ -517,6 +525,7 @@ dialog[open]{animation:din .45s var(--ease)}
 <div class="toast" id="toast" role="status"></div>
 
 <dialog id="cs" aria-label="Case study"><div class="sheet"><button class="x" type="button" data-close aria-label="Close">✕</button><div id="csb"></div></div></dialog>
+<dialog id="ax" aria-label="Architecture layer"><div class="sheet"><button class="x" type="button" data-close aria-label="Close">✕</button><div id="axb"></div></div></dialog>
 <dialog id="lb" aria-label="Media viewer"><div class="sheet"><button class="x" type="button" data-close aria-label="Close">✕</button><div id="lbb"></div></div></dialog>
 <dialog id="cmd" aria-label="Command menu"><div class="box">
  <div class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="cin" type="text" placeholder="Ask a question or jump to a section…" autocomplete="off" aria-label="Search" aria-controls="clist"><kbd>esc</kbd></div>
@@ -659,11 +668,13 @@ const ORDER=['src','brz','slv','gld','sem','bi','ai','sec','ops'];
 const ly=k=>`<button class="ly" type="button" data-l="${k}" id="ly-${k}"><b>${e(XN[k][0])}</b><small>${e(XSUB[k])}</small></button>`;
 $('dgi').innerHTML=`<svg class="wire" id="wire" aria-hidden="true"></svg><div class="col"><small>1 · INGEST</small>${ly('src')}</div><div class="col med"><small>2 · MEDALLION</small>${['brz','slv','gld'].map(ly).join('')}</div><div class="col"><small>3 · SEMANTIC</small>${ly('sem')}</div><div class="col"><small>4 · CONSUME</small>${ly('bi')}${ly('ai')}</div><div class="rail"><small>CROSS-CUTTING · EVERY LAYER</small>${ly('sec')}${ly('ops')}</div>`;
 let cur='brz';
-function showLayer(k,anim=true){cur=k;$$('.ly').forEach(b=>{b.classList.toggle('on',b.dataset.l===k);b.setAttribute('aria-pressed',b.dataset.l===k)});const x=XN[k];
- $('dp').innerHTML=`<div class="dl${anim?' swap':''}"><div class="tk"><span class="dot"></span>${e(XSUB[k])}</div><h3 style="margin-top:10px">${e(x[0])}</h3><p class="pr">${e(x[1])}</p><div class="chips" style="margin:0">${XTECH[k].map(t=>`<span>${e(t)}</span>`).join('')}</div><h4>Design decisions</h4><ul>${x[2].map(t=>`<li>${e(t)}</li>`).join('')}</ul><h4>Failure modes</h4><ul class="fm">${x[3].map(t=>`<li>${e(t)}</li>`).join('')}</ul></div><div class="dc${anim?' swap':''}"><span class="fn">${XFILE[k]}</span><pre>${hl(XCODE[k])}</pre></div>`}
-$('dgi').addEventListener('click',ev=>{const b=ev.target.closest('[data-l]');if(b){showLayer(b.dataset.l);track('arch-'+b.dataset.l)}});
-$('architecture').addEventListener('keydown',ev=>{if(ev.key!=='ArrowRight'&&ev.key!=='ArrowLeft')return;const i=ORDER.indexOf(cur),n=(i+(ev.key==='ArrowRight'?1:-1)+ORDER.length)%ORDER.length;showLayer(ORDER[n]);$('ly-'+ORDER[n]).focus();ev.preventDefault()});
-showLayer('brz',false);
+function showLayer(k,anim=true){cur=k;$$('.ly').forEach(b=>{b.classList.toggle('on',b.dataset.l===k);b.setAttribute('aria-pressed',b.dataset.l===k)});const x=XN[k],n=ORDER.indexOf(k);
+ $('axb').innerHTML=`<div class="axh"><span>Layer ${n+1} / ${ORDER.length}</span><span class="stp">${ORDER.map(o=>`<i class="${o===k?'on':''}"></i>`).join('')}</span></div><div class="dp"><div class="dl${anim?' swap':''}"><div class="tk"><span class="dot"></span>${e(XSUB[k])}</div><h3 style="margin-top:10px">${e(x[0])}</h3><p class="pr">${e(x[1])}</p><div class="chips" style="margin:0">${XTECH[k].map(t=>`<span>${e(t)}</span>`).join('')}</div><h4>Design decisions</h4><ul>${x[2].map(t=>`<li>${e(t)}</li>`).join('')}</ul><h4>Failure modes</h4><ul class="fm">${x[3].map(t=>`<li>${e(t)}</li>`).join('')}</ul></div><div class="dc${anim?' swap':''}"><span class="fn">${XFILE[k]}</span><pre>${hl(XCODE[k])}</pre></div></div><div class="axn"><button class="btn sm" type="button" data-ax="-1">← ${e(XN[ORDER[(n+ORDER.length-1)%ORDER.length]][0])}</button><button class="btn sm p" type="button" data-ax="1">${e(XN[ORDER[(n+1)%ORDER.length]][0])} →</button></div>`}
+const stepL=d=>{showLayer(ORDER[(ORDER.indexOf(cur)+d+ORDER.length)%ORDER.length]);$('ax').querySelector('.sheet').scrollTop=0};
+$('axb').addEventListener('click',ev=>{const b=ev.target.closest('[data-ax]');if(b)stepL(+b.dataset.ax)});
+$('ax').addEventListener('keydown',ev=>{if(ev.key==='ArrowRight'||ev.key==='ArrowLeft'){ev.preventDefault();stepL(ev.key==='ArrowRight'?1:-1)}});
+$('dgi').addEventListener('click',ev=>{const b=ev.target.closest('[data-l]');if(b){showLayer(b.dataset.l);openDlg($('ax'));track('arch-'+b.dataset.l)}});
+showLayer('brz',false);$$('.ly').forEach(b=>{b.classList.remove('on');b.removeAttribute('aria-pressed')});
 function wires(){const svg=$('wire'),box=$('dgi').getBoundingClientRect();if(!box.width)return;const c=(k,side)=>{const r=$('ly-'+k).getBoundingClientRect();return[side==='r'?r.right-box.left:r.left-box.left,r.top-box.top+r.height/2]};
  const L=[['src','brz'],['brz','slv'],['slv','gld'],['gld','sem'],['sem','bi'],['sem','ai']];let o='';
  L.forEach(([a,b],i)=>{const [x1,y1]=c(a,'r'),[x2,y2]=c(b,'l');let d;if(x2>x1+4){const mx=(x1+x2)/2;d=`M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`}else{const ra=$('ly-'+a).getBoundingClientRect(),rb=$('ly-'+b).getBoundingClientRect();const xa=ra.left-box.left+16,xb=rb.left-box.left+16;d=`M${xa},${ra.bottom-box.top} L${xb},${rb.top-box.top}`}

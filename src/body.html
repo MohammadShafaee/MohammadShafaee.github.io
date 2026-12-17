@@ -67,9 +67,9 @@
  <div class="shd"><div><p class="eb rv">Architecture</p><h2 class="rv">How I'd architect a data &amp; AI platform for manufacturing.</h2></div><p class="lede rv" style="max-width:40ch;margin:0">Pick a layer: the problem it solves, the code, my decisions and how it fails. An illustrative reference, not a company system.</p></div>
  <div class="arch rv">
   <div class="dg"><div class="dgi" id="dgi"></div></div>
-  <div class="dp" id="dp"></div>
+  
  </div>
- <p class="ahint rv"><kbd>←</kbd><kbd>→</kbd> to move between layers</p>
+ <p class="ahint rv">Tap any layer to open its explanation and code.</p>
 </div></section>
 
 <div class="qx" aria-hidden="true" data-q="skills.groupby(&quot;type&quot;).agg(list)" data-r="4 groups · only skills with proof"><div class="qs"><div class="w"><div class="qh">scroll to run ↓</div><div class="qq"><span class="qp">$</span><span class="qt"></span><span class="caret"></span></div><div class="qr"></div></div></div></div>
@@ -103,7 +103,7 @@
   <div class="st rv"><time>2022 – 2025</time><div><h3>Bachelor's in Digital Management</h3><p>Ca' Foscari University of Venice with H-Farm College.</p>
    <div class="lg2"><img src="../logo-cafoscari.png" alt="Ca' Foscari University of Venice" height="30"><img src="../logo-hfarm.png" alt="H-Farm College" height="30"></div>
    <div class="gal"><button class="zm" type="button" data-zoom="../graduation.jpg"><img src="../graduation.jpg" alt="Graduation day in Piazza San Marco, Venice" loading="lazy" width="1400" height="932"><span class="cap">Graduation day, Piazza San Marco</span></button><button class="zm port" type="button" data-zoom="../hfarm-graduation.jpg"><img src="../hfarm-graduation.jpg" alt="H-Farm College graduation ceremony" loading="lazy" width="450" height="600"><span class="cap">H-Farm ceremony</span></button><button class="zm port" type="button" data-zoom="../hackathon.jpg" id="ev-hack"><img src="../hackathon.jpg" alt="H-ACK hackathon at H-Farm" loading="lazy" width="750" height="1000"><span class="cap">H-ACK hackathon</span></button></div>
-   <button class="thc" type="button" data-zoom="../thesis.jpg"><img src="../thesis.jpg" alt="Thesis title page" loading="lazy" width="900" height="745"><div><small>Bachelor thesis · 2024/25</small><b>Aligning data infrastructure with enterprise architecture</b><span>A case study in Danieli Group · supervisor Prof. Paolo Falcarin</span></div></button>
+   <button class="thc" type="button" data-zoom="../thesis.jpg"><img src="../thesis-thumb.jpg" alt="Ca' Foscari seal from the thesis title page" loading="lazy" width="240" height="240"><div><small>Bachelor thesis · 2024/25</small><b>Aligning data infrastructure with enterprise architecture</b><span>A case study in Danieli Group · supervisor Prof. Paolo Falcarin</span></div></button>
   </div></div>
   <div class="st rv" id="ev-talk"><time>On stage</time><div><h3>The ethics of AI in healthcare</h3><p>Presented our group's case to a live audience: how a hospital should use AI to help diagnose a fatal disease, with equity at the centre.</p><div class="gal" style="grid-template-columns:1fr;max-width:240px"><button class="zm port" type="button" data-video="../ethics.mp4"><img src="../ethics-poster.jpg" alt="Mohammad presenting the AI ethics talk" loading="lazy" width="540" height="960"><span class="cap">▶ 23 seconds, with sound</span></button></div></div></div>
   <div class="st rv" id="ev-book"><time>In print</time><div><h3>Featured in a book</h3><p>I was interviewed for <i>25 storie di accoglienza, solidarietà, autonomia</i> (Altreconomia). My journey from Kabul to Ca' Foscari, and on to data work at Danieli, became the chapter “Come espugnare Ca' Foscari”.</p><div class="gal" style="grid-template-columns:1fr 1fr;max-width:420px"><button class="zm port" type="button" data-zoom="../book-cover.jpg"><img src="../book-cover.jpg" alt="Book cover of 25 storie" loading="lazy" width="842" height="1000"></button><button class="zm port" type="button" data-zoom="../book.jpg"><img src="../book.jpg" alt="Opening page of the chapter about Mohammad" loading="lazy" width="675" height="1200"></button></div></div></div>
@@ -142,6 +142,7 @@
 <div class="toast" id="toast" role="status"></div>
 
 <dialog id="cs" aria-label="Case study"><div class="sheet"><button class="x" type="button" data-close aria-label="Close">✕</button><div id="csb"></div></div></dialog>
+<dialog id="ax" aria-label="Architecture layer"><div class="sheet"><button class="x" type="button" data-close aria-label="Close">✕</button><div id="axb"></div></div></dialog>
 <dialog id="lb" aria-label="Media viewer"><div class="sheet"><button class="x" type="button" data-close aria-label="Close">✕</button><div id="lbb"></div></div></dialog>
 <dialog id="cmd" aria-label="Command menu"><div class="box">
  <div class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="cin" type="text" placeholder="Ask a question or jump to a section…" autocomplete="off" aria-label="Search" aria-controls="clist"><kbd>esc</kbd></div>

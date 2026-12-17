@@ -243,8 +243,8 @@ section{padding:112px 0 0}
 .zm:hover img{transform:scale(1.04)}
 .zm .cap{position:absolute;left:8px;bottom:8px;right:8px;font-size:12px;color:#fff;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);padding:4px 8px;border-radius:8px;width:fit-content;max-width:calc(100% - 16px)}
 .zm.port img{aspect-ratio:3/4}
-.thc{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:center;margin-top:14px;max-width:560px;border:1px solid var(--line);border-radius:14px;padding:10px;background:var(--card);text-align:left;width:100%}
-.thc img{border-radius:8px;aspect-ratio:4/3;object-fit:cover;width:100%}
+.thc{display:grid;grid-template-columns:72px 1fr;gap:16px;align-items:center;margin-top:14px;max-width:560px;border:1px solid var(--line);border-radius:14px;padding:10px;background:var(--card);text-align:left;width:100%}
+.thc img{border-radius:10px;width:72px;height:72px;aspect-ratio:1;object-fit:cover;align-self:center;background:#fff;border:1px solid var(--line)}
 .thc small{font:500 11px var(--mono);color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
 .thc b{display:block;font-size:15px;line-height:1.35;margin-top:4px;font-weight:600}
 .thc span{display:block;font-size:13px;color:var(--mute);margin-top:4px}
@@ -364,3 +364,11 @@ dialog[open]{animation:din .45s var(--ease)}
 .qbar{position:absolute;left:0;bottom:0;height:2px;background:var(--acc);width:calc(var(--qp,0)*100%);opacity:.6}
 @media(max-width:700px){.qx{height:125vh}.qq{max-width:none;font-size:clamp(26px,7.6vw,40px)}}
 @media (prefers-reduced-motion:reduce){.qx{height:auto}.qs{position:static;height:auto;padding:90px 0 40px}.qr{opacity:1;transform:none}}
+.arch{border-radius:24px}.dg{border-bottom:0}
+.ly::after{content:"↗";position:absolute;top:8px;right:10px;font-size:11px;color:var(--mute);opacity:.6}
+#ax .sheet{width:min(1000px,calc(100vw - 24px))}
+#ax .dp{border-top:1px solid var(--line)}
+.axh{display:flex;align-items:center;gap:8px;padding:16px 64px 16px 24px;font:500 12px var(--mono);color:var(--mute);flex-wrap:wrap}
+.axh .stp{display:flex;gap:4px}.axh .stp i{width:16px;height:3px;border-radius:2px;background:var(--line2)}.axh .stp i.on{background:var(--acc)}
+.axn{display:flex;justify-content:space-between;gap:10px;padding:16px 24px 24px;border-top:1px solid var(--line)}
+@media(max-width:700px){#ax .sheet{width:100vw}#ax[open]{display:flex;flex-direction:column;height:100dvh;width:100vw;margin:0}.dl{padding:22px}.dc{font-size:12px;padding:20px}}
