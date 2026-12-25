@@ -410,7 +410,7 @@ dialog[open]{animation:din .45s var(--ease)}
 .mnav a{padding:13px 2px;font-size:16px;font-weight:500;text-decoration:none;border-bottom:1px solid var(--line);display:flex;justify-content:space-between}
 .mnav a:last-child{border-bottom:0}.mnav a::after{content:"→";color:var(--mute)}
 @media(max-width:900px){.hb{display:flex}}
-@media(min-width:901px){.mnav{display:none!important}}
+
 .av{width:34px;height:34px;border-radius:50%;object-fit:cover;flex:none;box-shadow:none}
 @media(max-width:480px){.av{width:30px;height:30px}}
 .mnav .w{height:auto;display:grid;align-items:stretch;gap:0}
@@ -530,3 +530,5 @@ html.pre .gc *,html.pre .gct,html.pre .rv{animation-play-state:paused!important}
 .cgr span b{font-weight:500;color:var(--acct)}
 .cgr.on span{opacity:1;transform:none}
 @media(max-width:480px){.bn{display:none}}
+.nav{display:none!important}.hb{display:flex!important}.hr{margin-left:auto}
+@media(min-width:901px){.mnav{position:absolute;right:max(24px,calc((100vw - var(--w))/2 + 24px));top:64px;width:300px;border:1px solid var(--line2);border-radius:16px;background:var(--card);box-shadow:0 24px 60px -20px rgba(0,0,0,.45)}.mnav .w{padding:6px 16px 12px}}
