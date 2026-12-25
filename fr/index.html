@@ -412,25 +412,40 @@ dialog[open]{animation:din .45s var(--ease)}
 .hero .qnav{margin-top:8px}
 @media(max-width:480px){.hd .w{gap:8px}.hr{gap:6px}.lcd{display:none}.lb{padding:0 9px}.kbtn{padding:0 9px}.mk{width:26px;height:26px}.brand{gap:8px;min-width:0}.bn{min-width:0}.bn b,.bn small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hero{padding-top:24px}}
 @media(max-width:480px){.bz{display:none}}
+.proof{margin:20px 0 0;font:500 13px/1.6 var(--mono);color:var(--mute)}
+.hb{display:none;flex-direction:column;gap:4px;align-items:center;justify-content:center}.hb i{display:block;width:15px;height:1.5px;background:currentColor;border-radius:1px;transition:transform .3s var(--ease),opacity .2s}
+.hb[aria-expanded=true] i:nth-child(1){transform:translateY(5.5px) rotate(45deg)}.hb[aria-expanded=true] i:nth-child(2){opacity:0}.hb[aria-expanded=true] i:nth-child(3){transform:translateY(-5.5px) rotate(-45deg)}
+.mnav{border-top:1px solid var(--line);animation:sw .3s var(--ease)}
+.mnav .w{display:grid;padding-top:6px;padding-bottom:10px}
+.mnav a{padding:13px 2px;font-size:16px;font-weight:500;text-decoration:none;border-bottom:1px solid var(--line);display:flex;justify-content:space-between}
+.mnav a:last-child{border-bottom:0}.mnav a::after{content:"→";color:var(--mute)}
+@media(max-width:900px){.hb{display:flex}}
+@media(min-width:901px){.mnav{display:none!important}}
+.av{width:34px;height:34px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--acc)}
+@media(max-width:480px){.av{width:30px;height:30px}}
+.mnav .w{height:auto;display:grid;align-items:stretch;gap:0}
+.mnav{background:var(--bg)}
 </style></head><body>
 <a class="sr" href="#main">Aller au contenu</a>
 <header class="hd" id="hd"><div class="w">
- <a class="brand" href="#top" aria-label="Mohammad Shafaee, retour en haut"><span class="mk">MS</span><span class="bn"><b>Mohammad Shafaee</b><small><span class="bz">Business </span>Data Analyst · Danieli</small></span></a>
- <nav class="nav" aria-label="Sections"><a href="#work">Projets</a><a href="#experience">Expérience</a><a href="#path">Parcours</a><a href="#skills">Compétences</a><a href="#certs">Certifs</a><a href="#architecture">Architecture</a><a href="#writing">Articles</a></nav>
+ <a class="brand" href="#top" aria-label="Mohammad Shafaee, retour en haut"><img class="av" src="../avatar.jpg" alt="" width="32" height="32"><span class="bn"><b>Mohammad Shafaee</b><small><span class="bz">Business </span>Data Analyst · Danieli</small></span></a>
+ <nav class="nav" aria-label="Sections"><a href="#work">Projets</a><a href="#experience">Expérience</a><a href="#path">Parcours</a><a href="#skills">Compétences</a><a href="#certs">Certifs</a></nav>
  <div class="hr">
   <button class="kbtn" id="kopen" type="button" aria-label="Ouvrir le menu : chercher, demander, naviguer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="t">Demander ou aller à…</span><kbd id="kk">⌘K</kbd></button>
   <div class="lw"><button class="ib lb" id="lang" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Langue"></button><div class="lmenu" id="lmenu" hidden></div></div>
   <button class="ib" id="theme" type="button" aria-label="Thème clair ou sombre"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
   <a class="btn sm p" href="../CV-Mohammad-Shafaee.pdf" target="_blank" rel="noopener" data-t="cv-open">CV</a>
+  <button class="ib hb" id="hb" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Menu"><i></i><i></i><i></i></button>
  </div>
-</div><div class="prog" id="prog"></div></header>
+</div>
+<nav class="mnav" id="mnav" aria-label="Sections" hidden><div class="w"><a href="#work">Projets</a><a href="#experience">Expérience</a><a href="#path">Parcours</a><a href="#skills">Compétences</a><a href="#certs">Certifs</a></div></nav><div class="prog" id="prog"></div></header>
 
 <main id="main">
 <section class="hero" id="top"><div class="w">
  <div class="hg">
   <div>
-   <nav class="qnav rv" aria-label="Sections"><a href="#work">Projets</a><a href="#experience">Expérience</a><a href="#path">Parcours</a><a href="#skills">Compétences</a><a href="#certs">Certifs</a><a href="#architecture">Architecture</a><a href="#writing">Articles</a></nav>
-   <h1 class="h1 rv" style="--rd:1">Je construis des <em>agents IA</em> qui répondent à partir de données industrielles fiables.</h1>
+      <h1 class="h1 rv" style="--rd:1"><em>Des agents IA</em> qui répondent sur les données d’usine. <span class="a">En quelques secondes, pas en semaines de tickets.</span></h1>
+   <p class="proof rv" style="--rd:2">5+ agents IA en pilote · 50+ reportings · Databricks · Azure · Power BI</p>
   </div>
   <div class="con rv" style="--rd:2" id="con" aria-label="Démo : interroger les données en langage naturel">
    <div class="cbar"><i></i><i></i><i></i><span>ask-your-data</span><b>données d’exemple</b></div>
@@ -660,6 +675,9 @@ const root=document.documentElement;
 try{const t=localStorage.getItem('ms-theme');if(t)root.dataset.theme=t}catch(_){}
 const toggleTheme=()=>{const cur=root.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');const nx=cur==='dark'?'light':'dark';const go=()=>{root.dataset.theme=nx;try{localStorage.setItem('ms-theme',nx)}catch(_){}};document.startViewTransition&&!RM?document.startViewTransition(go):go();track('theme-'+nx)};
 $('theme').addEventListener('click',toggleTheme);
+const hb=$('hb'),mnav=$('mnav');const setM=o=>{mnav.hidden=!o;hb.setAttribute('aria-expanded',o)};
+hb.addEventListener('click',()=>setM(mnav.hidden));mnav.addEventListener('click',ev=>{if(ev.target.closest('a'))setM(false)});
+addEventListener('keydown',ev=>{if(ev.key==='Escape')setM(false)});
 /* ---------- language ---------- */
 const LANGS=[['en','🇬🇧','English','/'],['it','🇮🇹','Italiano','/it/'],['de','🇩🇪','Deutsch','/de/'],['fr','🇫🇷','Français','/fr/']];
 const CUR=root.lang||'en',CL=LANGS.find(l=>l[0]===CUR)||LANGS[0];

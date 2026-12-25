@@ -37,6 +37,9 @@ const root=document.documentElement;
 try{const t=localStorage.getItem('ms-theme');if(t)root.dataset.theme=t}catch(_){}
 const toggleTheme=()=>{const cur=root.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');const nx=cur==='dark'?'light':'dark';const go=()=>{root.dataset.theme=nx;try{localStorage.setItem('ms-theme',nx)}catch(_){}};document.startViewTransition&&!RM?document.startViewTransition(go):go();track('theme-'+nx)};
 $('theme').addEventListener('click',toggleTheme);
+const hb=$('hb'),mnav=$('mnav');const setM=o=>{mnav.hidden=!o;hb.setAttribute('aria-expanded',o)};
+hb.addEventListener('click',()=>setM(mnav.hidden));mnav.addEventListener('click',ev=>{if(ev.target.closest('a'))setM(false)});
+addEventListener('keydown',ev=>{if(ev.key==='Escape')setM(false)});
 /* ---------- language ---------- */
 const LANGS=[['en','🇬🇧','English','/'],['it','🇮🇹','Italiano','/it/'],['de','🇩🇪','Deutsch','/de/'],['fr','🇫🇷','Français','/fr/']];
 const CUR=root.lang||'en',CL=LANGS.find(l=>l[0]===CUR)||LANGS[0];
