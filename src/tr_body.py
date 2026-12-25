@@ -19,7 +19,7 @@ T = [
 ('<small class="gk">Why</small>', '<small class="gk">Perché</small>', '<small class="gk">Warum</small>', '<small class="gk">Pourquoi</small>'),
 ('Data for <em>everyone</em>.</h1>', 'I dati, <em>per tutti</em>.</h1>', 'Daten für <em>alle</em>.</h1>', 'Les données, <em>pour tous</em>.</h1>'),
 ('<tspan x="120">DATA FOR</tspan><tspan x="120" dy="11">EVERYONE</tspan>', '<tspan x="120">DATI</tspan><tspan x="120" dy="11">PER TUTTI</tspan>', '<tspan x="120">DATEN</tspan><tspan x="120" dy="11">FÜR ALLE</tspan>', '<tspan x="120">DONNÉES</tspan><tspan x="120" dy="11">POUR TOUS</tspan>'),
-('>AI AGENTS · REPORTING · ALERTS · SEMANTIC MODELS</textPath>', '>AGENTI AI · REPORTISTICA · ALERT · MODELLI SEMANTICI</textPath>', '>KI-AGENTEN · REPORTING · ALERTS · SEMANTISCHE MODELLE</textPath>', '>AGENTS IA · REPORTING · ALERTES · MODÈLES SÉMANTIQUES</textPath>'),
+('>AI AGENTS · CHAT WITH YOUR DATA · REPORTING · ALERTS</textPath>', '>AGENTI AI · CHAT WITH YOUR DATA · REPORTISTICA · ALERT</textPath>', '>KI-AGENTEN · CHAT WITH YOUR DATA · REPORTING · ALERTS</textPath>', '>AGENTS IA · CHAT WITH YOUR DATA · REPORTING · ALERTES</textPath>'),
 ('aria-label="Menu"', 'aria-label="Menu"', 'aria-label="Menü"', 'aria-label="Menu"'),
 ('aria-label="Illustrative demo: asking data a question in plain language"', 'aria-label="Demo illustrativa: fare una domanda ai dati in linguaggio naturale"', 'aria-label="Demo: Daten in natürlicher Sprache befragen"', 'aria-label="Démo : interroger les données en langage naturel"'),
 ('<b>sample data</b>', '<b>dati di esempio</b>', '<b>Beispieldaten</b>', '<b>données d’exemple</b>'),
