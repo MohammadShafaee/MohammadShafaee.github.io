@@ -22,7 +22,6 @@ T = [
 ('See the work <span', 'Guarda i progetti <span', 'Projekte ansehen <span', 'Voir les projets <span'),
 ('data-t="cv-download">Download CV</a><button', 'data-t="cv-download">Scarica il CV</a><button', 'data-t="cv-download">CV herunterladen</a><button', 'data-t="cv-download">Télécharger le CV</a><button'),
 ('>or ask me something</button>', '>oppure chiedimi qualcosa</button>', '>oder frag mich etwas</button>', '>ou posez-moi une question</button>'),
-('<small>Daily stack</small>', '<small>Stack quotidiano</small>', '<small>Täglicher Stack</small>', '<small>Stack au quotidien</small>'),
 ('aria-label="Illustrative demo: asking data a question in plain language"', 'aria-label="Demo illustrativa: fare una domanda ai dati in linguaggio naturale"', 'aria-label="Demo: Daten in natürlicher Sprache befragen"', 'aria-label="Démo : interroger les données en langage naturel"'),
 ('<b>sample data</b>', '<b>dati di esempio</b>', '<b>Beispieldaten</b>', '<b>données d’exemple</b>'),
 ('<div class="u">Question</div>', '<div class="u">Domanda</div>', '<div class="u">Frage</div>', '<div class="u">Question</div>'),
