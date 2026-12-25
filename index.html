@@ -398,6 +398,11 @@ dialog[open]{animation:din .45s var(--ease)}
 .sgb>.cl{overflow:hidden;padding:0 2px}.sg.open .sgb>.cl{padding-bottom:22px}
 .si{display:inline-grid;place-items:center;width:14px;height:14px;flex:none}.si svg,.si img{width:14px;height:14px;object-fit:contain}
 .si svg[stroke]{color:var(--mute)}
+.qnav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px}
+.qnav a{font-size:13.5px;font-weight:500;text-decoration:none;padding:7px 13px;border-radius:999px;border:1px solid var(--line2);background:var(--card);color:var(--ink2);transition:border-color .2s,color .2s,background .2s,transform .2s var(--ease)}
+.qnav a:hover{border-color:var(--acc);color:var(--ink);transform:translateY(-1px)}
+@media(max-width:700px){.qnav{flex-wrap:nowrap;overflow-x:auto;margin:0 -24px 22px;padding:2px 24px;scrollbar-width:none}.qnav::-webkit-scrollbar{display:none}.qnav a{flex:none}.who{margin-bottom:18px}}
+.hg>div{min-width:0}
 </style></head><body>
 <a class="sr" href="#main">Skip to content</a>
 <header class="hd" id="hd"><div class="w">
@@ -416,8 +421,8 @@ dialog[open]{animation:din .45s var(--ease)}
  <div class="hg">
   <div>
    <a class="who rv" href="#experience"><img src="logo-danieli.png" alt="" width="44" height="22">Business Data Analyst · Danieli</a>
-   <h1 class="h1 rv" style="--rd:1">I turn industrial data into <em>reports people trust</em>, <span class="a">and AI agents they can ask.</span></h1>
-   <p class="lede rv" style="--rd:2">I build Power BI reporting end to end and AI agents on Databricks and Azure, with Python, PySpark and SQL. Clean, governed data first. A human always in the loop.</p>
+   <nav class="qnav rv" aria-label="Sections"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#path">Path</a><a href="#skills">Skills</a><a href="#certs">Certs</a><a href="#architecture">Architecture</a><a href="#writing">Writing</a></nav>
+   <h1 class="h1 rv" style="--rd:1">I build <em>AI agents</em> that answer from trusted industrial data.</h1>
    <div class="ctas rv" style="--rd:3"><a class="btn p" href="#work">See the work <span aria-hidden="true">↓</span></a><a class="btn" href="CV-Mohammad-Shafaee.pdf" download data-t="cv-download">Download CV</a><button class="lnk" type="button" data-cmd="ask" style="background:none;border-top:0;border-left:0;border-right:0;padding:0">or ask me something</button></div>
    <div class="stack rv" style="--rd:4"><small>Daily stack</small><img src="logo-databricks-icon.png" alt="Databricks" height="20"><img src="logo-azure.png" alt="Azure" height="20"><img src="logo-powerbi.png" alt="Power BI" height="20"><img src="logo-sap.png" alt="SAP" height="20"></div>
   </div>
