@@ -403,10 +403,19 @@ dialog[open]{animation:din .45s var(--ease)}
 .qnav a:hover{border-color:var(--acc);color:var(--ink);transform:translateY(-1px)}
 @media(max-width:700px){.qnav{flex-wrap:nowrap;overflow-x:auto;margin:0 -24px 22px;padding:2px 24px;scrollbar-width:none}.qnav::-webkit-scrollbar{display:none}.qnav a{flex:none}.who{margin-bottom:18px}}
 .hg>div{min-width:0}
+.qnav{gap:6px}
+.qnav a{border-radius:8px;padding:6px 11px;font-size:13px}
+@media(max-width:700px){.qnav{display:grid;grid-template-columns:repeat(4,1fr);overflow:visible;margin:0 0 22px;padding:0}.qnav a{text-align:center;padding:7px 4px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+.bn{display:flex;flex-direction:column;line-height:1.15}.bn b{font-weight:600}.bn small{font:500 11px var(--mono);color:var(--mute);letter-spacing:.01em;margin-top:2px}
+@media(max-width:480px){.bn b{font-size:15px}.bn small{font-size:10px}}
+@media(max-width:700px){.qnav{display:flex;flex-wrap:wrap}.qnav a{padding:7px 10px;font-size:12.5px;overflow:visible}}
+.hero .qnav{margin-top:8px}
+@media(max-width:480px){.hd .w{gap:8px}.hr{gap:6px}.lcd{display:none}.lb{padding:0 9px}.kbtn{padding:0 9px}.mk{width:26px;height:26px}.brand{gap:8px;min-width:0}.bn{min-width:0}.bn b,.bn small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hero{padding-top:24px}}
+@media(max-width:480px){.bz{display:none}}
 </style></head><body>
 <a class="sr" href="#main">Vai al contenuto</a>
 <header class="hd" id="hd"><div class="w">
- <a class="brand" href="#top" aria-label="Mohammad Shafaee, torna su"><span class="mk">MS</span><span>Mohammad Shafaee</span></a>
+ <a class="brand" href="#top" aria-label="Mohammad Shafaee, torna su"><span class="mk">MS</span><span class="bn"><b>Mohammad Shafaee</b><small><span class="bz">Business </span>Data Analyst · Danieli</small></span></a>
  <nav class="nav" aria-label="Sezioni"><a href="#work">Progetti</a><a href="#experience">Esperienza</a><a href="#path">Percorso</a><a href="#skills">Competenze</a><a href="#certs">Certificazioni</a><a href="#architecture">Architettura</a><a href="#writing">Articoli</a></nav>
  <div class="hr">
   <button class="kbtn" id="kopen" type="button" aria-label="Apri il menu: cerca, chiedi, naviga"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="t">Chiedi o vai a…</span><kbd id="kk">⌘K</kbd></button>
@@ -420,10 +429,8 @@ dialog[open]{animation:din .45s var(--ease)}
 <section class="hero" id="top"><div class="w">
  <div class="hg">
   <div>
-   <a class="who rv" href="#experience"><img src="../logo-danieli.png" alt="" width="44" height="22">Business Data Analyst · Danieli</a>
    <nav class="qnav rv" aria-label="Sezioni"><a href="#work">Progetti</a><a href="#experience">Esperienza</a><a href="#path">Percorso</a><a href="#skills">Competenze</a><a href="#certs">Certificazioni</a><a href="#architecture">Architettura</a><a href="#writing">Articoli</a></nav>
    <h1 class="h1 rv" style="--rd:1">Costruisco <em>agenti AI</em> che rispondono con dati industriali affidabili.</h1>
-   <div class="ctas rv" style="--rd:3"><a class="btn p" href="#work">Guarda i progetti <span aria-hidden="true">↓</span></a><button class="lnk" type="button" data-cmd="ask" style="background:none;border-top:0;border-left:0;border-right:0;padding:0">oppure chiedimi qualcosa</button></div>
   </div>
   <div class="con rv" style="--rd:2" id="con" aria-label="Demo illustrativa: fare una domanda ai dati in linguaggio naturale">
    <div class="cbar"><i></i><i></i><i></i><span>ask-your-data</span><b>dati di esempio</b></div>
@@ -657,7 +664,7 @@ $('theme').addEventListener('click',toggleTheme);
 const LANGS=[['en','🇬🇧','English','/'],['it','🇮🇹','Italiano','/it/'],['de','🇩🇪','Deutsch','/de/'],['fr','🇫🇷','Français','/fr/']];
 const CUR=root.lang||'en',CL=LANGS.find(l=>l[0]===CUR)||LANGS[0];
 const goLang=c=>{try{localStorage.setItem('ms-lang',c)}catch(_){}track('lang-'+c);location.href=LANGS.find(l=>l[0]===c)[3]+location.hash};
-$('lang').innerHTML=`<span class="fl2">${CL[1]}</span>${CL[0].toUpperCase()}`;
+$('lang').innerHTML=`<span class="fl2">${CL[1]}</span><span class="lcd">${CL[0].toUpperCase()}</span>`;
 $('lmenu').innerHTML=LANGS.map(l=>`<a href="${l[3]}" data-lang="${l[0]}"${l[0]===CUR?' aria-current="true"':''}><span class="fl2" style="margin:0;font-size:16px;color:inherit">${l[1]}</span>${l[2]}<span>${l[0].toUpperCase()}</span></a>`).join('');
 $('lang').addEventListener('click',ev=>{ev.stopPropagation();const m=$('lmenu'),o=m.hidden;m.hidden=!o;$('lang').setAttribute('aria-expanded',o)});
 $('lmenu').addEventListener('click',ev=>{const a=ev.target.closest('[data-lang]');if(a){ev.preventDefault();goLang(a.dataset.lang)}});

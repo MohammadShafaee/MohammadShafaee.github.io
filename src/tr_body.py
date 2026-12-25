@@ -19,8 +19,6 @@ T = [
  '<h1 class="h1 rv" style="--rd:1">Costruisco <em>agenti AI</em> che rispondono con dati industriali affidabili.</h1>',
  '<h1 class="h1 rv" style="--rd:1">Ich baue <em>KI-Agenten</em>, die aus verlässlichen Industriedaten antworten.</h1>',
  '<h1 class="h1 rv" style="--rd:1">Je construis des <em>agents IA</em> qui répondent à partir de données industrielles fiables.</h1>'),
-('See the work <span', 'Guarda i progetti <span', 'Projekte ansehen <span', 'Voir les projets <span'),
-('>or ask me something</button>', '>oppure chiedimi qualcosa</button>', '>oder frag mich etwas</button>', '>ou posez-moi une question</button>'),
 ('aria-label="Illustrative demo: asking data a question in plain language"', 'aria-label="Demo illustrativa: fare una domanda ai dati in linguaggio naturale"', 'aria-label="Demo: Daten in natürlicher Sprache befragen"', 'aria-label="Démo : interroger les données en langage naturel"'),
 ('<b>sample data</b>', '<b>dati di esempio</b>', '<b>Beispieldaten</b>', '<b>données d’exemple</b>'),
 ('<div class="u">Question</div>', '<div class="u">Domanda</div>', '<div class="u">Frage</div>', '<div class="u">Question</div>'),

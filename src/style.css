@@ -393,3 +393,12 @@ dialog[open]{animation:din .45s var(--ease)}
 .qnav a:hover{border-color:var(--acc);color:var(--ink);transform:translateY(-1px)}
 @media(max-width:700px){.qnav{flex-wrap:nowrap;overflow-x:auto;margin:0 -24px 22px;padding:2px 24px;scrollbar-width:none}.qnav::-webkit-scrollbar{display:none}.qnav a{flex:none}.who{margin-bottom:18px}}
 .hg>div{min-width:0}
+.qnav{gap:6px}
+.qnav a{border-radius:8px;padding:6px 11px;font-size:13px}
+@media(max-width:700px){.qnav{display:grid;grid-template-columns:repeat(4,1fr);overflow:visible;margin:0 0 22px;padding:0}.qnav a{text-align:center;padding:7px 4px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+.bn{display:flex;flex-direction:column;line-height:1.15}.bn b{font-weight:600}.bn small{font:500 11px var(--mono);color:var(--mute);letter-spacing:.01em;margin-top:2px}
+@media(max-width:480px){.bn b{font-size:15px}.bn small{font-size:10px}}
+@media(max-width:700px){.qnav{display:flex;flex-wrap:wrap}.qnav a{padding:7px 10px;font-size:12.5px;overflow:visible}}
+.hero .qnav{margin-top:8px}
+@media(max-width:480px){.hd .w{gap:8px}.hr{gap:6px}.lcd{display:none}.lb{padding:0 9px}.kbtn{padding:0 9px}.mk{width:26px;height:26px}.brand{gap:8px;min-width:0}.bn{min-width:0}.bn b,.bn small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hero{padding-top:24px}}
+@media(max-width:480px){.bz{display:none}}

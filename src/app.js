@@ -41,7 +41,7 @@ $('theme').addEventListener('click',toggleTheme);
 const LANGS=[['en','🇬🇧','English','/'],['it','🇮🇹','Italiano','/it/'],['de','🇩🇪','Deutsch','/de/'],['fr','🇫🇷','Français','/fr/']];
 const CUR=root.lang||'en',CL=LANGS.find(l=>l[0]===CUR)||LANGS[0];
 const goLang=c=>{try{localStorage.setItem('ms-lang',c)}catch(_){}track('lang-'+c);location.href=LANGS.find(l=>l[0]===c)[3]+location.hash};
-$('lang').innerHTML=`<span class="fl2">${CL[1]}</span>${CL[0].toUpperCase()}`;
+$('lang').innerHTML=`<span class="fl2">${CL[1]}</span><span class="lcd">${CL[0].toUpperCase()}</span>`;
 $('lmenu').innerHTML=LANGS.map(l=>`<a href="${l[3]}" data-lang="${l[0]}"${l[0]===CUR?' aria-current="true"':''}><span class="fl2" style="margin:0;font-size:16px;color:inherit">${l[1]}</span>${l[2]}<span>${l[0].toUpperCase()}</span></a>`).join('');
 $('lang').addEventListener('click',ev=>{ev.stopPropagation();const m=$('lmenu'),o=m.hidden;m.hidden=!o;$('lang').setAttribute('aria-expanded',o)});
 $('lmenu').addEventListener('click',ev=>{const a=ev.target.closest('[data-lang]');if(a){ev.preventDefault();goLang(a.dataset.lang)}});
