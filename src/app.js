@@ -47,6 +47,7 @@ const goLang=c=>{try{localStorage.setItem('ms-lang',c)}catch(_){}track('lang-'+c
 $('lang').innerHTML=`<span class="fl2">${CL[1]}</span><span class="lcd">${CL[0].toUpperCase()}</span>`;
 $('lmenu').innerHTML=LANGS.map(l=>`<a href="${l[3]}" data-lang="${l[0]}"${l[0]===CUR?' aria-current="true"':''}><span class="fl2" style="margin:0;font-size:16px;color:inherit">${l[1]}</span>${l[2]}<span>${l[0].toUpperCase()}</span></a>`).join('');
 $('lang').addEventListener('click',ev=>{ev.stopPropagation();const m=$('lmenu'),o=m.hidden;m.hidden=!o;$('lang').setAttribute('aria-expanded',o)});
+{const mw=document.querySelector('#mnav .w');if(mw){const d=document.createElement('div');d.className='mlang';d.innerHTML=LANGS.map(l=>`<a href="${l[3]}" data-lang="${l[0]}"${l[0]===CUR?' aria-current="true"':''}>${l[1]} ${l[0].toUpperCase()}</a>`).join('');mw.appendChild(d);d.addEventListener('click',ev=>{const a=ev.target.closest('[data-lang]');if(a){ev.preventDefault();goLang(a.dataset.lang)}})}}
 $('lmenu').addEventListener('click',ev=>{const a=ev.target.closest('[data-lang]');if(a){ev.preventDefault();goLang(a.dataset.lang)}});
 document.addEventListener('click',ev=>{if(!ev.target.closest('.lw')){$('lmenu').hidden=true;$('lang').setAttribute('aria-expanded','false')}});
 

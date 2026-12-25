@@ -515,3 +515,10 @@ html.pre .gc *,html.pre .gct,html.pre .rv{animation-play-state:paused!important}
 :root.biz #architecture,:root.biz .qx:has(+ #architecture){display:none}
 :root.biz .con .csql{display:none}
 :root.biz .ai .chips{display:none}
+.gin{font-size:7.2px}
+.garc{letter-spacing:.04em}.ga2{font-size:6.3px}.ga3{font-size:7.4px}
+.hd .mode{margin:0;gap:7px;flex:none}
+.hd .ml{font-size:12.5px}.ls{display:none}
+.hd .mode .msw{width:36px;height:20px;border-radius:10px}.hd .msw i{width:14px;height:14px;top:3px;left:3px}.hd .msw[aria-checked=true] i{transform:translateX(16px)}
+@media(max-width:480px){.lf{display:none}.ls{display:inline}.hd .ml{font:500 10.5px var(--mono);letter-spacing:.02em}.hd .mode{gap:5px}.lw{display:none}}
+.mlang{display:flex;gap:8px;padding:14px 0 4px;flex-wrap:wrap}.mlang a{border:1px solid var(--line2);border-radius:8px;padding:6px 10px;font-size:14px;text-decoration:none;display:flex;gap:6px;align-items:center}.mlang a::after{content:none}.mlang a[aria-current]{border-color:var(--acc)}
