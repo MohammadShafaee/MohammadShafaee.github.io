@@ -802,7 +802,7 @@ function openCase(i){const w=W[i];
 $('bento').addEventListener('click',ev=>{const t=ev.target.closest('[data-cs]');if(t)openCase(+t.dataset.cs)});
 
 /* ---------- Danieli ---------- */
-$('acc').innerHTML=D.map((d,i)=>`<div class="ai${i===0?' on':''}" id="dan${i}"><button type="button" aria-expanded="${i===0}" aria-controls="danb${i}"><span class="n">0${i+1}</span><h3>${e(d.t)}</h3><span class="pl" aria-hidden="true"></span></button><div class="bd" id="danb${i}"><div><p>${e(d.p)}</p>${d.flow?`<div class="flow">${d.flow.map(f=>`<div class="fl"><div>${e(f[0])}${f[1]?`<small>${e(f[1])}</small>`:''}</div></div>`).join('')}</div><ul class="facts">${d.facts.map(f=>`<li>${e(f)}</li>`).join('')}</ul>`:''}<div class="chips">${d.k.map(k=>`<span>${e(k)}</span>`).join('')}</div></div></div></div>`).join('');
+$('acc').innerHTML=D.map((d,i)=>`<div class="ai" id="dan${i}"><button type="button" aria-expanded="false" aria-controls="danb${i}"><span class="n">0${i+1}</span><h3>${e(d.t)}</h3><span class="pl" aria-hidden="true"></span></button><div class="bd" id="danb${i}"><div><p>${e(d.p)}</p>${d.flow?`<div class="flow">${d.flow.map(f=>`<div class="fl"><div>${e(f[0])}${f[1]?`<small>${e(f[1])}</small>`:''}</div></div>`).join('')}</div><ul class="facts">${d.facts.map(f=>`<li>${e(f)}</li>`).join('')}</ul>`:''}<div class="chips">${d.k.map(k=>`<span>${e(k)}</span>`).join('')}</div></div></div></div>`).join('');
 const setAcc=(i,open)=>{const it=$('dan'+i);it.classList.toggle('on',open);it.querySelector('button').setAttribute('aria-expanded',open)};
 $('acc').addEventListener('click',ev=>{const b=ev.target.closest('.ai>button');if(!b)return;const it=b.parentElement,i=+it.id.slice(3);setAcc(i,!it.classList.contains('on'));track('dan-'+i)});
 
