@@ -425,6 +425,11 @@ dialog[open]{animation:din .45s var(--ease)}
 @media(max-width:480px){.av{width:30px;height:30px}}
 .mnav .w{height:auto;display:grid;align-items:stretch;gap:0}
 .mnav{background:var(--bg)}
+.hg .mets{margin-top:36px;grid-template-columns:repeat(3,1fr)}
+.hg .met{padding:18px 14px 16px 0}.hg .met+.met{padding-left:14px}
+.hg .met:nth-child(4){border-left:0;padding-left:0}.hg .met:nth-child(n+4){border-top:1px solid var(--line)}
+.hg .met b{font-size:clamp(26px,2.6vw,32px)}.hg .met span{font-size:12.5px}
+@media(max-width:900px){.hg .mets{grid-template-columns:repeat(2,1fr);margin-top:28px}}
 </style></head><body>
 <a class="sr" href="#main">Vai al contenuto</a>
 <header class="hd" id="hd"><div class="w">
@@ -445,7 +450,13 @@ dialog[open]{animation:din .45s var(--ease)}
  <div class="hg">
   <div>
       <h1 class="h1 rv" style="--rd:1"><em>Agenti AI</em> che rispondono sui dati di fabbrica. <span class="a">In secondi, non in settimane di ticket.</span></h1>
-   <p class="proof rv" style="--rd:2">5+ agenti AI in pilota · 50+ report aziendali · Databricks · Azure · Power BI</p>
+   <div class="mets rv" id="mets">
+  <div class="met"><b data-n="4" data-s="+">0</b><span>anni di programmazione in Python</span></div>
+  <div class="met"><b data-n="50" data-s="+">0</b><span>report aziendali gestiti</span></div>
+  <div class="met"><b data-n="400" data-s="+">0</b><span>ticket del business risolti nel 2025</span></div>
+  <div class="met"><b data-n="5" data-s="+">0</b><span>agenti AI in pilota con utenti business</span></div>
+  <div class="met"><b data-n="4">0</b><span>progetti indipendenti, nel mio tempo libero</span></div>
+ </div>
   </div>
   <div class="con rv" style="--rd:2" id="con" aria-label="Demo illustrativa: fare una domanda ai dati in linguaggio naturale">
    <div class="cbar"><i></i><i></i><i></i><span>ask-your-data</span><b>dati di esempio</b></div>
@@ -454,13 +465,6 @@ dialog[open]{animation:din .45s var(--ease)}
    <div class="cres"><div class="bars" id="cbars"></div><p class="ans" id="cans"></p></div>
    <div class="cfoot" id="cfoot"></div>
   </div>
- </div>
- <div class="mets rv" id="mets">
-  <div class="met"><b data-n="4" data-s="+">0</b><span>anni di programmazione in Python</span></div>
-  <div class="met"><b data-n="50" data-s="+">0</b><span>report aziendali gestiti</span></div>
-  <div class="met"><b data-n="400" data-s="+">0</b><span>ticket del business risolti nel 2025</span></div>
-  <div class="met"><b data-n="5" data-s="+">0</b><span>agenti AI in pilota con utenti business</span></div>
-  <div class="met"><b data-n="4">0</b><span>progetti indipendenti, nel mio tempo libero</span></div>
  </div>
 </div></section>
 

@@ -17,7 +17,6 @@ T = [
  '<em>Agenti AI</em> che rispondono sui dati di fabbrica. <span class="a">In secondi, non in settimane di ticket.</span>',
  '<em>KI-Agenten</em>, die Fragen zu Fabrikdaten beantworten. <span class="a">In Sekunden, nicht nach Wochen voller Tickets.</span>',
  '<em>Des agents IA</em> qui répondent sur les données d’usine. <span class="a">En quelques secondes, pas en semaines de tickets.</span>'),
-('5+ AI agents in pilot · 50+ corporate reports · ', '5+ agenti AI in pilota · 50+ report aziendali · ', '5+ KI-Agenten im Pilot · 50+ Unternehmensreports · ', '5+ agents IA en pilote · 50+ reportings · '),
 ('aria-label="Menu"', 'aria-label="Menu"', 'aria-label="Menü"', 'aria-label="Menu"'),
 ('aria-label="Illustrative demo: asking data a question in plain language"', 'aria-label="Demo illustrativa: fare una domanda ai dati in linguaggio naturale"', 'aria-label="Demo: Daten in natürlicher Sprache befragen"', 'aria-label="Démo : interroger les données en langage naturel"'),
 ('<b>sample data</b>', '<b>dati di esempio</b>', '<b>Beispieldaten</b>', '<b>données d’exemple</b>'),

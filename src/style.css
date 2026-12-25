@@ -415,3 +415,8 @@ dialog[open]{animation:din .45s var(--ease)}
 @media(max-width:480px){.av{width:30px;height:30px}}
 .mnav .w{height:auto;display:grid;align-items:stretch;gap:0}
 .mnav{background:var(--bg)}
+.hg .mets{margin-top:36px;grid-template-columns:repeat(3,1fr)}
+.hg .met{padding:18px 14px 16px 0}.hg .met+.met{padding-left:14px}
+.hg .met:nth-child(4){border-left:0;padding-left:0}.hg .met:nth-child(n+4){border-top:1px solid var(--line)}
+.hg .met b{font-size:clamp(26px,2.6vw,32px)}.hg .met span{font-size:12.5px}
+@media(max-width:900px){.hg .mets{grid-template-columns:repeat(2,1fr);margin-top:28px}}
