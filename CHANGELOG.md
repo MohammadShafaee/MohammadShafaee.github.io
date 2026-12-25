@@ -16,6 +16,7 @@ Every version is saved as its own branch on GitHub, so any of them can be restor
 | v10 | `version-10` | AI twin: FAQ-only (no free-text guessing), WhatsApp button with pre-filled message, copy-email button |
 | v11 | `version-11` | 5 hero KPIs (4+ years Python, 4 builds), smaller stack logos, thesis card under the degree, Danieli results as swipe carousel, shorter copy (KPI labels, demo caption, project cards without bullets), shorter manifesto scroll |
 | v12 | `version-12` | Recruiter-proof pass: soft-skill adjectives replaced by "Proof, not adjectives"; skills without proof hidden; Danieli cut to 5 first-person cards incl. PL/SQL to PySpark migration (90+ procedures); "a project that went wrong" story; Eurodisplay rewritten with what I actually did |
+| v33 | 2026-12-25 | Hero: animated Golden Circle (Why: factory data for everyone / How: AI agents, data structures, semantic models / What: Databricks, SAP, Azure, Power BI) replaces the headline | `version-33` |
 | v32 | 2026-12-25 | Numbers moved under the headline, above the ask-your-data demo; proof line removed (duplicate) | `version-32` |
 | v31 | 2026-12-25 | New headline ("AI agents that answer questions on factory data. In seconds, not weeks of tickets.") + proof line; section buttons moved to a hamburger menu (Work, Experience, Path, Skills, Certs); avatar photo instead of MS | `version-31` |
 | v30 | 2026-12-25 | Hero: title only (no CTA buttons), compact rectangle section buttons; job title moved into the header under the name; compact header on small phones | `version-30` |

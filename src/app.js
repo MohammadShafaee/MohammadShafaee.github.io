@@ -50,6 +50,10 @@ $('lang').addEventListener('click',ev=>{ev.stopPropagation();const m=$('lmenu'),
 $('lmenu').addEventListener('click',ev=>{const a=ev.target.closest('[data-lang]');if(a){ev.preventDefault();goLang(a.dataset.lang)}});
 document.addEventListener('click',ev=>{if(!ev.target.closest('.lw')){$('lmenu').hidden=true;$('lang').setAttribute('aria-expanded','false')}});
 
+/* ---------- golden circle ---------- */
+{const gc=$('gc');if(gc){const set=n=>{gc.classList.remove('h2','h3');if(n>1)gc.classList.add('h'+n)};
+ $$('.gr',gc).forEach(r=>{r.addEventListener('pointerenter',()=>set(+r.dataset.g));r.addEventListener('click',()=>set(+r.dataset.g))});gc.addEventListener('pointerleave',()=>set(0));
+ if(!RM){let k=0;const cyc=setInterval(()=>{if(gc.matches(':hover'))return;k=(k%3)+1;set(k)},2600);setTimeout(()=>{},0)}}}
 /* ---------- reveal + counters ---------- */
 const rio=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');rio.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'});
 const observeRv=()=>$$('.rv:not(.in)').forEach(el=>rio.observe(el));

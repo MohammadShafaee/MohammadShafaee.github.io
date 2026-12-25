@@ -430,6 +430,33 @@ dialog[open]{animation:din .45s var(--ease)}
 .hg .met:nth-child(4){border-left:0;padding-left:0}.hg .met:nth-child(n+4){border-top:1px solid var(--line)}
 .hg .met b{font-size:clamp(26px,2.6vw,32px)}.hg .met span{font-size:12.5px}
 @media(max-width:900px){.hg .mets{grid-template-columns:repeat(2,1fr);margin-top:28px}}
+/* golden circle */
+.gc{display:grid;grid-template-columns:200px 1fr;gap:32px;align-items:center}
+@media(max-width:900px){.gc{grid-template-columns:1fr;gap:22px}.gcs{width:min(250px,70vw);margin:0 auto}}
+.gcs{width:100%;height:auto;overflow:visible}
+.gring{fill:none;stroke:var(--line2);stroke-width:1.5;stroke-dasharray:var(--c);stroke-dashoffset:var(--c);animation:gdraw 1.1s var(--ease) forwards;transition:stroke .3s,stroke-width .3s,fill .3s}
+.g3{--c:704;animation-delay:.9s}.g2{--c:490;animation-delay:.55s}
+.gcore{fill:var(--acc);transform-origin:120px 120px;transform:scale(0);animation:gpop .7s cubic-bezier(.3,1.5,.5,1) .15s forwards}
+@keyframes gdraw{to{stroke-dashoffset:0}}@keyframes gpop{to{transform:scale(1)}}
+.gpulse{fill:none;stroke:var(--acc);stroke-width:1.5;opacity:0;transform-origin:120px 120px;animation:gpulse 3.2s ease-out 2s infinite}
+@keyframes gpulse{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(2.55)}}
+.glab{font:600 9.5px var(--mono);letter-spacing:.14em;text-anchor:middle;fill:var(--mute);opacity:0;animation:gfade .5s ease forwards}
+.gl1{fill:#fff;font-size:10px;animation-delay:.6s}.gl2{animation-delay:1.1s}.gl3{animation-delay:1.5s}
+@keyframes gfade{to{opacity:1}}
+.gct{display:grid;gap:18px}
+.gr{position:relative;padding-left:16px;border-left:2px solid var(--line2);opacity:0;transform:translateX(-8px);animation:grow .7s var(--ease) forwards;transition:border-color .3s}
+.gr[data-g="1"]{border-color:var(--acc);animation-delay:.5s}.gr[data-g="2"]{animation-delay:1s}.gr[data-g="3"]{animation-delay:1.4s}
+@keyframes grow{to{opacity:1;transform:none}}
+.gk{font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.gr[data-g="1"] .gk{color:var(--acct)}
+.gh1{font-size:clamp(30px,4.2vw,46px);line-height:1.04;letter-spacing:-.035em;margin:6px 0 8px}
+.gr p{margin:0;color:var(--ink2);font-size:15px;line-height:1.55;max-width:52ch}
+.gr .gp{font-size:16px;color:var(--ink);font-weight:500;margin-top:4px}
+.glogos{display:flex;gap:12px;align-items:center;margin-top:8px}.glogos img{height:16px;width:auto}
+.gc.h2 .g2,.gc.h3 .g3{stroke:var(--acc);stroke-width:2.5}.gc.h2 .gl2,.gc.h3 .gl3{fill:var(--acct)}
+.gc.h2 .gr[data-g="2"],.gc.h3 .gr[data-g="3"]{border-color:var(--acc)}
+@media (prefers-reduced-motion:reduce){.gring{stroke-dashoffset:0}.gcore{transform:none}.glab,.gr{opacity:1;transform:none}.gpulse{display:none}}
+.kbtn{white-space:nowrap}@media(max-width:1280px){.kbtn span.t{display:none}}
 </style></head><body>
 <a class="sr" href="#main">Zum Inhalt springen</a>
 <header class="hd" id="hd"><div class="w">
@@ -449,7 +476,22 @@ dialog[open]{animation:din .45s var(--ease)}
 <section class="hero" id="top"><div class="w">
  <div class="hg">
   <div>
-      <h1 class="h1 rv" style="--rd:1"><em>KI-Agenten</em>, die Fragen zu Fabrikdaten beantworten. <span class="a">In Sekunden, nicht nach Wochen voller Tickets.</span></h1>
+      <div class="gc rv" id="gc">
+    <svg class="gcs" viewBox="0 0 240 240" aria-hidden="true">
+     <circle class="gpulse" cx="120" cy="120" r="44"/>
+     <circle class="gring g3" cx="120" cy="120" r="112"/>
+     <circle class="gring g2" cx="120" cy="120" r="78"/>
+     <circle class="gcore" cx="120" cy="120" r="44"/>
+     <text class="glab gl3" x="120" y="26">WAS</text>
+     <text class="glab gl2" x="120" y="60">WIE</text>
+     <text class="glab gl1" x="120" y="125">WARUM</text>
+    </svg>
+    <div class="gct">
+     <div class="gr" data-g="1"><small class="gk">Warum</small><h1 class="gh1">Fabrikdaten für alle.</h1><p>Zu oft bleiben Daten ungenutzt: Es fehlen Kompetenzen, oder man weiß nicht, dass man sie nutzen kann. Demokratisiert machen sie alle effizienter, analytischer und kreativer.</p></div>
+     <div class="gr" data-g="2"><small class="gk">Wie</small><p class="gp">Ich baue KI-Agenten, mit denen jeder mit Daten sprechen kann, auf soliden Datenstrukturen und semantischen Modellen.</p></div>
+     <div class="gr" data-g="3"><small class="gk">Was</small><p class="gp">Auf den Plattformen, die Fabriken schon nutzen: Databricks, SAP, Azure, Power BI.</p><div class="glogos"><img src="../logo-databricks-icon.png" alt="Databricks" height="16"><img src="../logo-sap.png" alt="SAP" height="16"><img src="../logo-azure.png" alt="Azure" height="16"><img src="../logo-powerbi.png" alt="Power BI" height="16"></div></div>
+    </div>
+   </div>
    <div class="mets rv" id="mets">
   <div class="met"><b data-n="4" data-s="+">0</b><span>Jahre Programmieren in Python</span></div>
   <div class="met"><b data-n="50" data-s="+">0</b><span>betreute Unternehmensreports</span></div>
@@ -692,6 +734,10 @@ $('lang').addEventListener('click',ev=>{ev.stopPropagation();const m=$('lmenu'),
 $('lmenu').addEventListener('click',ev=>{const a=ev.target.closest('[data-lang]');if(a){ev.preventDefault();goLang(a.dataset.lang)}});
 document.addEventListener('click',ev=>{if(!ev.target.closest('.lw')){$('lmenu').hidden=true;$('lang').setAttribute('aria-expanded','false')}});
 
+/* ---------- golden circle ---------- */
+{const gc=$('gc');if(gc){const set=n=>{gc.classList.remove('h2','h3');if(n>1)gc.classList.add('h'+n)};
+ $$('.gr',gc).forEach(r=>{r.addEventListener('pointerenter',()=>set(+r.dataset.g));r.addEventListener('click',()=>set(+r.dataset.g))});gc.addEventListener('pointerleave',()=>set(0));
+ if(!RM){let k=0;const cyc=setInterval(()=>{if(gc.matches(':hover'))return;k=(k%3)+1;set(k)},2600);setTimeout(()=>{},0)}}}
 /* ---------- reveal + counters ---------- */
 const rio=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');rio.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'});
 const observeRv=()=>$$('.rv:not(.in)').forEach(el=>rio.observe(el));
