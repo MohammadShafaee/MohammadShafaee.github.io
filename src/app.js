@@ -75,7 +75,7 @@ async function play(i){const my=++run,d=QD[i];$$('button',cfoot).forEach((b,j)=>
  if(RM){cqt.textContent=d.q;csql.innerHTML=hl(d.sql);bars(d,true);return}
  for(let k=1;k<=d.q.length;k++){if(my!==run)return;cqt.innerHTML=e(d.q.slice(0,k))+'<span class="caret"></span>';await sleep(26)}
  cqt.textContent=d.q;await sleep(250);
- for(let k=1;k<=d.sql.length;k+=3){if(my!==run)return;csql.innerHTML=hl(d.sql.slice(0,k));await sleep(14)}
+ if(!root.classList.contains('biz')){for(let k=1;k<=d.sql.length;k+=3){if(my!==run)return;csql.innerHTML=hl(d.sql.slice(0,k));await sleep(14)}}
  csql.innerHTML=hl(d.sql);await sleep(200);if(my!==run)return;bars(d);
  await sleep(4200);while(!vis)await sleep(400);if(my===run)play((i+1)%QD.length)}
 cfoot.addEventListener('click',ev=>{const b=ev.target.closest('[data-q]');if(b){play(+b.dataset.q);track('demo-q'+b.dataset.q)}});
