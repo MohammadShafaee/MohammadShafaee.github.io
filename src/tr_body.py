@@ -1,6 +1,11 @@
 # (english fragment exactly as in body.html, italian, german, french)
 # Technical terms (human in the loop, RAG, dashboard, KPI, pipeline, layer names, product names) stay in English.
 T = [
+('<p class="ihint">← swipe or tap →</p>', '<p class="ihint">← scorri o tocca →</p>', '<p class="ihint">← wischen oder tippen →</p>', '<p class="ihint">← glissez ou touchez →</p>'),
+('<p class="ik">Before we start</p>', '<p class="ik">Prima di iniziare</p>', '<p class="ik">Bevor wir starten</p>', '<p class="ik">Avant de commencer</p>'),
+('<h2 id="introq">How do you look at data?</h2>', '<h2 id="introq">Come guardi i dati?</h2>', '<h2 id="introq">Wie schaust du auf Daten?</h2>', '<h2 id="introq">Comment regardez-vous les données ?</h2>'),
+('<span>Show me the impact.</span>', '<span>Fammi vedere l’impatto.</span>', '<span>Zeig mir die Wirkung.</span>', '<span>Montrez-moi l’impact.</span>'),
+('<span>Show me the code.</span>', '<span>Fammi vedere il codice.</span>', '<span>Zeig mir den Code.</span>', '<span>Montrez-moi le code.</span>'),
 ('data-qb="Where I work: Danieli, among the world&#x27;s top 3 plant makers."', 'data-qb="Dove lavoro: Danieli, tra i primi 3 costruttori di impianti al mondo."', 'data-qb="Wo ich arbeite: Danieli, unter den drei größten Anlagenbauern der Welt."', 'data-qb="Où je travaille : Danieli, parmi les 3 premiers constructeurs d’usines au monde."'),
 ('data-qb="What I build in my own time."', 'data-qb="Cosa costruisco nel mio tempo libero."', 'data-qb="Was ich in meiner Freizeit baue."', 'data-qb="Ce que je construis sur mon temps libre."'),
 ('data-qb="How I got here: from Kabul to Venice."', 'data-qb="Come sono arrivato qui: da Kabul a Venezia."', 'data-qb="Wie ich hierherkam: von Kabul nach Venedig."', 'data-qb="Comment je suis arrivé ici : de Kaboul à Venise."'),

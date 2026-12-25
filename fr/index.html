@@ -492,8 +492,39 @@ dialog[open]{animation:din .45s var(--ease)}
 .msw{background:var(--line2);border-color:transparent}
 :root.biz .qr{display:none}
 .mode .msw{background:var(--line2);border:0;padding:0;border-radius:12px;width:44px;height:24px;display:block}
+/* first-visit chooser */
+.intro{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;padding:24px;animation:sw .5s var(--ease)}
+.intro[hidden]{display:none}
+.intro.out{opacity:0;transform:scale(1.02);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.inb{width:min(760px,100%);text-align:center}
+.ik{font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--acct);margin:0 0 14px}
+.intro h2{font-size:clamp(32px,6vw,60px);max-width:none;letter-spacing:-.04em;margin:0 auto 40px}
+.ich{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:600px){.ich{grid-template-columns:1fr}.intro h2{margin-bottom:28px}}
+.ich button{position:relative;text-align:left;border-radius:20px;border:1px solid var(--line2);background:var(--card);padding:28px 26px 26px;display:flex;flex-direction:column;gap:8px;transition:transform .35s var(--ease),border-color .3s,box-shadow .35s;opacity:0;animation:grow .6s var(--ease) forwards}
+.ich .ic1{animation-delay:.15s}.ich .ic2{animation-delay:.28s;background:#0d0f12;color:#e9eaec;border-color:rgba(255,255,255,.12)}
+.ich button:hover{transform:translateY(-3px);border-color:var(--acc);box-shadow:0 20px 50px -25px rgba(255,90,31,.5)}
+.ich b{font-size:clamp(26px,3.4vw,34px);letter-spacing:-.03em;font-weight:600}
+.ich span{font-size:16px;color:var(--mute)}.ich .ic2 span{font-family:var(--mono);color:#9ad37a;font-size:14.5px}
+.ich i{position:absolute;right:24px;top:28px;font-style:normal;font-size:20px;color:var(--mute);transition:transform .3s var(--ease),color .3s}
+.ich button:hover i{transform:translateX(4px);color:var(--acct)}
+html.pre body{overflow:hidden}
+html.pre .gc *,html.pre .gct,html.pre .rv{animation-play-state:paused!important}
+.ihint{margin:22px 0 0;font:500 12px var(--mono);color:var(--mute);letter-spacing:.04em}
+@media(min-width:601px){.ihint{display:none}}
+@media(max-width:600px){.ich{grid-template-columns:1fr 1fr;gap:10px}.ich button{padding:22px 16px 20px;min-height:170px;justify-content:flex-end}.ich b{font-size:24px}.ich span{font-size:14px}.ich .ic2 span{font-size:12.5px}.ich i{right:14px;top:16px}}
+.intro.sl .ic1,.intro.sr .ic2{border-color:var(--acc);transform:scale(1.03)}
 </style></head><body>
 <a class="sr" href="#main">Aller au contenu</a>
+<div class="intro" id="intro" hidden role="dialog" aria-modal="true" aria-labelledby="introq"><div class="inb">
+ <p class="ik">Avant de commencer</p>
+ <h2 id="introq">Comment regardez-vous les données ?</h2>
+ <div class="ich">
+  <button type="button" class="ic1" data-pick="biz"><b>Business</b><span>Montrez-moi l’impact.</span><i aria-hidden="true">→</i></button>
+  <button type="button" class="ic2" data-pick="tech"><b>Tech</b><span>Montrez-moi le code.</span><i aria-hidden="true">→</i></button>
+ </div>
+ <p class="ihint">← glissez ou touchez →</p>
+</div></div>
 <header class="hd" id="hd"><div class="w">
  <a class="brand" href="#top" aria-label="Mohammad Shafaee, retour en haut"><img class="av" src="../avatar.jpg" alt="" width="32" height="32"><span class="bn"><b>Mohammad Shafaee</b><small><span class="bz">Business </span>Data Analyst · Danieli</small></span></a>
  <nav class="nav" aria-label="Sections"><a href="#experience">Expérience</a><a href="#work">Projets</a><a href="#path">Parcours</a><a href="#skills">Compétences</a><a href="#certs">Certifs</a></nav>
@@ -909,7 +940,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-cmd]');i
 document.addEventListener('click',ev=>{const a=ev.target.closest('[data-t]');if(a)track(a.dataset.t)});
 
 /* ---------- scroll-driven queries + business/tech mode ---------- */
-let MODE='biz';try{MODE=localStorage.getItem('ms-mode')||'biz'}catch(_){}
+let MODE='biz',FIRST=false;try{const sm=localStorage.getItem('ms-mode');FIRST=sm===null;MODE=sm||'biz'}catch(_){}
 const QX=$$('.qx').map(el=>({el,t:el.querySelector('.qt'),h:el.querySelector('.qh'),p:el.querySelector('.qp'),last:-1}));
 const qtext=o=>MODE==='tech'?o.el.dataset.q:o.el.dataset.qb;
 const qrender=(o,s)=>MODE==='tech'?hlLine(s):e(s);
@@ -924,6 +955,13 @@ function setMode(m){MODE=m;try{localStorage.setItem('ms-mode',m)}catch(_){}root.
  QX.forEach(o=>{o.last=-1;o.p.textContent=m==='tech'?'$':'→';if(RM)o.t.innerHTML=qrender(o,qtext(o))});qtick()}
 document.addEventListener('click',ev=>{const b=ev.target.closest('.mode [data-mode]');const s=ev.target.closest('#msw');if(!b&&!s)return;const m=b?b.dataset.mode:(MODE==='tech'?'biz':'tech');setMode(m);track('mode-'+m)});
 setMode(MODE);
+{const it=$('intro');if(FIRST&&it){it.hidden=false;root.classList.add('pre');setTimeout(()=>it.querySelector('[data-pick]').focus({preventScroll:true}),400);
+ const done=m=>{setMode(m);track('intro-'+m);it.classList.add('out');root.classList.remove('pre');setTimeout(()=>{it.hidden=true},500)};
+ it.addEventListener('click',ev=>{const b=ev.target.closest('[data-pick]');if(b)done(b.dataset.pick)});
+ addEventListener('keydown',ev=>{if(it.hidden)return;if(ev.key==='Escape'||ev.key==='ArrowLeft')done('biz');else if(ev.key==='ArrowRight')done('tech')});
+ let sx=null;it.addEventListener('touchstart',ev=>{sx=ev.touches[0].clientX},{passive:true});
+ it.addEventListener('touchmove',ev=>{if(sx==null)return;const dx=ev.touches[0].clientX-sx;it.classList.toggle('sl',dx<-30);it.classList.toggle('sr',dx>30)},{passive:true});
+ it.addEventListener('touchend',ev=>{if(sx==null)return;const dx=ev.changedTouches[0].clientX-sx;sx=null;it.classList.remove('sl','sr');if(dx<-60)done('biz');else if(dx>60)done('tech')})}}
 addEventListener('scroll',()=>{if(!qraf)qraf=requestAnimationFrame(qtick)},{passive:true});addEventListener('resize',qtick);
 observeRv();onScroll();
 })();

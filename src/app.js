@@ -188,7 +188,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-cmd]');i
 document.addEventListener('click',ev=>{const a=ev.target.closest('[data-t]');if(a)track(a.dataset.t)});
 
 /* ---------- scroll-driven queries + business/tech mode ---------- */
-let MODE='biz';try{MODE=localStorage.getItem('ms-mode')||'biz'}catch(_){}
+let MODE='biz',FIRST=false;try{const sm=localStorage.getItem('ms-mode');FIRST=sm===null;MODE=sm||'biz'}catch(_){}
 const QX=$$('.qx').map(el=>({el,t:el.querySelector('.qt'),h:el.querySelector('.qh'),p:el.querySelector('.qp'),last:-1}));
 const qtext=o=>MODE==='tech'?o.el.dataset.q:o.el.dataset.qb;
 const qrender=(o,s)=>MODE==='tech'?hlLine(s):e(s);
@@ -203,6 +203,13 @@ function setMode(m){MODE=m;try{localStorage.setItem('ms-mode',m)}catch(_){}root.
  QX.forEach(o=>{o.last=-1;o.p.textContent=m==='tech'?'$':'→';if(RM)o.t.innerHTML=qrender(o,qtext(o))});qtick()}
 document.addEventListener('click',ev=>{const b=ev.target.closest('.mode [data-mode]');const s=ev.target.closest('#msw');if(!b&&!s)return;const m=b?b.dataset.mode:(MODE==='tech'?'biz':'tech');setMode(m);track('mode-'+m)});
 setMode(MODE);
+{const it=$('intro');if(FIRST&&it){it.hidden=false;root.classList.add('pre');setTimeout(()=>it.querySelector('[data-pick]').focus({preventScroll:true}),400);
+ const done=m=>{setMode(m);track('intro-'+m);it.classList.add('out');root.classList.remove('pre');setTimeout(()=>{it.hidden=true},500)};
+ it.addEventListener('click',ev=>{const b=ev.target.closest('[data-pick]');if(b)done(b.dataset.pick)});
+ addEventListener('keydown',ev=>{if(it.hidden)return;if(ev.key==='Escape'||ev.key==='ArrowLeft')done('biz');else if(ev.key==='ArrowRight')done('tech')});
+ let sx=null;it.addEventListener('touchstart',ev=>{sx=ev.touches[0].clientX},{passive:true});
+ it.addEventListener('touchmove',ev=>{if(sx==null)return;const dx=ev.touches[0].clientX-sx;it.classList.toggle('sl',dx<-30);it.classList.toggle('sr',dx>30)},{passive:true});
+ it.addEventListener('touchend',ev=>{if(sx==null)return;const dx=ev.changedTouches[0].clientX-sx;sx=null;it.classList.remove('sl','sr');if(dx<-60)done('biz');else if(dx>60)done('tech')})}}
 addEventListener('scroll',()=>{if(!qraf)qraf=requestAnimationFrame(qtick)},{passive:true});addEventListener('resize',qtick);
 observeRv();onScroll();
 })();

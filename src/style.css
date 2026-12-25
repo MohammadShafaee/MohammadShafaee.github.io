@@ -482,3 +482,25 @@ dialog[open]{animation:din .45s var(--ease)}
 .msw{background:var(--line2);border-color:transparent}
 :root.biz .qr{display:none}
 .mode .msw{background:var(--line2);border:0;padding:0;border-radius:12px;width:44px;height:24px;display:block}
+/* first-visit chooser */
+.intro{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;padding:24px;animation:sw .5s var(--ease)}
+.intro[hidden]{display:none}
+.intro.out{opacity:0;transform:scale(1.02);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.inb{width:min(760px,100%);text-align:center}
+.ik{font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--acct);margin:0 0 14px}
+.intro h2{font-size:clamp(32px,6vw,60px);max-width:none;letter-spacing:-.04em;margin:0 auto 40px}
+.ich{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:600px){.ich{grid-template-columns:1fr}.intro h2{margin-bottom:28px}}
+.ich button{position:relative;text-align:left;border-radius:20px;border:1px solid var(--line2);background:var(--card);padding:28px 26px 26px;display:flex;flex-direction:column;gap:8px;transition:transform .35s var(--ease),border-color .3s,box-shadow .35s;opacity:0;animation:grow .6s var(--ease) forwards}
+.ich .ic1{animation-delay:.15s}.ich .ic2{animation-delay:.28s;background:#0d0f12;color:#e9eaec;border-color:rgba(255,255,255,.12)}
+.ich button:hover{transform:translateY(-3px);border-color:var(--acc);box-shadow:0 20px 50px -25px rgba(255,90,31,.5)}
+.ich b{font-size:clamp(26px,3.4vw,34px);letter-spacing:-.03em;font-weight:600}
+.ich span{font-size:16px;color:var(--mute)}.ich .ic2 span{font-family:var(--mono);color:#9ad37a;font-size:14.5px}
+.ich i{position:absolute;right:24px;top:28px;font-style:normal;font-size:20px;color:var(--mute);transition:transform .3s var(--ease),color .3s}
+.ich button:hover i{transform:translateX(4px);color:var(--acct)}
+html.pre body{overflow:hidden}
+html.pre .gc *,html.pre .gct,html.pre .rv{animation-play-state:paused!important}
+.ihint{margin:22px 0 0;font:500 12px var(--mono);color:var(--mute);letter-spacing:.04em}
+@media(min-width:601px){.ihint{display:none}}
+@media(max-width:600px){.ich{grid-template-columns:1fr 1fr;gap:10px}.ich button{padding:22px 16px 20px;min-height:170px;justify-content:flex-end}.ich b{font-size:24px}.ich span{font-size:14px}.ich .ic2 span{font-size:12.5px}.ich i{right:14px;top:16px}}
+.intro.sl .ic1,.intro.sr .ic2{border-color:var(--acc);transform:scale(1.03)}
