@@ -514,6 +514,17 @@ html.pre .gc *,html.pre .gct,html.pre .rv{animation-play-state:paused!important}
 @media(min-width:601px){.ihint{display:none}}
 @media(max-width:600px){.ich{grid-template-columns:1fr 1fr;gap:10px}.ich button{padding:22px 16px 20px;min-height:170px;justify-content:flex-end}.ich b{font-size:24px}.ich span{font-size:14px}.ich .ic2 span{font-size:12.5px}.ich i{right:14px;top:16px}}
 .intro.sl .ic1,.intro.sr .ic2{border-color:var(--acc);transform:scale(1.03)}
+.fh{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;background:none;border:0;padding:0;text-align:left;color:inherit}
+.fpl{width:22px;height:22px;flex:none;border-radius:50%;border:1px solid rgba(255,90,31,.45);position:relative;transition:transform .4s var(--ease)}
+.fpl::before,.fpl::after{content:"";position:absolute;left:50%;top:50%;width:9px;height:1.5px;background:#ff8a5c;transform:translate(-50%,-50%)}
+.fpl::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .4s var(--ease)}
+.fail.on .fpl{transform:rotate(180deg)}.fail.on .fpl::after{transform:translate(-50%,-50%) rotate(0)}
+.fb{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--ease)}.fail.on .fb{grid-template-rows:1fr}.fb>div{overflow:hidden}
+.fail{padding:18px 22px}
+/* business mode: hide the tech-heavy parts */
+:root.biz #architecture,:root.biz .qx:has(+ #architecture){display:none}
+:root.biz .con .csql{display:none}
+:root.biz .ai .chips{display:none}
 </style></head><body>
 <a class="sr" href="#main">Aller au contenu</a>
 <div class="intro" id="intro" hidden role="dialog" aria-modal="true" aria-labelledby="introq"><div class="inb">
@@ -590,7 +601,7 @@ html.pre .gc *,html.pre .gct,html.pre .rv{animation-play-state:paused!important}
  <div class="xg">
   <div class="acc rv" id="acc"></div>
   <aside class="side">
-   <div class="fail rv" id="fail"><span class="tag">// un projet qui a mal tourné</span><p>J’ai construit un dashboard de gestion de projet de bout en bout. Les utilisateurs l’ont rejeté : mes indicateurs couvraient un autre périmètre que celui qu’ils analysent. Je n’avais pas demandé avant, alors j’ai refait les indicateurs et les vues SQL.</p><p class="l">Leçon : je valide maintenant le périmètre et la définition des KPI avec les utilisateurs avant d’écrire une ligne de SQL. C’est pour ça que je construis des métriques certifiées.</p></div>
+   <div class="fail rv" id="fail"><button class="fh" type="button" aria-expanded="false"><span class="tag">// un projet qui a mal tourné</span><span class="fpl" aria-hidden="true"></span></button><div class="fb"><div><p>J’ai construit un dashboard de gestion de projet de bout en bout. Les utilisateurs l’ont rejeté : mes indicateurs couvraient un autre périmètre que celui qu’ils analysent. Je n’avais pas demandé avant, alors j’ai refait les indicateurs et les vues SQL.</p><p class="l">Leçon : je valide maintenant le périmètre et la définition des KPI avec les utilisateurs avant d’écrire une ligne de SQL. C’est pour ça que je construis des métriques certifiées.</p></div></div></div>
    <figure class="tour rv"><button class="zm" type="button" data-zoom="../databricks-tour.jpg" style="border:0;border-radius:0;width:100%"><img src="../databricks-tour.jpg" alt="Mohammad avec son équipe au Databricks Data + AI World Tour à Milan" loading="lazy" width="902" height="896"></button><figcaption><b>Databricks Data + AI World Tour, Milan 2026</b>Avec mon équipe au grand événement data et IA de Databricks.</figcaption></figure>
    <p class="note rv">Le travail en entreprise est résumé à haut niveau, par confidentialité.</p>
   </aside>
@@ -905,6 +916,7 @@ const tio=new IntersectionObserver(es=>es.forEach(x=>x.isIntersecting&&x.target.
 /* ---------- writing ---------- */
 $('wr').innerHTML=WR.map((w,i)=>`<a href="${w[3]}" target="_blank" rel="noopener" class="rv" style="--rd:${i}" data-t="medium-${i}"><time>${w[0]}</time><div><h3>${e(w[1])}</h3><p>${e(w[2])}</p></div><span class="ar">${w[4]} ${UI.min} ↗</span></a>`).join('');
 
+{const f=$('fail'),h=f&&f.querySelector('.fh');if(h)h.addEventListener('click',()=>{const o=!f.classList.contains('on');f.classList.toggle('on',o);h.setAttribute('aria-expanded',o);track('fail-story')})}
 /* ---------- life rail ---------- */
 const rail=$('rail');const stepR=()=>(rail.querySelector('.lc')?.offsetWidth||300)+14;
 $('lp').onclick=()=>rail.scrollBy({left:-stepR(),behavior:'smooth'});$('ln').onclick=()=>rail.scrollBy({left:stepR(),behavior:'smooth'});
@@ -922,7 +934,7 @@ const wa=()=>{const n=['39','380','630','9237'].join('');track('whatsapp');windo
 /* ---------- command menu ---------- */
 const items=[...FAQ.map((f,i)=>({g:UI.gAsk,lab:f[0],ic:'?',kind:'faq',i})),...SECS.map(s=>({g:UI.gGo,lab:s[0],ic:'#',kind:'go',id:s[1]})),...ACT.map(a=>({g:UI.gAct,lab:a[0],ic:a[2],kind:'act',a:a[1]})),...LANGS.map(l=>({g:UI.gLang,lab:l[1]+'  '+l[2],ic:l[0].toUpperCase(),kind:'lang',c:l[0]}))];
 const cmd=$('cmd'),cin=$('cin'),clist=$('clist'),cans2=$('cans2');let vis2=[],sel=0;
-function render(){const q=cin.value.trim().toLowerCase();vis2=items.filter(it=>!q||it.lab.toLowerCase().includes(q)||(it.kind==='faq'&&FAQ[it.i][1].toLowerCase().includes(q)));sel=Math.min(sel,Math.max(0,vis2.length-1));let g='',h='';
+function render(){const q=cin.value.trim().toLowerCase();vis2=items.filter(it=>!(MODE==='biz'&&it.kind==='go'&&it.id==='architecture')).filter(it=>!q||it.lab.toLowerCase().includes(q)||(it.kind==='faq'&&FAQ[it.i][1].toLowerCase().includes(q)));sel=Math.min(sel,Math.max(0,vis2.length-1));let g='',h='';
  vis2.forEach((it,j)=>{if(it.g!==g){g=it.g;h+=`<div class="cg">${e(g)}</div>`}h+=`<button class="co${j===sel?' on':''}" type="button" role="option" aria-selected="${j===sel}" data-j="${j}"><span class="ic">${e(it.ic)}</span>${e(it.lab)}${it.kind==='go'?'<span class="h">${UI.jump}</span>':''}</button>`});
  clist.innerHTML=h||`<div class="cans"><p>${UI.nomatch}</p><div class="ctas"><button class="btn sm p" type="button" data-cmd="wa">WhatsApp</button><button class="btn sm" type="button" data-cmd="copy">${UI.copy}</button></div></div>`}
 function openCmd(){cin.value='';sel=0;cans2.innerHTML='';render();cmd.showModal();if(matchMedia('(pointer:fine)').matches)cin.focus();clist.scrollTop=0;track('cmd-open')}

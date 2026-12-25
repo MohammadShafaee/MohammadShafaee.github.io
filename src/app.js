@@ -153,6 +153,7 @@ const tio=new IntersectionObserver(es=>es.forEach(x=>x.isIntersecting&&x.target.
 /* ---------- writing ---------- */
 $('wr').innerHTML=WR.map((w,i)=>`<a href="${w[3]}" target="_blank" rel="noopener" class="rv" style="--rd:${i}" data-t="medium-${i}"><time>${w[0]}</time><div><h3>${e(w[1])}</h3><p>${e(w[2])}</p></div><span class="ar">${w[4]} ${UI.min} ↗</span></a>`).join('');
 
+{const f=$('fail'),h=f&&f.querySelector('.fh');if(h)h.addEventListener('click',()=>{const o=!f.classList.contains('on');f.classList.toggle('on',o);h.setAttribute('aria-expanded',o);track('fail-story')})}
 /* ---------- life rail ---------- */
 const rail=$('rail');const stepR=()=>(rail.querySelector('.lc')?.offsetWidth||300)+14;
 $('lp').onclick=()=>rail.scrollBy({left:-stepR(),behavior:'smooth'});$('ln').onclick=()=>rail.scrollBy({left:stepR(),behavior:'smooth'});
@@ -170,7 +171,7 @@ const wa=()=>{const n=['39','380','630','9237'].join('');track('whatsapp');windo
 /* ---------- command menu ---------- */
 const items=[...FAQ.map((f,i)=>({g:UI.gAsk,lab:f[0],ic:'?',kind:'faq',i})),...SECS.map(s=>({g:UI.gGo,lab:s[0],ic:'#',kind:'go',id:s[1]})),...ACT.map(a=>({g:UI.gAct,lab:a[0],ic:a[2],kind:'act',a:a[1]})),...LANGS.map(l=>({g:UI.gLang,lab:l[1]+'  '+l[2],ic:l[0].toUpperCase(),kind:'lang',c:l[0]}))];
 const cmd=$('cmd'),cin=$('cin'),clist=$('clist'),cans2=$('cans2');let vis2=[],sel=0;
-function render(){const q=cin.value.trim().toLowerCase();vis2=items.filter(it=>!q||it.lab.toLowerCase().includes(q)||(it.kind==='faq'&&FAQ[it.i][1].toLowerCase().includes(q)));sel=Math.min(sel,Math.max(0,vis2.length-1));let g='',h='';
+function render(){const q=cin.value.trim().toLowerCase();vis2=items.filter(it=>!(MODE==='biz'&&it.kind==='go'&&it.id==='architecture')).filter(it=>!q||it.lab.toLowerCase().includes(q)||(it.kind==='faq'&&FAQ[it.i][1].toLowerCase().includes(q)));sel=Math.min(sel,Math.max(0,vis2.length-1));let g='',h='';
  vis2.forEach((it,j)=>{if(it.g!==g){g=it.g;h+=`<div class="cg">${e(g)}</div>`}h+=`<button class="co${j===sel?' on':''}" type="button" role="option" aria-selected="${j===sel}" data-j="${j}"><span class="ic">${e(it.ic)}</span>${e(it.lab)}${it.kind==='go'?'<span class="h">${UI.jump}</span>':''}</button>`});
  clist.innerHTML=h||`<div class="cans"><p>${UI.nomatch}</p><div class="ctas"><button class="btn sm p" type="button" data-cmd="wa">WhatsApp</button><button class="btn sm" type="button" data-cmd="copy">${UI.copy}</button></div></div>`}
 function openCmd(){cin.value='';sel=0;cans2.innerHTML='';render();cmd.showModal();if(matchMedia('(pointer:fine)').matches)cin.focus();clist.scrollTop=0;track('cmd-open')}
