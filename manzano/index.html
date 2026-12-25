@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manzano vs Jesolo · futsal match report · Mohammad Shafaee</title>
+<meta name="description" content="A full Serie B futsal match analysed from one camera with a tracker built by Mohammad Shafaee: momentum, tactical replay, heatmaps, team shape and running.">
+<meta name="theme-color" content="#0a0b0d">
+<link rel="icon" href="../avatar.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f7f6f3,#0a0b0d);--bg2:light-dark(#efede8,#101215);--card:light-dark(#ffffff,#121418);
+--ink:light-dark(#121212,#ececec);--mute:light-dark(#6e6c68,#8b9099);--line:light-dark(rgba(18,18,18,.09),rgba(255,255,255,.08));--line2:light-dark(rgba(18,18,18,.16),rgba(255,255,255,.14));
+--acc:#ff5a1f;
+--sans:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+--font-anthropic-sans:var(--sans);--font-anthropic-serif:var(--sans);
+--cds-gap-lg:28px;--cds-gap-md:16px;--cds-gap-sm:10px;--cds-gap-xs:6px;--cds-pad-lg:20px;--cds-pad-sm:10px;--cds-pad-xs:5px;--cds-radius:14px;
+--cds-font-size-title:clamp(26px,5vw,34px);--cds-font-size-heading:18px;--cds-font-size-caption:13px;--cds-font-size-body:14.5px;--cds-font-weight-medium:500;
+--color-panel:var(--card);--color-border-line:var(--line2);--color-fg:var(--ink);--color-fg-muted:var(--mute);--color-bg:var(--bg2);
+--cds-chart-muted:light-dark(#d6d1c8,#3a3e45);--cds-chart-axis:var(--line2);--cds-chart-grid:var(--line);--cds-chart-reference:var(--mute);
+--cds-surface-popover:var(--card);--cds-border:var(--line2);--cds-shadow-popover:0 10px 30px -10px rgba(0,0,0,.35);--cds-text-secondary:var(--mute);--cds-dur-slow:.3s}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px max(16px,calc((100vw - 1120px)/2));background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top a{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-size:14px;color:var(--mute)}
+.top a:hover{color:var(--ink)}
+.top img{width:28px;height:28px;border-radius:50%;object-fit:cover}
+.top .gh{border:1px solid var(--line2);border-radius:10px;padding:6px 12px;background:var(--card)}
+main{max-width:1120px;margin:0 auto;padding:28px 16px 64px}
+.fm-eb{font:500 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);display:flex;align-items:center;gap:10px;margin:0 0 14px!important}
+.fm-eb::before{content:"";width:6px;height:6px;background:var(--acc);border-radius:1px}
+.fm-head h1{font-weight:600!important;letter-spacing:-.02em}
+.fm-lead{color:var(--ink)!important;font-size:16.5px;margin-top:12px!important}
+.fm-loading{font:500 12px var(--mono);color:var(--mute)}
+footer{max-width:1120px;margin:0 auto;padding:0 16px 48px;font-size:13px;color:var(--mute)}
+
+  .fm { --manzano: #2f63c9; --jesolo: #c8323c; --ball: #e08a00; --ref: #d8c21a;
+        display: grid; gap: var(--cds-gap-lg); font-family: var(--font-anthropic-sans); }
+  .fm-head h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; text-wrap: balance; }
+  .fm-head p { margin: var(--cds-gap-xs) 0 0; color: var(--color-fg-muted); max-width: 75ch; }
+  .fm b { font-weight: 600; }
+  .fm-tiles { display: grid; gap: var(--cds-gap-md); grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); }
+  .fm-tile, .fm-card { background: var(--color-panel); border: 1px solid var(--color-border-line);
+                       border-radius: var(--cds-radius); padding: var(--cds-pad-lg); min-width: 0; }
+  .fm-tile .lbl { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); display: flex; align-items: center; gap: .4rem; }
+  .fm-tile .num { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title);
+                  font-variant-numeric: tabular-nums; margin-top: var(--cds-gap-xs); }
+  .fm-tile .sub { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); font-variant-numeric: tabular-nums; }
+  .sw { width: .7rem; height: .7rem; border-radius: 2px; display: inline-block; flex: none; }
+  .sw.manzano { background: var(--manzano); } .sw.jesolo { background: var(--jesolo); } .sw.ball { background: var(--ball); border-radius: 50%; }
+  .sw.ref { background: var(--ref); border-radius: 50%; } .sw.gk { border-radius: 50%; box-shadow: inset 0 0 0 2px var(--color-panel), 0 0 0 1px var(--color-fg-muted); background: var(--color-fg-muted); }
+  .sw.z1 { background: var(--cds-chart-muted); }
+  .fm-card h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0; }
+  .fm-card h3 { font-size: var(--cds-font-size-caption); font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); margin: 0 0 var(--cds-gap-xs); }
+  .fm-card .note { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: var(--cds-gap-xs) 0 var(--cds-gap-md); max-width: 80ch; }
+  .fm-grid { display: grid; gap: var(--cds-gap-md); grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); }
+  .fm-controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cds-gap-sm) var(--cds-gap-md); margin-bottom: var(--cds-gap-sm); }
+  .fm-seg { display: inline-flex; gap: 2px; padding: 2px; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); flex-wrap: wrap; }
+  .fm-seg button, .fm-play { font: inherit; font-size: var(--cds-font-size-caption); border: 0; background: transparent; color: var(--color-fg);
+                   padding: var(--cds-pad-xs) var(--cds-pad-sm); border-radius: calc(var(--cds-radius) - 2px); cursor: pointer;
+                   display: inline-flex; align-items: center; gap: .4rem; }
+  .fm-seg button[aria-pressed="true"] { background: var(--color-bg); box-shadow: 0 0 0 1px var(--color-border-line); }
+  .fm-seg button:focus-visible, .fm-play:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 1px; }
+  .fm-play { border: 1px solid var(--color-border-line); min-width: 5.5rem; justify-content: center; }
+  .fm-play .when-on { display: none; } .fm-play[aria-pressed="true"] .when-on { display: inline; } .fm-play[aria-pressed="true"] .when-off { display: none; }
+  .fm-ramp { display: inline-flex; align-items: center; gap: .4rem; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-left: auto; }
+  .fm-ramp i { width: 5rem; height: .6rem; border-radius: 2px; background: linear-gradient(90deg, #ffe680, #f59f00, #e03131, #8b0d0d); }
+  .fm-pitch { position: relative; border-radius: var(--cds-radius); overflow: hidden; line-height: 0; min-height: 120px; }
+  .fm-pitch svg { display: block; width: 100%; height: auto; }
+  .fm-chart { position: relative; min-height: 240px; }
+  .fm-chart svg { display: block; }
+  .fm-momentum { position: relative; min-height: 200px; cursor: pointer; }
+  .fm-bars { position: relative; min-height: 120px; }
+  .fm-replay { position: relative; min-height: 220px; }
+  .fm-replay svg { display: block; width: 100%; height: auto; border-radius: var(--cds-radius); }
+  .fm-replay input[type=range] { width: 100%; margin: var(--cds-gap-sm) 0 0; accent-color: var(--manzano); }
+  .fm-replay .clock { font-family: var(--font-anthropic-serif); font-size: var(--cds-font-size-heading); font-variant-numeric: tabular-nums; }
+  .fm-replay .row { display: flex; justify-content: space-between; align-items: baseline; gap: var(--cds-gap-md); flex-wrap: wrap;
+                    font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-top: var(--cds-gap-xs); line-height: 1.4; }
+  .fm-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border);
+            border-radius: var(--cds-radius); box-shadow: var(--cds-shadow-popover); padding: var(--cds-pad-xs) var(--cds-pad-sm);
+            font-size: var(--cds-font-size-caption); line-height: 1.45; white-space: nowrap; z-index: 2; }
+  .fm-legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-bottom: var(--cds-gap-sm); }
+  .fm-legend span { display: inline-flex; align-items: center; gap: .4rem; }
+  .fm table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: var(--cds-font-size-body); }
+  .fm th, .fm td { text-align: left; padding: var(--cds-pad-xs) var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); }
+  .fm th { font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+  .fm td.n, .fm th.n { text-align: right; }
+  .fm-table-wrap { overflow-x: auto; }
+  .fm-notes { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); max-width: 85ch; }
+  .fm-notes ul { margin: var(--cds-gap-xs) 0 0; padding-left: 1.1rem; display: grid; gap: var(--cds-gap-xs); }
+</style>
+</head>
+<body>
+<nav class="top"><a href="../"><img src="../avatar.jpg" alt="">← Mohammad Shafaee</a><a class="gh" href="https://github.com/MohammadShafaee/futsalmatchanalyzer" rel="noopener">Code on GitHub</a></nav>
+<main>
+<div class="fm">
+  <header class="fm-head">
+    <p class="fm-eb">Own build · Futsal tracker · live report</p>
+    <h1 id="title">Manzano vs Jesolo, full match</h1>
+    <p class="fm-lead">A full 84-minute Serie B futsal match, filmed from one camera in the stand and turned into data by the tracker I built in Python (YOLO11x detection, ByteTrack tracking, a homography to metres). Everything below comes from that run.</p>
+    <p><b data-draw="leader" data-source="possession">—</b> had the ball <b data-draw="leader-share" data-source="possession">—</b> of the time either team had it while play was on, and Manzano held <b data-draw="tilt-head" data-source="tilt">—</b> of the time spent in either attacking third. Team-level figures only: individual players can't yet be followed reliably for the whole match from this camera.</p>
+  </header>
+
+  <section class="fm-tiles" aria-label="Headline figures">
+    <div class="fm-tile">
+      <div class="lbl"><span class="sw manzano"></span>Manzano possession</div>
+      <div class="num" data-draw="poss-manzano" data-source="possession" data-field="share" data-where="team=Manzano">—</div>
+      <div class="sub"><span data-draw="min-manzano" data-source="possession" data-field="seconds" data-where="team=Manzano">—</span> on the ball</div>
+    </div>
+    <div class="fm-tile">
+      <div class="lbl"><span class="sw jesolo"></span>Jesolo possession</div>
+      <div class="num" data-draw="poss-jesolo" data-source="possession" data-field="share" data-where="team=Jesolo">—</div>
+      <div class="sub"><span data-draw="min-jesolo" data-source="possession" data-field="seconds" data-where="team=Jesolo">—</span> on the ball</div>
+    </div>
+    <div class="fm-tile">
+      <div class="lbl">Field tilt, Manzano</div>
+      <div class="num" data-draw="tilt-manzano" data-source="tilt" data-field="tilt" data-where="team=Manzano">—</div>
+      <div class="sub">of attacking-third time; Jesolo <span data-draw="tilt-jesolo" data-source="tilt" data-field="tilt" data-where="team=Jesolo">—</span></div>
+    </div>
+    <div class="fm-tile">
+      <div class="lbl">Running, outfield player</div>
+      <div class="num" data-draw="run-manzano" data-source="run_avg" data-field="m_per_min" data-where="team=Manzano">—</div>
+      <div class="sub">metres a minute, Manzano; Jesolo <span data-draw="run-jesolo" data-source="run_avg" data-field="m_per_min" data-where="team=Jesolo">—</span></div>
+    </div>
+    <div class="fm-tile">
+      <div class="lbl"><span class="sw ball"></span>Ball tracked</div>
+      <div class="num" data-draw="ball-seen" data-source="match" data-field="ball_seen_pct">—</div>
+      <div class="sub">of frames seen, plus <span data-draw="ball-filled" data-source="match" data-field="ball_filled_pct">—</span> filled in</div>
+    </div>
+  </section>
+
+  <section class="fm-card" id="momentum">
+    <h2>Match momentum</h2>
+    <p class="note">Who was pushing, minute by minute: each team's possession weighted by how close the ball was to the goal it attacks, smoothed over about a minute and a half. Blue above the line is Manzano on top, red below is Jesolo. Click anywhere on the chart to watch that moment in the replay below.</p>
+    <div class="fm-legend"><span><span class="sw manzano"></span>Manzano pushing</span><span><span class="sw jesolo"></span>Jesolo pushing</span></div>
+    <div class="fm-momentum" data-draw="momentum-chart" data-source="momentum"></div>
+  </section>
+
+  <section class="fm-card" id="replay">
+    <h2>Tactical replay</h2>
+    <p class="note">The whole match from above, rebuilt from the tracking: every player, goalkeeper, referee and the ball about two and a half times a second. Players whose shirt number was read carry it on their dot. Drag the slider to any moment, or press play. Players hidden behind others on camera blink out for a moment.</p>
+    <div class="fm-controls">
+      <button type="button" class="fm-play" aria-pressed="false" aria-label="Play or pause the replay"><span class="when-off">▶ Play</span><span class="when-on">❚❚ Pause</span></button>
+      <div class="fm-seg" role="group" aria-label="Replay speed">
+        <button type="button" data-speed="1" aria-pressed="false">Real time</button>
+        <button type="button" data-speed="4" aria-pressed="true">4×</button>
+        <button type="button" data-speed="12" aria-pressed="false">12×</button>
+      </div>
+      <div class="fm-legend" style="margin: 0">
+        <span><span class="sw manzano"></span>Manzano</span><span><span class="sw jesolo"></span>Jesolo</span>
+        <span><span class="sw gk"></span>Goalkeeper</span><span><span class="sw ref"></span>Referee</span><span><span class="sw ball"></span>Ball</span>
+      </div>
+    </div>
+    <div class="fm-replay" data-draw="replay" data-source="replay match"></div>
+  </section>
+
+  <section class="fm-card" id="heatmap">
+    <h2>Heatmaps: where each team spent its time</h2>
+    <p class="note">Red is where the most time was spent, yellow less. Team views show outfield players only. Teams change ends at half-time, so pick a half to see one direction of play. The view from above can also be split into the moments a team had the ball and the moments it was defending.</p>
+    <div class="fm-controls">
+      <div class="fm-seg" role="group" aria-label="Heatmap layer">
+        <button type="button" data-layer="Manzano" aria-pressed="true"><span class="sw manzano"></span>Manzano</button>
+        <button type="button" data-layer="Jesolo" aria-pressed="false"><span class="sw jesolo"></span>Jesolo</button>
+        <button type="button" data-layer="Ball" aria-pressed="false"><span class="sw ball"></span>Ball</button>
+      </div>
+      <div class="fm-seg" role="group" aria-label="Half">
+        <button type="button" data-half="1" aria-pressed="true">1st half</button>
+        <button type="button" data-half="2" aria-pressed="false">2nd half</button>
+        <button type="button" data-half="0" aria-pressed="false">Whole match</button>
+      </div>
+      <div class="fm-seg" role="group" aria-label="Phase of play">
+        <button type="button" data-phase="all" aria-pressed="true">All play</button>
+        <button type="button" data-phase="with" aria-pressed="false">With the ball</button>
+        <button type="button" data-phase="without" aria-pressed="false">Without the ball</button>
+      </div>
+      <span class="fm-ramp">less <i></i> more</span>
+    </div>
+    <h3>From above, one-metre squares, camera side at the bottom</h3>
+    <div class="fm-pitch" data-draw="heat" data-source="pitch_heat match"></div>
+    <h3 style="margin-top: var(--cds-gap-md)">Camera view, as filmed (all play)</h3>
+    <div class="fm-pitch" data-draw="heat-cam" data-source="heat match"></div>
+  </section>
+
+  <section class="fm-card" id="shape">
+    <h2>Team shape</h2>
+    <p class="note">Each team's average outfield block in the chosen half, drawn with Manzano attacking left to right: the box spans the team's average width and depth, the dot is its centre and the dashed line its deepest outfield player (line height). Wider and longer blocks are more stretched; a higher line means the team defended further from its own goal.</p>
+    <div class="fm-controls">
+      <div class="fm-seg" role="group" aria-label="Half for team shape">
+        <button type="button" data-shape-half="1" aria-pressed="true">1st half</button>
+        <button type="button" data-shape-half="2" aria-pressed="false">2nd half</button>
+      </div>
+    </div>
+    <div class="fm-pitch" data-draw="shape-pitch" data-source="shape match"></div>
+    <div class="fm-table-wrap" style="margin-top: var(--cds-gap-md)">
+      <table data-source="shape_avg" data-row-key="team,half">
+        <thead><tr><th data-field="team">Team</th><th class="n" data-field="half">Half</th><th class="n" data-field="width_m">Width (m)</th><th class="n" data-field="depth_m">Depth (m)</th><th class="n" data-field="line_height_m">Line height (m)</th><th class="n" data-field="area_m2">Area (m²)</th></tr></thead>
+        <tbody data-draw="shape-rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+
+  <section class="fm-card" id="possession-over-time">
+    <h2>Possession over the match</h2>
+    <p class="note">Each bar is five minutes of play: the blue part is Manzano's share of the time either team had the ball, the red part Jesolo's. Half-time and the minutes after the final whistle are left out.</p>
+    <div class="fm-legend"><span><span class="sw manzano"></span>Manzano</span><span><span class="sw jesolo"></span>Jesolo</span></div>
+    <div class="fm-chart" data-draw="poss-chart" data-source="poss5"></div>
+  </section>
+
+  <div class="fm-grid">
+    <section class="fm-card" id="territory">
+      <h2>Where the ball was</h2>
+      <p class="note">Share of each half's playing time the ball spent in each third of the court, seen from Manzano's side.</p>
+      <div class="fm-legend">
+        <span><span class="sw manzano"></span>Manzano defensive third</span>
+        <span><span class="sw z1"></span>Middle third</span>
+        <span><span class="sw jesolo"></span>Manzano attacking third</span>
+      </div>
+      <div class="fm-bars" data-draw="zones-chart" data-source="zones"></div>
+    </section>
+
+    <section class="fm-card" id="running">
+      <h2>Running intensity</h2>
+      <p class="note">Metres run per minute by an average outfield player of each team, in five-minute blocks of play.</p>
+      <div class="fm-legend"><span><span class="sw manzano"></span>Manzano</span><span><span class="sw jesolo"></span>Jesolo</span></div>
+      <div class="fm-chart" data-draw="run-chart" data-source="running"></div>
+    </section>
+  </div>
+
+  <section class="fm-card" id="quality">
+    <h2>How reliable the counts are</h2>
+    <p class="note">Share of in-play frames in which the analyzer saw exactly the right number of people in each kit (four outfield players a team, one goalkeeper each, two referees).</p>
+    <table data-source="quality" data-row-key="kit">
+      <thead><tr><th data-field="kit">Kit</th><th class="n" data-field="expected">On court</th><th class="n" data-field="correct_pct">Counted right</th></tr></thead>
+      <tbody data-draw="quality-rows"></tbody>
+    </table>
+  </section>
+
+  <section class="fm-notes" id="notes">
+    <b>About these numbers</b>
+    <ul>
+      <li>Everything comes from one fixed camera high in the stand, analysed with a person detector and tracker every fourth frame (7.5 times a second).</li>
+      <li>Possession means a player of that team was closest to the ball and within reach for a moment; it is not verified contact. Momentum and field tilt build on it and on where the ball was.</li>
+      <li>The detector misses about two of the twelve people on court in a typical frame (players hidden behind others), so heatmaps, shape and running under-count crowded moments a little.</li>
+      <li>Round wall lamps at floor level look like a ball to the detector; spots where a "ball" sits for minutes are ignored.</li>
+      <li>Positions are converted from the camera picture to metres on the court with a homography fitted to the goals and the court lines; they are accurate to about a metre, a little less on the side nearest the camera.</li>
+    </ul>
+  </section>
+</div>
+</main>
+<footer>Built by Mohammad Shafaee · tracker, analysis and report are a personal project, not affiliated with either club.</footer>
+
+<script src="d3.min.js"></script>
+<script>
+/* Minimal stand-in for the dashboard runtime: loads the exported data files and runs the same drawing code. */
+window.dash=(()=>{
+  const S={},C={},D={};
+  const data=(id)=>{
+    if(C[id]){
+      if(C[id].v===undefined){
+        const ins=C[id].inputs.map(data);
+        if(ins.some(x=>x.status!=='ok'))return{status:'loading',data:null};
+        C[id].v=C[id].fn(...ins.map(x=>x.data));
+      }
+      return{status:'ok',data:C[id].v};
+    }
+    return S[id]?{status:'ok',data:S[id]}:{status:'loading',data:[]};
+  };
+  const run=(name)=>document.querySelectorAll(`[data-draw="${name}"]`).forEach((el)=>{
+    const d=D[name];if(!d)return;
+    try{if(d.mount&&!el._s)el._s=d.mount(el);d.update(el,el._s);}catch(e){console.error(name,e);}
+  });
+  const all=()=>Object.keys(D).forEach(run);
+  return{data,calc:(id,o)=>{C[id]=o;},draw:(name,f)=>{if(f===undefined){run(name);return;}D[name]=typeof f==='function'?{update:f}:f;},
+    _set:(id,rows)=>{S[id]=rows;Object.values(C).forEach(c=>{c.v=undefined;});all();},_all:all};
+})();
+</script>
+<script>
+  const inPlay = (r) => r.in_play === true || r.in_play === 'true';
+
+  dash.calc('possession', {
+    inputs: ['timeline'],
+    title: 'Possession in play',
+    description: 'Seconds each team had the ball while play was on, and its share of the time either team had it.',
+    fn: (timeline) => {
+      let manzano = 0, jesolo = 0;
+      for (const r of timeline) if (r.in_play === true || r.in_play === 'true') { manzano += +r.home_poss_s; jesolo += +r.away_poss_s; }
+      const total = manzano + jesolo;
+      return [{team: 'Manzano', seconds: manzano, share: total ? manzano / total : null},
+              {team: 'Jesolo', seconds: jesolo, share: total ? jesolo / total : null}];
+    },
+  });
+
+  dash.calc('poss5', {
+    inputs: ['timeline'],
+    title: 'Possession per five minutes',
+    description: 'In-play possession seconds of each team summed over five-minute blocks of the video.',
+    fn: (timeline) => {
+      const blocks = new Map();
+      for (const r of timeline) {
+        if (!(r.in_play === true || r.in_play === 'true')) continue;
+        const start = Math.floor(+r.min / 5) * 5;
+        const b = blocks.get(start) || {block_start_min: start, half: +r.half, manzano_s: 0, jesolo_s: 0};
+        b.manzano_s += +r.home_poss_s; b.jesolo_s += +r.away_poss_s;
+        blocks.set(start, b);
+      }
+      return [...blocks.values()].sort((a, b) => a.block_start_min - b.block_start_min)
+        .map((b) => ({...b, manzano_share: b.manzano_s + b.jesolo_s ? b.manzano_s / (b.manzano_s + b.jesolo_s) : null}));
+    },
+  });
+
+  dash.calc('momentum', {
+    inputs: ['timeline'],
+    title: 'Match momentum',
+    description: "Per 10 s of play: Manzano's possession share times how far up the court the ball was, minus the same for Jesolo, averaged over about 90 s within a half.",
+    fn: (timeline) => {
+      const rows = timeline.filter((r) => r.in_play === true || r.in_play === 'true').map((r) => {
+        const u = r.ball_u == null || r.ball_u === '' ? 0.5 : +r.ball_u;
+        const manzano = +r.home_poss_s / 10, jesolo = +r.away_poss_s / 10;
+        return {min: +r.min, half: +r.half, push: manzano * u - jesolo * (1 - u)};
+      });
+      return rows.map((r) => {
+        const near = rows.filter((q) => q.half === r.half && Math.abs(q.min - r.min) <= 0.75);
+        return {min: r.min, half: r.half, momentum: near.reduce((s, q) => s + q.push, 0) / near.length};
+      });
+    },
+  });
+
+  dash.calc('tilt', {
+    inputs: ['zones'],
+    title: 'Field tilt',
+    description: "Share of the ball's time in either attacking third that was in each team's attacking third, both halves together.",
+    fn: (zones) => {
+      const sum = (z) => zones.filter((r) => r.zone === z).reduce((s, r) => s + +r.seconds, 0);
+      const manzano = sum('Manzano attacking third'), jesolo = sum('Manzano defensive third');
+      const total = manzano + jesolo;
+      return [{team: 'Manzano', seconds: manzano, tilt: total ? manzano / total : null},
+              {team: 'Jesolo', seconds: jesolo, tilt: total ? jesolo / total : null}];
+    },
+  });
+
+  dash.calc('run_avg', {
+    inputs: ['running'],
+    title: 'Running per outfield player',
+    description: 'All metres run by a team’s outfield players during play divided by the player-minutes they were tracked.',
+    fn: (running) => ['Manzano', 'Jesolo'].map((team) => {
+      const rows = running.filter((r) => r.team === team);
+      const metres = rows.reduce((s, r) => s + +r.metres, 0), minutes = rows.reduce((s, r) => s + +r.player_minutes, 0);
+      return {team, metres, player_minutes: minutes, m_per_min: minutes ? metres / minutes : null};
+    }),
+  });
+
+  dash.calc('shape_avg', {
+    inputs: ['shape'],
+    title: 'Team shape per half',
+    description: "Each team's outfield block averaged over the minutes of each half, weighted by the frames seen in each minute.",
+    fn: (shape) => {
+      const groups = new Map();
+      for (const r of shape) {
+        const k = `${r.team}|${r.half}`;
+        const g = groups.get(k) || {team: r.team, half: +r.half, n: 0, width_m: 0, depth_m: 0, line_height_m: 0, area_m2: 0, centroid_x_m: 0, centroid_y_m: 0};
+        const w = +r.frames;
+        for (const f of ['width_m', 'depth_m', 'line_height_m', 'area_m2', 'centroid_x_m', 'centroid_y_m']) g[f] += w * +r[f];
+        g.n += w;
+        groups.set(k, g);
+      }
+      return [...groups.values()].map((g) => {
+        const out = {team: g.team, half: g.half};
+        for (const f of ['width_m', 'depth_m', 'line_height_m', 'area_m2', 'centroid_x_m', 'centroid_y_m']) out[f] = g[f] / g.n;
+        return out;
+      }).sort((a, b) => a.half - b.half || (a.team === 'Manzano' ? -1 : 1));
+    },
+  });
+
+  const pct = d3.format('.0%');
+  const pct1 = (v) => (v == null || v === '' ? '—' : d3.format('.1f')(+v) + '%');
+  const f1 = d3.format('.1f'), f0 = d3.format('.0f');
+  const mins = (s) => { const m = Math.floor(s / 60), r = Math.round(s % 60); return `${m}:${String(r).padStart(2, '0')} min`; };
+  const clock = (s) => { const m = Math.floor(s / 60), r = Math.floor(s % 60); return `${m}:${String(r).padStart(2, '0')}`; };
+  const ok = (id) => { const d = dash.data(id); return d.status === 'ok' ? d.data : null; };
+  const rowOf = (id, team) => (ok(id) || []).find((r) => r.team === team);
+
+  // ---- headline figures ----
+  dash.draw('poss-manzano', (el) => { const r = rowOf('possession', 'Manzano'); el.textContent = r && r.share != null ? pct(r.share) : '—'; });
+  dash.draw('poss-jesolo', (el) => { const r = rowOf('possession', 'Jesolo'); el.textContent = r && r.share != null ? pct(r.share) : '—'; });
+  dash.draw('min-manzano', (el) => { const r = rowOf('possession', 'Manzano'); el.textContent = r ? mins(r.seconds) : '—'; });
+  dash.draw('min-jesolo', (el) => { const r = rowOf('possession', 'Jesolo'); el.textContent = r ? mins(r.seconds) : '—'; });
+  const leader = () => { const rows = ok('possession'); return rows ? [...rows].sort((a, b) => b.share - a.share)[0] : null; };
+  dash.draw('leader', (el) => { const r = leader(); el.textContent = r ? r.team : '—'; });
+  dash.draw('leader-share', (el) => { const r = leader(); el.textContent = r && r.share != null ? pct(r.share) : '—'; });
+  for (const [name, team] of [['tilt-head', 'Manzano'], ['tilt-manzano', 'Manzano'], ['tilt-jesolo', 'Jesolo']])
+    dash.draw(name, (el) => { const r = rowOf('tilt', team); el.textContent = r && r.tilt != null ? pct(r.tilt) : '—'; });
+  for (const [name, team] of [['run-manzano', 'Manzano'], ['run-jesolo', 'Jesolo']])
+    dash.draw(name, (el) => { const r = rowOf('run_avg', team); el.textContent = r && r.m_per_min != null ? f0(r.m_per_min) : '—'; });
+  const matchRow = () => (ok('match') || [])[0];
+  dash.draw('ball-seen', (el) => { const m = matchRow(); el.textContent = m ? pct1(m.ball_seen_pct) : '—'; });
+  dash.draw('ball-filled', (el) => { const m = matchRow(); el.textContent = m ? pct1(m.ball_filled_pct) : '—'; });
+
+  // ---- shared bits ----
+  const axisStyle = (g) => g.attr('font-size', null).attr('font-family', null)
+    .call((s) => s.selectAll('text').attr('fill', 'var(--color-fg-muted)').style('font-size', 'var(--cds-font-size-caption)'));
+  const placeTip = (tip, el, ev) => {
+    const [px, py] = d3.pointer(ev, el), tw = tip.node().offsetWidth;
+    tip.style('left', `${Math.max(0, Math.min(el.clientWidth - tw, px + 12))}px`).style('top', `${Math.max(0, py - 44)}px`);
+  };
+  // futsal markings (laws of the game): goal 3 m wide, penalty area 6 m round each post, centre circle 3 m,
+  // penalty mark 6 m, second penalty mark 10 m
+  const GOAL = 3, AREA = 6, CIRCLE = 3, MARK2 = 10;
+  const drawCourt = (g, L, W, stroke = 'var(--color-fg-muted)') => {
+    const lines = g.append('g').attr('fill', 'none').attr('stroke', stroke).attr('stroke-width', .12);
+    lines.append('rect').attr('width', L).attr('height', W);
+    lines.append('line').attr('x1', L / 2).attr('x2', L / 2).attr('y1', 0).attr('y2', W);
+    lines.append('circle').attr('cx', L / 2).attr('cy', W / 2).attr('r', CIRCLE);
+    for (const [gx, s] of [[0, 1], [L, -1]]) {
+      const y1 = W / 2 - GOAL / 2, y2 = W / 2 + GOAL / 2, sweep = s > 0 ? 1 : 0;
+      lines.append('path').attr('d', `M${gx},${y1 - AREA} A${AREA},${AREA} 0 0 ${sweep} ${gx + s * AREA},${y1} L${gx + s * AREA},${y2} A${AREA},${AREA} 0 0 ${sweep} ${gx},${y2 + AREA}`);
+      lines.append('rect').attr('x', s > 0 ? gx - 1 : gx).attr('y', y1).attr('width', 1).attr('height', GOAL);
+      for (const d of [AREA, MARK2]) lines.append('circle').attr('cx', gx + s * d).attr('cy', W / 2).attr('r', .12).attr('fill', stroke);
+    }
+    return lines;
+  };
+  const courtSvg = (el, L, W, pad = 1.6) => {
+    const svg = d3.select(el).append('svg').attr('viewBox', `${-pad} ${-pad} ${L + 2 * pad} ${W + 2 * pad}`).attr('width', '100%');
+    svg.append('rect').attr('x', -pad).attr('y', -pad).attr('width', L + 2 * pad).attr('height', W + 2 * pad).attr('fill', 'var(--color-bg)');
+    return svg;
+  };
+
+  // ---- momentum ----
+  dash.draw('momentum-chart', (el) => {
+    el.replaceChildren();
+    const rows = ok('momentum');
+    if (!rows || !rows.length) { el.textContent = '—'; return; }
+    const W = el.clientWidth || 600, H = 200, m = {top: 8, right: 8, bottom: 24, left: 8};
+    const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`);
+    const x = d3.scaleLinear([0, d3.max(rows, (r) => r.min) + 1 / 6], [m.left, W - m.right]);
+    const lim = Math.max(.05, d3.max(rows, (r) => Math.abs(r.momentum)));
+    const y = d3.scaleLinear([-lim, lim], [H - m.bottom, m.top]);
+    const defs = svg.append('defs');
+    for (const [id, color, up] of [['fm-mz', 'var(--manzano)', true], ['fm-js', 'var(--jesolo)', false]]) {
+      const lg = defs.append('linearGradient').attr('id', id).attr('x1', 0).attr('x2', 0).attr('y1', up ? 0 : 1).attr('y2', up ? 1 : 0);
+      lg.append('stop').attr('offset', 0).style('stop-color', color).attr('stop-opacity', .95);
+      lg.append('stop').attr('offset', 1).style('stop-color', color).attr('stop-opacity', .35);
+    }
+    for (const h of [1, 2]) {
+      const part = rows.filter((r) => r.half === h);
+      if (!part.length) continue;
+      const area = (sign) => d3.area().x((r) => x(r.min)).y0(y(0)).y1((r) => y(sign > 0 ? Math.max(0, r.momentum) : Math.min(0, r.momentum)));
+      svg.append('path').datum(part).attr('d', area(1)).attr('fill', 'url(#fm-mz)');
+      svg.append('path').datum(part).attr('d', area(-1)).attr('fill', 'url(#fm-js)');
+    }
+    svg.append('line').attr('x1', m.left).attr('x2', W - m.right).attr('y1', y(0)).attr('y2', y(0)).attr('stroke', 'var(--cds-chart-axis)');
+    svg.append('g').attr('transform', `translate(0,${H - m.bottom})`)
+      .call(d3.axisBottom(x).ticks(Math.max(3, Math.floor(W / 70))).tickFormat((v) => `${v}'`).tickSize(0)).call(axisStyle)
+      .call((g) => g.select('.domain').remove()).selectAll('text').attr('dy', '1em');
+    const first2 = rows.find((r) => r.half === 2);
+    if (first2) {
+      svg.append('line').attr('x1', x(first2.min) - 3).attr('x2', x(first2.min) - 3).attr('y1', m.top).attr('y2', H - m.bottom)
+        .attr('stroke', 'var(--cds-chart-reference)').attr('stroke-dasharray', '4 3');
+    }
+    const cursor = svg.append('line').attr('y1', m.top).attr('y2', H - m.bottom).attr('stroke', 'var(--color-fg)').attr('opacity', 0);
+    const tip = d3.select(el).append('div').attr('class', 'fm-tip').style('display', 'none');
+    const near = (px) => rows[d3.minIndex(rows, (r) => Math.abs(x(r.min) - px))];
+    svg.append('rect').attr('x', m.left).attr('y', m.top).attr('width', W - m.left - m.right).attr('height', H - m.top - m.bottom).attr('fill', 'transparent')
+      .on('pointermove', (ev) => {
+        const r = near(d3.pointer(ev)[0]);
+        cursor.attr('x1', x(r.min)).attr('x2', x(r.min)).attr('opacity', .35);
+        tip.style('display', null).html('');
+        tip.append('div').style('color', 'var(--cds-text-secondary)').text(`${clock(r.min * 60)} · half ${r.half}`);
+        tip.append('div').text(r.momentum > 0.02 ? 'Manzano pushing' : r.momentum < -0.02 ? 'Jesolo pushing' : 'Balanced');
+        tip.append('div').style('color', 'var(--cds-text-secondary)').text('Click to watch');
+        placeTip(tip, el, ev);
+      })
+      .on('pointerleave', () => { tip.style('display', 'none'); cursor.attr('opacity', 0); })
+      .on('click', (ev) => {
+        const r = near(d3.pointer(ev)[0]);
+        replay.t = r.min * 60; replay.jump = true;
+        document.querySelectorAll('#replay').forEach((s) => s.scrollIntoView({behavior: 'smooth', block: 'start'}));
+        dash.draw('replay');
+      });
+  });
+
+  // ---- tactical replay ----
+  const replay = {t: 0, playing: false, speed: 4, jump: false};
+  const setPlaying = (on) => {
+    replay.playing = on;
+    document.querySelectorAll('.fm-play').forEach((b) => b.setAttribute('aria-pressed', String(on)));
+  };
+  document.querySelectorAll('.fm-play').forEach((b) => b.addEventListener('click', () => setPlaying(!replay.playing)));
+  document.querySelectorAll('[data-speed]').forEach((b) => b.addEventListener('click', () => {
+    replay.speed = +b.dataset.speed;
+    document.querySelectorAll('[data-speed]').forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+  }));
+  const KIND = {H: {fill: 'var(--manzano)', r: .45}, A: {fill: 'var(--jesolo)', r: .45},
+                h: {fill: 'var(--manzano)', r: .5, gk: true}, a: {fill: 'var(--jesolo)', r: .5, gk: true},
+                R: {fill: 'var(--ref)', r: .32}, B: {fill: 'var(--ball)', r: .28}};
+  dash.draw('replay', {
+    mount: (el) => ({el, ready: false, raf: 0}),
+    update: (el, s) => {
+      const rows = ok('replay'), m = matchRow();
+      if (!rows || !m || !m.pitch_length_m) {
+        if (!s.ready) el.textContent = '—';
+        return;
+      }
+      if (!s.ready) {
+        el.replaceChildren();
+        const byT = new Map();
+        for (const r of rows) {
+          const t = +r.t;
+          if (!byT.has(t)) byT.set(t, []);
+          byT.get(t).push({k: r.k, x: +r.x, y: +r.y});
+        }
+        s.times = [...byT.keys()].sort((a, b) => a - b);
+        s.byT = byT;
+        const L = +m.pitch_length_m, W = +m.pitch_width_m;
+        const svg = courtSvg(el, L, W);
+        drawCourt(svg, L, W);
+        s.trail = svg.append('path').attr('fill', 'none').attr('stroke', 'var(--ball)').attr('stroke-width', .15).attr('stroke-opacity', .6)
+          .attr('stroke-linecap', 'round').attr('stroke-linejoin', 'round');
+        s.dots = svg.append('g');
+        const row = d3.select(el).append('div').attr('class', 'row');
+        s.clock = row.append('span').attr('class', 'clock');
+        s.status = row.append('span');
+        s.slider = d3.select(el).append('input').attr('type', 'range').attr('min', 0).attr('max', s.times.length - 1).attr('step', 1)
+          .attr('aria-label', 'Moment of the match').on('input', function () { replay.t = s.times[+this.value]; replay.jump = true; });
+        s.i = 0; s.last = performance.now(); s.shown = -1;
+        const loop = (now) => {
+          const dt = Math.min(.25, (now - s.last) / 1000); s.last = now;
+          const n = s.times.length;
+          if (replay.jump) {
+            s.i = Math.min(n - 1, Math.max(0, d3.bisectLeft(s.times, replay.t)));
+            replay.t = s.times[s.i]; replay.jump = false;
+          } else if (replay.playing) {
+            replay.t += dt * replay.speed;
+            // across a gap in play (half-time) go straight on to the next moment
+            if (s.i < n - 1 && s.times[s.i + 1] - s.times[s.i] > 5 && replay.t > s.times[s.i] + .5) replay.t = s.times[s.i + 1];
+            while (s.i < n - 1 && s.times[s.i + 1] <= replay.t) s.i++;
+            if (s.i >= n - 1) setPlaying(false);
+          }
+          if (s.i !== s.shown) render(s);
+          s.raf = requestAnimationFrame(loop);
+        };
+        s.raf = requestAnimationFrame(loop);
+        s.ready = true;
+      }
+    },
+    unmount: (el, s) => cancelAnimationFrame(s.raf),
+  });
+  function render(s) {
+    s.shown = s.i;
+    const t = s.times[s.i], list = s.byT.get(t) || [];
+    // kind is H/A/h/a/R/B, followed by the shirt number when it was read (H10)
+    const kind = (d) => KIND[d.k[0]] || KIND.R;
+    s.dots.selectAll('circle').data(list).join('circle')
+      .attr('cx', (d) => d.x).attr('cy', (d) => d.y).attr('r', (d) => kind(d).r * (d.k.length > 1 ? 1.5 : 1))
+      .attr('fill', (d) => kind(d).fill)
+      .attr('stroke', (d) => (kind(d).gk ? 'var(--color-bg)' : 'none')).attr('stroke-width', .18);
+    s.dots.selectAll('circle').filter((d) => d.k === 'B').raise();
+    s.dots.selectAll('text').data(list.filter((d) => d.k.length > 1)).join('text')
+      .attr('x', (d) => d.x).attr('y', (d) => d.y).attr('dy', '.35em').attr('text-anchor', 'middle')
+      .attr('font-size', .62).attr('font-weight', 700).attr('fill', '#fff').style('pointer-events', 'none')
+      .text((d) => d.k.slice(1));
+    const trail = [];
+    for (let j = Math.max(0, s.i - 6); j <= s.i; j++) {
+      const b = (s.byT.get(s.times[j]) || []).find((d) => d.k === 'B');
+      if (b && t - s.times[j] < 3) trail.push([b.x, b.y]);
+    }
+    s.trail.attr('d', trail.length > 1 ? d3.line()(trail) : null);
+    s.clock.text(clock(t));
+    const counts = d3.rollup(list, (v) => v.length, (d) => d.k[0]);
+    s.status.text(`${counts.get('H') || 0} + ${counts.get('A') || 0} outfield players seen` + (counts.get('B') ? '' : ' · ball not seen'));
+    s.slider.property('value', s.i);
+  }
+
+  // ---- heatmaps ----
+  let layer = 'Manzano', half = 1, phase = 'all';
+  const bindSeg = (attr, set, redraw) => document.querySelectorAll(`[${attr}]`).forEach((b) => b.addEventListener('click', () => {
+    set(b.getAttribute(attr));
+    document.querySelectorAll(`[${attr}]`).forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+    redraw.forEach((n) => dash.draw(n));
+  }));
+  bindSeg('data-layer', (v) => { layer = v; }, ['heat', 'heat-cam']);
+  bindSeg('data-half', (v) => { half = +v; }, ['heat', 'heat-cam']);
+  bindSeg('data-phase', (v) => { phase = v; }, ['heat']);
+  const ramp = d3.scaleLinear([0, .33, .66, 1], ['#ffe680', '#f59f00', '#e03131', '#8b0d0d']).clamp(true);
+  const heatCells = (rows, keyX, keyY, keep) => {
+    const sums = new Map();
+    for (const r of rows) {
+      if (r.layer !== layer || (half && +r.half !== half) || !keep(r)) continue;
+      const k = `${r[keyX]},${r[keyY]}`;
+      sums.set(k, (sums.get(k) || 0) + +r.s);
+    }
+    const cells = [...sums].map(([k, s]) => { const [x, y] = k.split(',').map(Number); return {x, y, s}; });
+    const top = d3.quantile(cells.map((c) => c.s).sort(d3.ascending), .98) || 1;
+    return {cells, top};
+  };
+  dash.draw('heat', (el) => {
+    el.replaceChildren();
+    const rows = ok('pitch_heat'), m = matchRow();
+    if (!rows || !m || !m.pitch_length_m) { el.textContent = '—'; return; }
+    const L = +m.pitch_length_m, W = +m.pitch_width_m;
+    const {cells, top} = heatCells(rows, 'x_m', 'y_m', (r) => layer === 'Ball' || phase === 'all' || r.phase === phase);
+    const svg = courtSvg(el, L, W);
+    svg.append('g').selectAll('rect').data(cells).join('rect')
+      .attr('x', (c) => c.x - .5).attr('y', (c) => c.y - .5).attr('width', 1).attr('height', 1)
+      .attr('fill', (c) => ramp(Math.sqrt(c.s / top))).attr('opacity', (c) => Math.min(.9, .2 + .7 * Math.sqrt(c.s / top)));
+    drawCourt(svg, L, W);
+  });
+  dash.draw('heat-cam', (el) => {
+    el.replaceChildren();
+    const rows = ok('heat'), m = matchRow();
+    if (!rows || !m) { el.textContent = '—'; return; }
+    const W = +m.crop_w, H = +m.crop_h;
+    const xs = [...new Set(rows.slice(0, 2000).map((r) => +r.x))].sort((a, b) => a - b);
+    const cell = d3.min(xs.slice(1).map((v, i) => v - xs[i]).filter((d) => d > 0)) || 16;
+    const {cells, top} = heatCells(rows, 'x', 'y', () => true);
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('width', '100%');
+    if (window.FM_COURT) svg.append('image').attr('href', window.FM_COURT).attr('width', W).attr('height', H)
+      .attr('preserveAspectRatio', 'none').style('filter', 'saturate(.35) brightness(.95)');
+    svg.append('g').selectAll('rect').data(cells).join('rect')
+      .attr('x', (c) => c.x - cell / 2).attr('y', (c) => c.y - cell / 2).attr('width', cell).attr('height', cell)
+      .attr('fill', (c) => ramp(Math.sqrt(c.s / top))).attr('opacity', (c) => Math.min(.85, .25 + .6 * Math.sqrt(c.s / top)));
+  });
+
+  // ---- team shape ----
+  let shapeHalf = 1;
+  bindSeg('data-shape-half', (v) => { shapeHalf = +v; }, ['shape-pitch']);
+  dash.draw('shape-pitch', (el) => {
+    el.replaceChildren();
+    const rows = ok('shape_avg'), m = matchRow();
+    if (!rows || !m || !m.pitch_length_m) { el.textContent = '—'; return; }
+    const L = +m.pitch_length_m, W = +m.pitch_width_m;
+    const svg = courtSvg(el, L, W);
+    drawCourt(svg, L, W);
+    for (const [team, color] of [['Manzano', 'var(--manzano)'], ['Jesolo', 'var(--jesolo)']]) {
+      const r = rows.find((q) => q.team === team && q.half === shapeHalf);
+      if (!r) continue;
+      const g = svg.append('g');
+      g.append('rect').attr('x', r.centroid_x_m - r.depth_m / 2).attr('y', r.centroid_y_m - r.width_m / 2)
+        .attr('width', r.depth_m).attr('height', r.width_m).attr('rx', .6)
+        .attr('fill', color).attr('fill-opacity', .16).attr('stroke', color).attr('stroke-width', .15);
+      const lineX = team === 'Manzano' ? r.line_height_m : L - r.line_height_m;
+      g.append('line').attr('x1', lineX).attr('x2', lineX).attr('y1', r.centroid_y_m - r.width_m / 2 - .8).attr('y2', r.centroid_y_m + r.width_m / 2 + .8)
+        .attr('stroke', color).attr('stroke-width', .18).attr('stroke-dasharray', '.6 .4');
+      g.append('circle').attr('cx', r.centroid_x_m).attr('cy', r.centroid_y_m).attr('r', .55).attr('fill', color);
+    }
+    svg.append('path').attr('d', `M${L / 2 - 3},${W + 1} L${L / 2 + 3},${W + 1} M${L / 2 + 2.2},${W + .5} L${L / 2 + 3},${W + 1} L${L / 2 + 2.2},${W + 1.5}`)
+      .attr('stroke', 'var(--manzano)').attr('stroke-width', .15).attr('fill', 'none');
+  });
+  dash.draw('shape-rows', (tb) => {
+    tb.replaceChildren();
+    for (const r of ok('shape_avg') || []) {
+      const tr = tb.insertRow();
+      tr.dataset.key = `${encodeURIComponent(r.team)},${r.half}`;
+      tr.insertCell().textContent = r.team;
+      for (const [f, fmt] of [['half', String], ['width_m', f1], ['depth_m', f1], ['line_height_m', f1], ['area_m2', f0]]) {
+        const c = tr.insertCell(); c.className = 'n'; c.textContent = fmt(r[f]);
+      }
+    }
+  });
+
+  // ---- possession over time: 100% stacked bars per five-minute block ----
+  dash.draw('poss-chart', (el) => {
+    el.replaceChildren();
+    const rows = ok('poss5');
+    if (!rows || !rows.length) { el.textContent = '—'; return; }
+    const W = el.clientWidth || 600, H = 240, m = {top: 8, right: 8, bottom: 26, left: 36};
+    const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`);
+    const x = d3.scaleBand(rows.map((r) => r.block_start_min), [m.left, W - m.right]).padding(0.18);
+    const y = d3.scaleLinear([0, 1], [H - m.bottom, m.top]);
+    svg.append('g').selectAll('line').data([0, .25, .5, .75, 1]).join('line')
+      .attr('x1', m.left).attr('x2', W - m.right).attr('y1', y).attr('y2', y).attr('stroke', 'var(--cds-chart-grid)');
+    svg.append('g').attr('transform', `translate(${m.left},0)`).call(d3.axisLeft(y).tickValues([0, .5, 1]).tickFormat(pct).tickSize(0))
+      .call(axisStyle).call((g) => g.select('.domain').remove());
+    const every = Math.max(1, Math.ceil(rows.length / Math.max(2, Math.floor((W - m.left) / 46))));
+    svg.append('g').attr('transform', `translate(0,${H - m.bottom})`)
+      .call(d3.axisBottom(x).tickValues(rows.map((r) => r.block_start_min).filter((_, i) => i % every === 0)).tickFormat((v) => `${v}'`).tickSize(0))
+      .call(axisStyle).call((g) => g.select('.domain').attr('stroke', 'var(--cds-chart-axis)')).selectAll('text').attr('dy', '1em');
+    const g = svg.append('g');
+    const valid = rows.filter((r) => r.manzano_share != null);
+    g.selectAll('rect.j').data(valid).join('rect').attr('class', 'j').attr('x', (r) => x(r.block_start_min)).attr('width', x.bandwidth())
+      .attr('y', y(1)).attr('height', (r) => y(r.manzano_share) - y(1)).attr('fill', 'var(--jesolo)').attr('opacity', .85);
+    g.selectAll('rect.m').data(valid).join('rect').attr('class', 'm').attr('x', (r) => x(r.block_start_min)).attr('width', x.bandwidth())
+      .attr('y', (r) => y(r.manzano_share)).attr('height', (r) => y(0) - y(r.manzano_share)).attr('fill', 'var(--manzano)').attr('opacity', .85);
+    svg.append('line').attr('x1', m.left).attr('x2', W - m.right).attr('y1', y(.5)).attr('y2', y(.5))
+      .attr('stroke', 'var(--cds-chart-reference)').attr('stroke-dasharray', '4 3');
+    const tip = d3.select(el).append('div').attr('class', 'fm-tip').style('display', 'none');
+    g.selectAll('rect.hit').data(valid).join('rect').attr('class', 'hit').attr('x', (r) => x(r.block_start_min)).attr('width', x.bandwidth())
+      .attr('y', m.top).attr('height', H - m.top - m.bottom).attr('fill', 'transparent')
+      .on('pointermove', (ev, r) => {
+        tip.style('display', null).html('');
+        tip.append('div').style('color', 'var(--cds-text-secondary)').text(`${r.block_start_min}'–${r.block_start_min + 5}' (half ${r.half})`);
+        tip.append('div').text(`Manzano ${pct(r.manzano_share)} · ${mins(r.manzano_s)}`);
+        tip.append('div').text(`Jesolo ${pct(1 - r.manzano_share)} · ${mins(r.jesolo_s)}`);
+        placeTip(tip, el, ev);
+      })
+      .on('pointerleave', () => tip.style('display', 'none'));
+  });
+
+  // ---- territory: one 100% bar per half ----
+  dash.draw('zones-chart', (el) => {
+    el.replaceChildren();
+    const rows = ok('zones');
+    if (!rows || !rows.length) { el.textContent = '—'; return; }
+    const order = ['Manzano defensive third', 'Middle third', 'Manzano attacking third'];
+    const fills = ['var(--manzano)', 'var(--cds-chart-muted)', 'var(--jesolo)'];
+    const halves = [...new Set(rows.map((r) => +r.half))].sort();
+    const W = el.clientWidth || 400, rowH = 34, m = {left: 64, right: 4, top: 4}, H = m.top + halves.length * (rowH + 14);
+    const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`);
+    const x = d3.scaleLinear([0, 1], [m.left, W - m.right]);
+    halves.forEach((h, i) => {
+      const parts = order.map((z) => +((rows.find((r) => +r.half === h && r.zone === z) || {}).seconds || 0));
+      const total = d3.sum(parts) || 1;
+      const y0 = m.top + i * (rowH + 14);
+      svg.append('text').attr('x', 0).attr('y', y0 + rowH / 2).attr('dy', '.35em').attr('fill', 'var(--color-fg-muted)')
+        .style('font-size', 'var(--cds-font-size-caption)').text(h === 1 ? '1st half' : '2nd half');
+      let acc = 0;
+      parts.forEach((s, k) => {
+        const a = acc / total, b = (acc + s) / total; acc += s;
+        svg.append('rect').attr('x', x(a)).attr('y', y0).attr('width', Math.max(0, x(b) - x(a) - 1)).attr('height', rowH)
+          .attr('rx', 3).attr('fill', fills[k]).attr('opacity', k === 1 ? 1 : .85);
+        if (x(b) - x(a) > 36) svg.append('text').attr('x', (x(a) + x(b)) / 2).attr('y', y0 + rowH / 2).attr('dy', '.35em')
+          .attr('text-anchor', 'middle').attr('fill', k === 1 ? 'var(--color-fg)' : '#fff').style('font-size', 'var(--cds-font-size-caption)')
+          .style('font-variant-numeric', 'tabular-nums').text(pct(s / total));
+      });
+    });
+  });
+
+  // ---- running intensity ----
+  dash.draw('run-chart', (el) => {
+    el.replaceChildren();
+    const rows = (ok('running') || []).filter((r) => r.m_per_min != null && r.m_per_min !== '');
+    if (!rows.length) { el.textContent = '—'; return; }
+    const W = el.clientWidth || 600, H = 240, m = {top: 10, right: 12, bottom: 26, left: 40};
+    const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`);
+    const x = d3.scaleLinear(d3.extent(rows, (r) => +r.block_start_min), [m.left, W - m.right]);
+    const y = d3.scaleLinear([0, d3.max(rows, (r) => +r.m_per_min) * 1.1], [H - m.bottom, m.top]).nice();
+    svg.append('g').selectAll('line').data(y.ticks(4)).join('line')
+      .attr('x1', m.left).attr('x2', W - m.right).attr('y1', y).attr('y2', y).attr('stroke', 'var(--cds-chart-grid)');
+    svg.append('g').attr('transform', `translate(${m.left},0)`).call(d3.axisLeft(y).ticks(4).tickSize(0))
+      .call(axisStyle).call((g) => g.select('.domain').remove());
+    svg.append('g').attr('transform', `translate(0,${H - m.bottom})`)
+      .call(d3.axisBottom(x).ticks(Math.max(2, Math.floor(W / 70))).tickFormat((v) => `${v}'`).tickSize(0))
+      .call(axisStyle).call((g) => g.select('.domain').attr('stroke', 'var(--cds-chart-axis)')).selectAll('text').attr('dy', '1em');
+    const teams = [['Manzano', 'var(--manzano)'], ['Jesolo', 'var(--jesolo)']];
+    const line = d3.line().x((r) => x(+r.block_start_min)).y((r) => y(+r.m_per_min));
+    for (const [team, color] of teams) {
+      const series = rows.filter((r) => r.team === team).sort((a, b) => a.block_start_min - b.block_start_min);
+      for (const h of [1, 2]) {   // break the line at half-time
+        const part = series.filter((r) => +r.half === h);
+        svg.append('path').datum(part).attr('d', line).attr('fill', 'none').attr('stroke', color)
+          .attr('stroke-width', 2).attr('stroke-linecap', 'round').attr('stroke-linejoin', 'round');
+        svg.append('g').selectAll('circle').data(part).join('circle').attr('cx', (r) => x(+r.block_start_min))
+          .attr('cy', (r) => y(+r.m_per_min)).attr('r', 2.5).attr('fill', color);
+      }
+    }
+    const tip = d3.select(el).append('div').attr('class', 'fm-tip').style('display', 'none');
+    const blocks = [...new Set(rows.map((r) => +r.block_start_min))].sort((a, b) => a - b);
+    svg.append('rect').attr('x', m.left).attr('y', m.top).attr('width', W - m.left - m.right).attr('height', H - m.top - m.bottom)
+      .attr('fill', 'transparent')
+      .on('pointermove', (ev) => {
+        const b = blocks[d3.minIndex(blocks, (v) => Math.abs(x(v) - d3.pointer(ev)[0]))];
+        tip.style('display', null).html('');
+        tip.append('div').style('color', 'var(--cds-text-secondary)').text(`${b}'–${b + 5}'`);
+        for (const [team] of teams) {
+          const r = rows.find((q) => q.team === team && +q.block_start_min === b);
+          if (r) tip.append('div').text(`${team} ${f0(r.m_per_min)} m/min`);
+        }
+        placeTip(tip, el, ev);
+      })
+      .on('pointerleave', () => tip.style('display', 'none'));
+  });
+
+  // ---- data quality table ----
+  dash.draw('quality-rows', (tb) => {
+    tb.replaceChildren();
+    for (const r of ok('quality') || []) {
+      const tr = tb.insertRow();
+      tr.insertCell().textContent = r.kit;
+      const e = tr.insertCell(); e.className = 'n'; e.textContent = r.expected == null || r.expected === '' ? '' : String(r.expected);
+      const c = tr.insertCell(); c.className = 'n'; c.textContent = pct1(r.correct_pct);
+    }
+  });
+</script>
+<script>
+(()=>{
+  const j=(f)=>fetch('data/'+f).then(r=>{if(!r.ok)throw new Error(f);return r.json();});
+  const small=['match','timeline','zones','running','shape','quality'];
+  Promise.all(small.map(id=>j(id+'.json').then(rows=>[id,rows]))).then(list=>{list.forEach(([id,rows])=>dash._set(id,rows));
+    j('pitch_heat.json').then(r=>dash._set('pitch_heat',r));
+    j('heat.json').then(r=>dash._set('heat',r));
+    fetch('data/replay.csv').then(r=>r.text()).then(t=>dash._set('replay',d3.csvParse(t)));
+  }).catch(e=>console.error(e));
+  let w=innerWidth;addEventListener('resize',()=>{if(Math.abs(innerWidth-w)>30){w=innerWidth;dash._all();}});
+})();
+</script>
+<script src="data/court.js" async onload="dash.draw('heat-cam')"></script>
+<script data-goatcounter="https://mohammadshafaee.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

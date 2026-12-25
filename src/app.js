@@ -96,6 +96,7 @@ function openCase(i){const w=W[i];
  $('csb').innerHTML=`${w.big?`<div class="shm">${w.big}</div>`:''}<div class="shb"><div class="tk"><span class="dot"></span>${e(w.cat)}</div><h2 style="margin-top:12px">${e(w.t)}</h2><p class="m">${e(w.m)}</p>
  <h4>${UI.arch}</h4>${pipeHTML(w.pipe)}
  <h4>${UI.res}</h4><div class="resg">${w.r.map(x=>`<div><b>${e(x[0])}</b>${e(x[1])}</div>`).join('')}</div>
+ ${w.live?`<a class="live" href="${w.live}"><div><b>${UI.live} →</b><span>${UI.liveS}</span></div></a>`:''}
  ${w.proof?`<button class="thc" type="button" data-zoom="${w.proof}" style="margin-top:12px"><img src="${w.proof}" alt="${UI.proofAlt}" loading="lazy"><div><small>${UI.proof}</small><b>${UI.proofT}</b><span>${UI.proofS}</span></div></button>`:''}
  <div class="two"><div><h4>${UI.dec}</h4><ul>${w.dec.map(x=>`<li>${e(x)}</li>`).join('')}</ul></div><div><h4>${UI.lim}</h4><ul class="lim">${w.lim.map(x=>`<li>${e(x)}</li>`).join('')}</ul></div></div>
  ${w.nx?`<div class="nx"><b>${UI.next}</b>${e(w.nx)}</div>`:''}</div>`;
