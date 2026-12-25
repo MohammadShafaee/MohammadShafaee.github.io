@@ -54,5 +54,5 @@ const FAQ=[["What do you do at Danieli?","I'm a Business Data Analyst in ICT Inn
 ["Where are you based?","Between Udine and Venice, Italy. I speak Italian, English, Persian and Dari.",null],
 ["Can I see your CV?","Sure, here it is.",['Open CV','cv']],
 ["How can I contact you?","Email me at "+MAIL+". I'd be glad to talk data.",['Copy email','copy']]];
-const SECS=[["Work","work"],["Experience at Danieli","experience"],["Path","path"],["Skills","skills"],["Certifications","certs"],["Architecture","architecture"],["Writing","writing"],["Beyond the CV","life"],["Contact","contact"]];
+const SECS=[["Experience at Danieli","experience"],["Work","work"],["Path","path"],["Skills","skills"],["Certifications","certs"],["Architecture","architecture"],["Writing","writing"],["Beyond the CV","life"],["Contact","contact"]];
 const ACT=[["Copy email","copy","@"],["Download CV","dl","↓"],["Preview CV","cv","CV"],["Message on WhatsApp","wa","W"],["GitHub","gh","GH"],["Medium articles","md","M"],["Toggle light / dark","theme","◐"]];

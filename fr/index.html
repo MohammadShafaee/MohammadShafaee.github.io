@@ -480,7 +480,7 @@ dialog[open]{animation:din .45s var(--ease)}
 <a class="sr" href="#main">Aller au contenu</a>
 <header class="hd" id="hd"><div class="w">
  <a class="brand" href="#top" aria-label="Mohammad Shafaee, retour en haut"><img class="av" src="../avatar.jpg" alt="" width="32" height="32"><span class="bn"><b>Mohammad Shafaee</b><small><span class="bz">Business </span>Data Analyst · Danieli</small></span></a>
- <nav class="nav" aria-label="Sections"><a href="#work">Projets</a><a href="#experience">Expérience</a><a href="#path">Parcours</a><a href="#skills">Compétences</a><a href="#certs">Certifs</a></nav>
+ <nav class="nav" aria-label="Sections"><a href="#experience">Expérience</a><a href="#work">Projets</a><a href="#path">Parcours</a><a href="#skills">Compétences</a><a href="#certs">Certifs</a></nav>
  <div class="hr">
   <button class="kbtn" id="kopen" type="button" aria-label="Ouvrir le menu : chercher, demander, naviguer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="t">Demander ou aller à…</span><kbd id="kk">⌘K</kbd></button>
   <div class="lw"><button class="ib lb" id="lang" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Langue"></button><div class="lmenu" id="lmenu" hidden></div></div>
@@ -489,7 +489,7 @@ dialog[open]{animation:din .45s var(--ease)}
   <button class="ib hb" id="hb" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Menu"><i></i><i></i><i></i></button>
  </div>
 </div>
-<nav class="mnav" id="mnav" aria-label="Sections" hidden><div class="w"><a href="#work">Projets</a><a href="#experience">Expérience</a><a href="#path">Parcours</a><a href="#skills">Compétences</a><a href="#certs">Certifs</a></div></nav><div class="prog" id="prog"></div></header>
+<nav class="mnav" id="mnav" aria-label="Sections" hidden><div class="w"><a href="#experience">Expérience</a><a href="#work">Projets</a><a href="#path">Parcours</a><a href="#skills">Compétences</a><a href="#certs">Certifs</a></div></nav><div class="prog" id="prog"></div></header>
 
 <main id="main">
 <section class="hero" id="top"><div class="w">
@@ -529,12 +529,6 @@ dialog[open]{animation:din .45s var(--ease)}
  </div>
 </div></section>
 
-<div class="qx" aria-hidden="true" data-q="python builds.py --list --sort=impact" data-r="4 projets trouvés"><div class="qs"><div class="w"><div class="qh">faites défiler pour exécuter ↓</div><div class="qq"><span class="qp">$</span><span class="qt"></span><span class="caret"></span></div><div class="qr"></div></div></div></div>
-<section id="work"><div class="w">
- <div class="shd"><div><p class="eb rv">Projets choisis</p><h2 class="rv">Construits en dehors du travail.</h2></div></div>
- <div class="bento" id="bento"></div><div class="bdots" id="bdots" aria-hidden="true"></div>
-</div></section>
-
 <div class="qx" aria-hidden="true" data-q="SELECT * FROM experience WHERE company = &#x27;Danieli&#x27;;" data-r="1 ligne · Danieli · janv. 2025 – aujourd’hui"><div class="qs"><div class="w"><div class="qh">faites défiler pour exécuter ↓</div><div class="qq"><span class="qp">$</span><span class="qt"></span><span class="caret"></span></div><div class="qr"></div></div></div></div>
 <div class="xp" id="experience"><div class="ph" aria-hidden="true"></div><div class="w">
  <div class="xh">
@@ -554,6 +548,12 @@ dialog[open]{animation:din .45s var(--ease)}
   </aside>
  </div>
 </div></div>
+
+<div class="qx" aria-hidden="true" data-q="python builds.py --list --sort=impact" data-r="4 projets trouvés"><div class="qs"><div class="w"><div class="qh">faites défiler pour exécuter ↓</div><div class="qq"><span class="qp">$</span><span class="qt"></span><span class="caret"></span></div><div class="qr"></div></div></div></div>
+<section id="work"><div class="w">
+ <div class="shd"><div><p class="eb rv">Projets choisis</p><h2 class="rv">Construits en dehors du travail.</h2></div></div>
+ <div class="bento" id="bento"></div><div class="bdots" id="bdots" aria-hidden="true"></div>
+</div></section>
 
 <div class="qx" aria-hidden="true" data-q="git log --oneline --reverse" data-r="6 commits · Kaboul → Venise → Danieli"><div class="qs"><div class="w"><div class="qh">faites défiler pour exécuter ↓</div><div class="qq"><span class="qp">$</span><span class="qt"></span><span class="caret"></span></div><div class="qr"></div></div></div></div>
 <section id="path"><div class="w">
@@ -706,7 +706,7 @@ const FAQ=[["Que faites-vous chez Danieli ?","Je suis Business Data Analyst en I
 ["Où êtes-vous basé ?","Entre Udine et Venise, en Italie. Je parle italien, anglais, persan et dari.",null],
 ["Puis-je voir votre CV ?","Bien sûr, le voici.",['Ouvrir le CV','cv']],
 ["Comment vous contacter ?","Écrivez-moi à "+MAIL+". Je parle data avec plaisir.",['Copier l’email','copy']]];
-const SECS=[["Projets","work"],["Expérience chez Danieli","experience"],["Parcours","path"],["Compétences","skills"],["Certifications","certs"],["Architecture","architecture"],["Articles","writing"],["Au-delà du CV","life"],["Contact","contact"]];
+const SECS=[["Expérience chez Danieli","experience"],["Projets","work"],["Parcours","path"],["Compétences","skills"],["Certifications","certs"],["Architecture","architecture"],["Articles","writing"],["Au-delà du CV","life"],["Contact","contact"]];
 const ACT=[["Copier l’email","copy","@"],["Télécharger le CV","dl","↓"],["Voir le CV","cv","CV"],["Message WhatsApp","wa","W"],["GitHub","gh","GH"],["Articles sur Medium","md","M"],["Clair / sombre","theme","◐"]];
 
 
