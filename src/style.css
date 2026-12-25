@@ -532,3 +532,4 @@ html.pre .gc *,html.pre .gct,html.pre .rv{animation-play-state:paused!important}
 @media(max-width:480px){.bn{display:none}}
 .nav{display:none!important}.hb{display:flex!important}.hr{margin-left:auto}
 @media(min-width:901px){.mnav{position:absolute;right:max(24px,calc((100vw - var(--w))/2 + 24px));top:64px;width:300px;border:1px solid var(--line2);border-radius:16px;background:var(--card);box-shadow:0 24px 60px -20px rgba(0,0,0,.45)}.mnav .w{padding:6px 16px 12px}}
+.gin{font-size:7.8px}
