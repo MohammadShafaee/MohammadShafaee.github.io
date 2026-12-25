@@ -65,10 +65,13 @@ new IntersectionObserver((es,o)=>es.forEach(x=>{if(x.isIntersecting){$$('[data-n
 const cqt=$('cqt'),csql=$('csql'),cbars=$('cbars'),cans=$('cans'),cfoot=$('cfoot');
 cfoot.innerHTML=QD.map((d,i)=>`<button type="button" data-q="${i}" aria-label="${UI.q} ${i+1}: ${e(d.q)}">Q${i+1}</button>`).join('');
 let run=0,vis=true;const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const GR=[[["Metric view","quality_kpis"],["Ontology","Plant → Non-conformity"],["Trusted snippet","ncr_by_plant"],["Instructions","closed months only"]],
+[["Metric view","delivery_otd"],["Ontology","Order → Delivery → Week"],["Trusted snippet","on_time definition"],["Instructions","fiscal weeks"]],
+[["Metric view","hse_kpis"],["Ontology","Incident → Quarter"],["Trusted snippet","severity filter"],["Docs page","HSE glossary"]]];
 function bars(d,now){const mx=Math.max(...d.v);cbars.innerHTML=d.l.map((l,j)=>`<div class="bar"><span>${e(l)}</span><div class="t"><div class="f${j===d.h?' h':''}" data-w="${d.v[j]/mx*100}"></div></div><b>${d.v[j]}${d.u}</b></div>`).join('');
- const go=()=>{$$('.f',cbars).forEach(f=>f.style.width=f.dataset.w+'%');cans.innerHTML=`<strong>${e(d.a[0])}</strong> ${e(d.a[1])}`;cans.classList.add('on')};now?go():requestAnimationFrame(()=>requestAnimationFrame(go))}
+ const go=()=>{$$('.f',cbars).forEach(f=>f.style.width=f.dataset.w+'%');cans.innerHTML=`<strong>${e(d.a[0])}</strong> ${e(d.a[1])}`;cans.classList.add('on');const gi=QD.indexOf(d);$('cgr').innerHTML=`<small>${e(UI.grounded)}</small>`+(GR[gi]||[]).map((g,k)=>`<span style="--k:${k}"><b>${e(g[0])}</b>${e(g[1])}</span>`).join('');$('cgr').classList.add('on')};now?go():requestAnimationFrame(()=>requestAnimationFrame(go))}
 async function play(i){const my=++run,d=QD[i];$$('button',cfoot).forEach((b,j)=>b.classList.toggle('on',j===i));
- cans.classList.remove('on');cbars.innerHTML='';csql.textContent='';
+ cans.classList.remove('on');$('cgr').classList.remove('on');$('cgr').innerHTML='';cbars.innerHTML='';csql.textContent='';
  if(RM){cqt.textContent=d.q;csql.innerHTML=hl(d.sql);bars(d,true);return}
  for(let k=1;k<=d.q.length;k++){if(my!==run)return;cqt.innerHTML=e(d.q.slice(0,k))+'<span class="caret"></span>';await sleep(26)}
  cqt.textContent=d.q;await sleep(250);

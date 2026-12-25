@@ -532,6 +532,14 @@ html.pre .gc *,html.pre .gct,html.pre .rv{animation-play-state:paused!important}
 .hd .mode .msw{width:36px;height:20px;border-radius:10px}.hd .msw i{width:14px;height:14px;top:3px;left:3px}.hd .msw[aria-checked=true] i{transform:translateX(16px)}
 @media(max-width:480px){.lf{display:none}.ls{display:inline}.hd .ml{font:500 10.5px var(--mono);letter-spacing:.02em}.hd .mode{gap:5px}.lw{display:none}}
 .mlang{display:flex;gap:8px;padding:14px 0 4px;flex-wrap:wrap}.mlang a{border:1px solid var(--line2);border-radius:8px;padding:6px 10px;font-size:14px;text-decoration:none;display:flex;gap:6px;align-items:center}.mlang a::after{content:none}.mlang a[aria-current]{border-color:var(--acc)}
+.cres{min-height:250px}
+.cgr{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line2)}
+.cgr:empty{display:none}
+.cgr small{width:100%;font:500 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.cgr span{display:inline-flex;gap:6px;align-items:baseline;font:12px var(--mono);color:var(--ink2);border:1px solid var(--line2);border-radius:7px;padding:4px 8px;opacity:0;transform:translateY(4px);transition:opacity .4s var(--ease),transform .4s var(--ease);transition-delay:calc(var(--k)*120ms + .2s)}
+.cgr span b{font-weight:500;color:var(--acct)}
+.cgr.on span{opacity:1;transform:none}
+@media(max-width:480px){.bn{display:none}}
 </style></head><body>
 <a class="sr" href="#main">Skip to content</a>
 <div class="intro" id="intro" hidden role="dialog" aria-modal="true" aria-labelledby="introq"><div class="inb">
@@ -589,7 +597,7 @@ html.pre .gc *,html.pre .gct,html.pre .rv{animation-play-state:paused!important}
    <div class="cbar"><i></i><i></i><i></i><span>ask-your-data</span><b>sample data</b></div>
    <div class="cq"><div class="u">Question</div><p id="cqt"></p></div>
    <div class="csql" id="csql" aria-hidden="true"></div>
-   <div class="cres"><div class="bars" id="cbars"></div><p class="ans" id="cans"></p></div>
+   <div class="cres"><div class="bars" id="cbars"></div><p class="ans" id="cans"></p><div class="cgr" id="cgr"></div></div>
    <div class="cfoot" id="cfoot"></div>
   </div>
  </div>
@@ -716,7 +724,7 @@ const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','
 const track=(p,t)=>{try{window.goatcounter&&goatcounter.count&&goatcounter.count({path:'ev-'+p,title:t||p,event:true})}catch(_){}};
 const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),1800)};
 const MAIL=(document.querySelector('a.mail')?.getAttribute('href')||'').replace('mailto:',''),CV='CV-Mohammad-Shafaee.pdf';
-const UI={copied:"Email copied ✓",read:"Read the case study",arch:"Architecture",res:"Results",proofAlt:"Eurodisplay CEO’s public thank-you post",proof:"Proof",proofT:"The CEO’s thank-you post",proofS:"Tap to read it",dec:"Key decisions",lim:"Limitations",next:"Next",layer:"Layer",ddec:"Design decisions",fail:"Failure modes",used:"Where I used",own:"Own build",q:"Question",min:"min read",nomatch:"No match. Ask the real me:",copy:"Copy email",askwa:"Ask me on WhatsApp",jump:"jump",gAsk:"Ask Momo",gGo:"Go to",gAct:"Actions",gLang:"Language",waMsg:"Hi Mohammad, I saw your portfolio and I have a question: "};
+const UI={grounded:"Grounded in",copied:"Email copied ✓",read:"Read the case study",arch:"Architecture",res:"Results",proofAlt:"Eurodisplay CEO’s public thank-you post",proof:"Proof",proofT:"The CEO’s thank-you post",proofS:"Tap to read it",dec:"Key decisions",lim:"Limitations",next:"Next",layer:"Layer",ddec:"Design decisions",fail:"Failure modes",used:"Where I used",own:"Own build",q:"Question",min:"min read",nomatch:"No match. Ask the real me:",copy:"Copy email",askwa:"Ask me on WhatsApp",jump:"jump",gAsk:"Ask Momo",gGo:"Go to",gAct:"Actions",gLang:"Language",waMsg:"Hi Mohammad, I saw your portfolio and I have a question: "};
 const QD=[{q:"Which plant had the most quality issues last month?",l:["Plant A","Plant B","Plant C","Plant D"],v:[42,27,18,9],h:0,u:"",a:["Plant A:","42 non-conformities, 44% of the total."],sql:"SELECT plant, COUNT(*) AS ncr\nFROM quality.non_conformities\nWHERE month = '2026-11'\nGROUP BY plant ORDER BY ncr DESC;"},
 {q:"Are we on track with deliveries this month?",l:["Week 1","Week 2","Week 3","Week 4"],v:[92,88,95,81],h:3,u:"%",a:["89% on time overall.","Week 4 is slipping."],sql:"SELECT week, AVG(on_time) * 100 AS pct\nFROM ops.deliveries\nWHERE month = date_trunc('month', now())\nGROUP BY week;"},
 {q:"Safety incidents this quarter vs last?",l:["Last Q","This Q"],v:[14,9],h:1,u:"",a:["Down 36%","on last quarter."],sql:"SELECT quarter, COUNT(*) AS incidents\nFROM hse.incidents\nWHERE quarter IN ('Q3', 'Q4')\nGROUP BY quarter;"}];
@@ -834,10 +842,13 @@ new IntersectionObserver((es,o)=>es.forEach(x=>{if(x.isIntersecting){$$('[data-n
 const cqt=$('cqt'),csql=$('csql'),cbars=$('cbars'),cans=$('cans'),cfoot=$('cfoot');
 cfoot.innerHTML=QD.map((d,i)=>`<button type="button" data-q="${i}" aria-label="${UI.q} ${i+1}: ${e(d.q)}">Q${i+1}</button>`).join('');
 let run=0,vis=true;const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const GR=[[["Metric view","quality_kpis"],["Ontology","Plant → Non-conformity"],["Trusted snippet","ncr_by_plant"],["Instructions","closed months only"]],
+[["Metric view","delivery_otd"],["Ontology","Order → Delivery → Week"],["Trusted snippet","on_time definition"],["Instructions","fiscal weeks"]],
+[["Metric view","hse_kpis"],["Ontology","Incident → Quarter"],["Trusted snippet","severity filter"],["Docs page","HSE glossary"]]];
 function bars(d,now){const mx=Math.max(...d.v);cbars.innerHTML=d.l.map((l,j)=>`<div class="bar"><span>${e(l)}</span><div class="t"><div class="f${j===d.h?' h':''}" data-w="${d.v[j]/mx*100}"></div></div><b>${d.v[j]}${d.u}</b></div>`).join('');
- const go=()=>{$$('.f',cbars).forEach(f=>f.style.width=f.dataset.w+'%');cans.innerHTML=`<strong>${e(d.a[0])}</strong> ${e(d.a[1])}`;cans.classList.add('on')};now?go():requestAnimationFrame(()=>requestAnimationFrame(go))}
+ const go=()=>{$$('.f',cbars).forEach(f=>f.style.width=f.dataset.w+'%');cans.innerHTML=`<strong>${e(d.a[0])}</strong> ${e(d.a[1])}`;cans.classList.add('on');const gi=QD.indexOf(d);$('cgr').innerHTML=`<small>${e(UI.grounded)}</small>`+(GR[gi]||[]).map((g,k)=>`<span style="--k:${k}"><b>${e(g[0])}</b>${e(g[1])}</span>`).join('');$('cgr').classList.add('on')};now?go():requestAnimationFrame(()=>requestAnimationFrame(go))}
 async function play(i){const my=++run,d=QD[i];$$('button',cfoot).forEach((b,j)=>b.classList.toggle('on',j===i));
- cans.classList.remove('on');cbars.innerHTML='';csql.textContent='';
+ cans.classList.remove('on');$('cgr').classList.remove('on');$('cgr').innerHTML='';cbars.innerHTML='';csql.textContent='';
  if(RM){cqt.textContent=d.q;csql.innerHTML=hl(d.sql);bars(d,true);return}
  for(let k=1;k<=d.q.length;k++){if(my!==run)return;cqt.innerHTML=e(d.q.slice(0,k))+'<span class="caret"></span>';await sleep(26)}
  cqt.textContent=d.q;await sleep(250);

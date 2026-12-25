@@ -522,3 +522,11 @@ html.pre .gc *,html.pre .gct,html.pre .rv{animation-play-state:paused!important}
 .hd .mode .msw{width:36px;height:20px;border-radius:10px}.hd .msw i{width:14px;height:14px;top:3px;left:3px}.hd .msw[aria-checked=true] i{transform:translateX(16px)}
 @media(max-width:480px){.lf{display:none}.ls{display:inline}.hd .ml{font:500 10.5px var(--mono);letter-spacing:.02em}.hd .mode{gap:5px}.lw{display:none}}
 .mlang{display:flex;gap:8px;padding:14px 0 4px;flex-wrap:wrap}.mlang a{border:1px solid var(--line2);border-radius:8px;padding:6px 10px;font-size:14px;text-decoration:none;display:flex;gap:6px;align-items:center}.mlang a::after{content:none}.mlang a[aria-current]{border-color:var(--acc)}
+.cres{min-height:250px}
+.cgr{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line2)}
+.cgr:empty{display:none}
+.cgr small{width:100%;font:500 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.cgr span{display:inline-flex;gap:6px;align-items:baseline;font:12px var(--mono);color:var(--ink2);border:1px solid var(--line2);border-radius:7px;padding:4px 8px;opacity:0;transform:translateY(4px);transition:opacity .4s var(--ease),transform .4s var(--ease);transition-delay:calc(var(--k)*120ms + .2s)}
+.cgr span b{font-weight:500;color:var(--acct)}
+.cgr.on span{opacity:1;transform:none}
+@media(max-width:480px){.bn{display:none}}

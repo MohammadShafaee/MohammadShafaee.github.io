@@ -16,6 +16,7 @@ Every version is saved as its own branch on GitHub, so any of them can be restor
 | v10 | `version-10` | AI twin: FAQ-only (no free-text guessing), WhatsApp button with pre-filled message, copy-email button |
 | v11 | `version-11` | 5 hero KPIs (4+ years Python, 4 builds), smaller stack logos, thesis card under the degree, Danieli results as swipe carousel, shorter copy (KPI labels, demo caption, project cards without bullets), shorter manifesto scroll |
 | v12 | `version-12` | Recruiter-proof pass: soft-skill adjectives replaced by "Proof, not adjectives"; skills without proof hidden; Danieli cut to 5 first-person cards incl. PL/SQL to PySpark migration (90+ procedures); "a project that went wrong" story; Eurodisplay rewritten with what I actually did |
+| v47 | 2026-12-25 | Demo: "Grounded in" sources under each answer (metric view, ontology, trusted snippet, instructions / docs page, like Databricks Genie); name hidden in header on phones (avatar only) | `version-47` |
 | v46 | 2026-12-25 | Why = "Deliberate decisions with data"; ring text fits on iPhone (no stretching); Business/Tech switch moved to the header next to CV; on phones languages moved into the menu | `version-46` |
 | v45 | 2026-12-25 | "Project that went wrong" collapsible; Business mode hides Architecture section, demo SQL and Danieli tech tags | `version-45` |
 | v44 | 2026-12-25 | First visit: full-screen "How do you look at data?" chooser, Business (left) / Tech (right), tap or swipe; toggle stays for later | `version-44` |
