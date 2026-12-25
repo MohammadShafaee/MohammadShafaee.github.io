@@ -1,6 +1,16 @@
 # (english fragment exactly as in body.html, italian, german, french)
 # Technical terms (human in the loop, RAG, dashboard, KPI, pipeline, layer names, product names) stay in English.
 T = [
+('data-qb="Where I work: Danieli, among the world&#x27;s top 3 plant makers."', 'data-qb="Dove lavoro: Danieli, tra i primi 3 costruttori di impianti al mondo."', 'data-qb="Wo ich arbeite: Danieli, unter den drei größten Anlagenbauern der Welt."', 'data-qb="Où je travaille : Danieli, parmi les 3 premiers constructeurs d’usines au monde."'),
+('data-qb="What I build in my own time."', 'data-qb="Cosa costruisco nel mio tempo libero."', 'data-qb="Was ich in meiner Freizeit baue."', 'data-qb="Ce que je construis sur mon temps libre."'),
+('data-qb="How I got here: from Kabul to Venice."', 'data-qb="Come sono arrivato qui: da Kabul a Venezia."', 'data-qb="Wie ich hierherkam: von Kabul nach Venedig."', 'data-qb="Comment je suis arrivé ici : de Kaboul à Venise."'),
+('data-qb="The tools I use, with proof."', 'data-qb="Gli strumenti che uso, con le prove."', 'data-qb="Die Tools, die ich nutze, mit Belegen."', 'data-qb="Les outils que j’utilise, preuves à l’appui."'),
+('data-qb="What I&#x27;m certified on."', 'data-qb="Su cosa sono certificato."', 'data-qb="Worauf ich zertifiziert bin."', 'data-qb="Ce sur quoi je suis certifié."'),
+('data-qb="How a data platform ready for AI is built."', 'data-qb="Come si costruisce una piattaforma dati pronta per l’AI."', 'data-qb="Wie man eine KI-fähige Datenplattform baut."', 'data-qb="Comment on construit une plateforme data prête pour l’IA."'),
+('data-qb="What I write about."', 'data-qb="Di cosa scrivo."', 'data-qb="Worüber ich schreibe."', 'data-qb="Ce sur quoi j’écris."'),
+('data-qb="Who I am outside work."', 'data-qb="Chi sono fuori dal lavoro."', 'data-qb="Wer ich außerhalb der Arbeit bin."', 'data-qb="Qui je suis en dehors du travail."'),
+('data-qb="Let&#x27;s talk."', 'data-qb="Parliamo."', 'data-qb="Lass uns reden."', 'data-qb="Parlons-en."'),
+('aria-label="View mode: Business or Tech"', 'aria-label="Vista: Business o Tech"', 'aria-label="Ansicht: Business oder Tech"', 'aria-label="Affichage : Business ou Tech"'),
 ('>Skip to content<', '>Vai al contenuto<', '>Zum Inhalt springen<', '>Aller au contenu<'),
 ('aria-label="Mohammad Shafaee, back to top"', 'aria-label="Mohammad Shafaee, torna su"', 'aria-label="Mohammad Shafaee, nach oben"', 'aria-label="Mohammad Shafaee, retour en haut"'),
 ('aria-label="Sections"', 'aria-label="Sezioni"', 'aria-label="Abschnitte"', 'aria-label="Sections"'),

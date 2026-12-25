@@ -476,6 +476,21 @@ dialog[open]{animation:din .45s var(--ease)}
 .gc{grid-template-columns:1fr}
 @media(min-width:901px){.gc{grid-template-columns:260px 1fr;gap:28px}.gct .gh1{font-size:clamp(36px,3.8vw,54px)}}
 @media(max-width:900px){.gct .gh1{font-size:clamp(40px,11vw,56px)}}
+.mode{display:inline-flex;padding:3px;border-radius:10px;border:1px solid var(--line2);background:var(--card);margin-bottom:22px;gap:2px}
+.mode button{display:flex;align-items:center;gap:6px;border:0;background:none;padding:6px 12px;border-radius:7px;font:500 13px var(--sans);color:var(--mute);transition:background .25s,color .25s}
+.mode button svg{width:14px;height:14px}
+.mode button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+@media(max-width:900px){.hero .mode{display:flex;width:fit-content;margin:0 auto 18px}}
+:root.biz .qq .qp{color:var(--acc)}
+:root.biz .qq{font-family:var(--sans);letter-spacing:-.03em;font-weight:600}
+.mode{display:inline-flex;align-items:center;gap:10px;padding:0;border:0;background:none}
+.ml{font:500 13px var(--sans);color:var(--mute);cursor:pointer;transition:color .25s}
+.ml.on{color:var(--ink)}
+.msw{position:relative;width:44px;height:24px;border-radius:12px;border:1px solid var(--line2);background:var(--card);padding:0;transition:background .3s,border-color .3s}
+.msw i{position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:var(--acc);transition:transform .35s var(--ease)}
+.msw[aria-checked=true] i{transform:translateX(20px)}
+.msw{background:var(--line2);border-color:transparent}
+:root.biz .qr{display:none}
 </style></head><body>
 <a class="sr" href="#main">Vai al contenuto</a>
 <header class="hd" id="hd"><div class="w">
@@ -495,7 +510,8 @@ dialog[open]{animation:din .45s var(--ease)}
 <section class="hero" id="top"><div class="w">
  <div class="hg">
   <div>
-      <div class="gc rv" id="gc">
+      <div class="mode rv"><span class="ml" data-mode="biz">Business</span><button class="msw" id="msw" type="button" role="switch" aria-checked="false" aria-label="Vista: Business o Tech"><i></i></button><span class="ml" data-mode="tech">Tech</span></div>
+   <div class="gc rv" id="gc">
     <svg class="gcs" viewBox="0 0 240 240" aria-hidden="true">
      <circle class="gpulse" cx="120" cy="120" r="44"/>
      <circle class="gring g3" cx="120" cy="120" r="112"/>
@@ -529,7 +545,7 @@ dialog[open]{animation:din .45s var(--ease)}
  </div>
 </div></section>
 
-<div class="qx" aria-hidden="true" data-q="SELECT * FROM experience WHERE company = &#x27;Danieli&#x27;;" data-r="1 riga · Danieli · gen 2025 – oggi"><div class="qs"><div class="w"><div class="qh">scorri per eseguire ↓</div><div class="qq"><span class="qp">$</span><span class="qt"></span><span class="caret"></span></div><div class="qr"></div></div></div></div>
+<div class="qx" aria-hidden="true" data-qb="Dove lavoro: Danieli, tra i primi 3 costruttori di impianti al mondo." data-q="SELECT * FROM experience WHERE company = &#x27;Danieli&#x27;;" data-r="1 riga · Danieli · gen 2025 – oggi"><div class="qs"><div class="w"><div class="qh">scorri per eseguire ↓</div><div class="qq"><span class="qp">$</span><span class="qt"></span><span class="caret"></span></div><div class="qr"></div></div></div></div>
 <div class="xp" id="experience"><div class="ph" aria-hidden="true"></div><div class="w">
  <div class="xh">
   <div>
@@ -549,13 +565,13 @@ dialog[open]{animation:din .45s var(--ease)}
  </div>
 </div></div>
 
-<div class="qx" aria-hidden="true" data-q="python builds.py --list --sort=impact" data-r="4 progetti trovati"><div class="qs"><div class="w"><div class="qh">scorri per eseguire ↓</div><div class="qq"><span class="qp">$</span><span class="qt"></span><span class="caret"></span></div><div class="qr"></div></div></div></div>
+<div class="qx" aria-hidden="true" data-qb="Cosa costruisco nel mio tempo libero." data-q="python builds.py --list --sort=impact" data-r="4 progetti trovati"><div class="qs"><div class="w"><div class="qh">scorri per eseguire ↓</div><div class="qq"><span class="qp">$</span><span class="qt"></span><span class="caret"></span></div><div class="qr"></div></div></div></div>
 <section id="work"><div class="w">
  <div class="shd"><div><p class="eb rv">Progetti scelti</p><h2 class="rv">Costruiti fuori dal lavoro.</h2></div></div>
  <div class="bento" id="bento"></div><div class="bdots" id="bdots" aria-hidden="true"></div>
 </div></section>
 
-<div class="qx" aria-hidden="true" data-q="git log --oneline --reverse" data-r="6 commit · Kabul → Venezia → Danieli"><div class="qs"><div class="w"><div class="qh">scorri per eseguire ↓</div><div class="qq"><span class="qp">$</span><span class="qt"></span><span class="caret"></span></div><div class="qr"></div></div></div></div>
+<div class="qx" aria-hidden="true" data-qb="Come sono arrivato qui: da Kabul a Venezia." data-q="git log --oneline --reverse" data-r="6 commit · Kabul → Venezia → Danieli"><div class="qs"><div class="w"><div class="qh">scorri per eseguire ↓</div><div class="qq"><span class="qp">$</span><span class="qt"></span><span class="caret"></span></div><div class="qr"></div></div></div></div>
 <section id="path"><div class="w">
  <div class="shd"><div><p class="eb rv">Percorso</p><h2 class="rv">Da Kabul a Venezia, fino all’industria dell’acciaio.</h2></div></div>
  <div class="tl" id="tl">
@@ -572,7 +588,7 @@ dialog[open]{animation:din .45s var(--ease)}
  </div>
 </div></section>
 
-<div class="qx" aria-hidden="true" data-q="skills.groupby(&quot;type&quot;).agg(list)" data-r="4 gruppi · solo competenze dimostrate"><div class="qs"><div class="w"><div class="qh">scorri per eseguire ↓</div><div class="qq"><span class="qp">$</span><span class="qt"></span><span class="caret"></span></div><div class="qr"></div></div></div></div>
+<div class="qx" aria-hidden="true" data-qb="Gli strumenti che uso, con le prove." data-q="skills.groupby(&quot;type&quot;).agg(list)" data-r="4 gruppi · solo competenze dimostrate"><div class="qs"><div class="w"><div class="qh">scorri per eseguire ↓</div><div class="qq"><span class="qp">$</span><span class="qt"></span><span class="caret"></span></div><div class="qr"></div></div></div></div>
 <section id="skills"><div class="w">
  <div class="shd"><div><p class="eb rv">Competenze</p><h2 class="rv">Uno stack con le prove.</h2></div></div>
  <div class="sk rv" id="sk"></div>
@@ -583,7 +599,7 @@ dialog[open]{animation:din .45s var(--ease)}
  </div>
 </div></section>
 
-<div class="qx" aria-hidden="true" data-q="SELECT name, issuer FROM certifications ORDER BY issued DESC;" data-r="4 righe"><div class="qs"><div class="w"><div class="qh">scorri per eseguire ↓</div><div class="qq"><span class="qp">$</span><span class="qt"></span><span class="caret"></span></div><div class="qr"></div></div></div></div>
+<div class="qx" aria-hidden="true" data-qb="Su cosa sono certificato." data-q="SELECT name, issuer FROM certifications ORDER BY issued DESC;" data-r="4 righe"><div class="qs"><div class="w"><div class="qh">scorri per eseguire ↓</div><div class="qq"><span class="qp">$</span><span class="qt"></span><span class="caret"></span></div><div class="qr"></div></div></div></div>
 <section id="certs"><div class="w">
  <div class="shd"><div><p class="eb rv">Certificazioni</p><h2 class="rv">Certificato sugli strumenti che uso.</h2></div></div>
  <div class="cg2">
@@ -594,7 +610,7 @@ dialog[open]{animation:din .45s var(--ease)}
  </div>
 </div></section>
 
-<div class="qx" aria-hidden="true" data-q="tree platform/ --layers --explain" data-r="9 layer · 4 fasi + 2 trasversali"><div class="qs"><div class="w"><div class="qh">scorri per eseguire ↓</div><div class="qq"><span class="qp">$</span><span class="qt"></span><span class="caret"></span></div><div class="qr"></div></div></div></div>
+<div class="qx" aria-hidden="true" data-qb="Come si costruisce una piattaforma dati pronta per l’AI." data-q="tree platform/ --layers --explain" data-r="9 layer · 4 fasi + 2 trasversali"><div class="qs"><div class="w"><div class="qh">scorri per eseguire ↓</div><div class="qq"><span class="qp">$</span><span class="qt"></span><span class="caret"></span></div><div class="qr"></div></div></div></div>
 <section id="architecture"><div class="w">
  <div class="shd"><div><p class="eb rv">Architettura</p><h2 class="rv">Come progetterei una piattaforma dati &amp; AI per il manifatturiero.</h2></div></div>
  <div class="arch rv">
@@ -604,13 +620,13 @@ dialog[open]{animation:din .45s var(--ease)}
  <p class="ahint rv">Un riferimento illustrativo, non un sistema aziendale.</p>
 </div></section>
 
-<div class="qx" aria-hidden="true" data-q="curl medium.com/@mohammad.shafaee | head -3" data-r="200 OK · 3 articoli su 7"><div class="qs"><div class="w"><div class="qh">scorri per eseguire ↓</div><div class="qq"><span class="qp">$</span><span class="qt"></span><span class="caret"></span></div><div class="qr"></div></div></div></div>
+<div class="qx" aria-hidden="true" data-qb="Di cosa scrivo." data-q="curl medium.com/@mohammad.shafaee | head -3" data-r="200 OK · 3 articoli su 7"><div class="qs"><div class="w"><div class="qh">scorri per eseguire ↓</div><div class="qq"><span class="qp">$</span><span class="qt"></span><span class="caret"></span></div><div class="qr"></div></div></div></div>
 <section id="writing"><div class="w">
  <div class="shd"><div><p class="eb rv">Articoli</p><h2 class="rv">Saggi su etica, tecnologia e crescita.</h2></div><a class="btn sm rv" href="https://medium.com/@mohammad.shafaee" target="_blank" rel="noopener">Tutti e 7 su Medium ↗</a></div>
  <div class="wr" id="wr"></div>
 </div></section>
 
-<div class="qx" aria-hidden="true" data-q="cat beyond_the_cv.md" data-r="endurance.md · 4 voci"><div class="qs"><div class="w"><div class="qh">scorri per eseguire ↓</div><div class="qq"><span class="qp">$</span><span class="qt"></span><span class="caret"></span></div><div class="qr"></div></div></div></div>
+<div class="qx" aria-hidden="true" data-qb="Chi sono fuori dal lavoro." data-q="cat beyond_the_cv.md" data-r="endurance.md · 4 voci"><div class="qs"><div class="w"><div class="qh">scorri per eseguire ↓</div><div class="qq"><span class="qp">$</span><span class="qt"></span><span class="caret"></span></div><div class="qr"></div></div></div></div>
 <section id="life"><div class="w">
  <div class="shd"><div><p class="eb rv">Oltre il CV</p><h2 class="rv">Resistenza, anche fuori dal lavoro.</h2></div><div class="rnav rv"><button class="ib" type="button" id="lp" aria-label="Precedente">←</button><button class="ib" type="button" id="ln" aria-label="Successivo">→</button></div></div>
  <div class="rail2" id="rail">
@@ -621,7 +637,7 @@ dialog[open]{animation:din .45s var(--ease)}
  </div>
 </div></section>
 
-<div class="qx" aria-hidden="true" data-q="momo.contact(topic=&quot;data&quot;)" data-r="canale aperto · scrivimi"><div class="qs"><div class="w"><div class="qh">scorri per eseguire ↓</div><div class="qq"><span class="qp">$</span><span class="qt"></span><span class="caret"></span></div><div class="qr"></div></div></div></div>
+<div class="qx" aria-hidden="true" data-qb="Parliamo." data-q="momo.contact(topic=&quot;data&quot;)" data-r="canale aperto · scrivimi"><div class="qs"><div class="w"><div class="qh">scorri per eseguire ↓</div><div class="qq"><span class="qp">$</span><span class="qt"></span><span class="caret"></span></div><div class="qr"></div></div></div></div>
 <section class="cta" id="contact"><div class="w">
  <p class="q rv">Dove sto andando: <b>diventare il punto di riferimento per l’AI nell’analytics manifatturiero.</b> Reporting legacy ricostruito su piattaforme dati moderne, con l’AI sopra, in sicurezza.</p>
  <h2 class="rv">Parliamo di dati.</h2>
@@ -891,15 +907,23 @@ addEventListener('keydown',ev=>{if((ev.metaKey||ev.ctrlKey)&&ev.key.toLowerCase(
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-cmd]');if(!b)return;if(cmd.open&&b.dataset.cmd!=='ask')cmd.close();doAct(b.dataset.cmd)});
 document.addEventListener('click',ev=>{const a=ev.target.closest('[data-t]');if(a)track(a.dataset.t)});
 
-/* ---------- scroll-driven queries ---------- */
-const QX=$$('.qx').map(el=>({el,q:el.dataset.q,t:el.querySelector('.qt'),h:el.querySelector('.qh'),last:-1}));
-QX.forEach(o=>{o.el.querySelector('.qr').textContent=o.el.dataset.r;if(RM){o.t.innerHTML=hlLine(o.q);o.el.classList.add('done')}});
+/* ---------- scroll-driven queries + business/tech mode ---------- */
+let MODE='biz';try{MODE=localStorage.getItem('ms-mode')||'biz'}catch(_){}
+const QX=$$('.qx').map(el=>({el,t:el.querySelector('.qt'),h:el.querySelector('.qh'),p:el.querySelector('.qp'),last:-1}));
+const qtext=o=>MODE==='tech'?o.el.dataset.q:o.el.dataset.qb;
+const qrender=(o,s)=>MODE==='tech'?hlLine(s):e(s);
+QX.forEach(o=>{o.el.querySelector('.qr').textContent=o.el.dataset.r});
 let qraf=0;function qtick(){qraf=0;const vh=innerHeight;for(const o of QX){const r=o.el.getBoundingClientRect();if(r.bottom<0||r.top>vh)continue;
- const span=r.height-vh,p=Math.max(0,Math.min(1,(vh*.35-r.top)/(span+vh*.35)));
- const n=Math.round(Math.max(0,Math.min(1,p/.62))*o.q.length);
- if(n!==o.last){o.last=n;o.t.innerHTML=hlLine(o.q.slice(0,n))}
- o.h.style.opacity=n?0:1;o.el.classList.toggle('done',p>.7);o.el.style.setProperty('--qp',p.toFixed(3))}}
-if(!RM){addEventListener('scroll',()=>{if(!qraf)qraf=requestAnimationFrame(qtick)},{passive:true});addEventListener('resize',qtick);qtick()}
+ const q=qtext(o),span=r.height-vh,p=RM?1:Math.max(0,Math.min(1,(vh*.35-r.top)/(span+vh*.35)));
+ const n=Math.round(Math.max(0,Math.min(1,p/.62))*q.length);
+ if(n!==o.last){o.last=n;o.t.innerHTML=qrender(o,q.slice(0,n))}
+ o.h.style.opacity=n?0:1;o.el.classList.toggle('done',p>.7)}}
+function setMode(m){MODE=m;try{localStorage.setItem('ms-mode',m)}catch(_){}root.classList.toggle('biz',m==='biz');
+ $$('.mode .ml').forEach(b=>b.classList.toggle('on',b.dataset.mode===m));const sw=$('msw');if(sw)sw.setAttribute('aria-checked',m==='tech');
+ QX.forEach(o=>{o.last=-1;o.p.textContent=m==='tech'?'$':'→';if(RM)o.t.innerHTML=qrender(o,qtext(o))});qtick()}
+document.addEventListener('click',ev=>{const b=ev.target.closest('.mode [data-mode]');const s=ev.target.closest('#msw');if(!b&&!s)return;const m=b?b.dataset.mode:(MODE==='tech'?'biz':'tech');setMode(m);track('mode-'+m)});
+setMode(MODE);
+addEventListener('scroll',()=>{if(!qraf)qraf=requestAnimationFrame(qtick)},{passive:true});addEventListener('resize',qtick);
 observeRv();onScroll();
 })();
 </script>

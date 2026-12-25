@@ -466,3 +466,18 @@ dialog[open]{animation:din .45s var(--ease)}
 .gc{grid-template-columns:1fr}
 @media(min-width:901px){.gc{grid-template-columns:260px 1fr;gap:28px}.gct .gh1{font-size:clamp(36px,3.8vw,54px)}}
 @media(max-width:900px){.gct .gh1{font-size:clamp(40px,11vw,56px)}}
+.mode{display:inline-flex;padding:3px;border-radius:10px;border:1px solid var(--line2);background:var(--card);margin-bottom:22px;gap:2px}
+.mode button{display:flex;align-items:center;gap:6px;border:0;background:none;padding:6px 12px;border-radius:7px;font:500 13px var(--sans);color:var(--mute);transition:background .25s,color .25s}
+.mode button svg{width:14px;height:14px}
+.mode button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+@media(max-width:900px){.hero .mode{display:flex;width:fit-content;margin:0 auto 18px}}
+:root.biz .qq .qp{color:var(--acc)}
+:root.biz .qq{font-family:var(--sans);letter-spacing:-.03em;font-weight:600}
+.mode{display:inline-flex;align-items:center;gap:10px;padding:0;border:0;background:none}
+.ml{font:500 13px var(--sans);color:var(--mute);cursor:pointer;transition:color .25s}
+.ml.on{color:var(--ink)}
+.msw{position:relative;width:44px;height:24px;border-radius:12px;border:1px solid var(--line2);background:var(--card);padding:0;transition:background .3s,border-color .3s}
+.msw i{position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:var(--acc);transition:transform .35s var(--ease)}
+.msw[aria-checked=true] i{transform:translateX(20px)}
+.msw{background:var(--line2);border-color:transparent}
+:root.biz .qr{display:none}

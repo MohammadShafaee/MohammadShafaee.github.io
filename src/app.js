@@ -187,14 +187,22 @@ addEventListener('keydown',ev=>{if((ev.metaKey||ev.ctrlKey)&&ev.key.toLowerCase(
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-cmd]');if(!b)return;if(cmd.open&&b.dataset.cmd!=='ask')cmd.close();doAct(b.dataset.cmd)});
 document.addEventListener('click',ev=>{const a=ev.target.closest('[data-t]');if(a)track(a.dataset.t)});
 
-/* ---------- scroll-driven queries ---------- */
-const QX=$$('.qx').map(el=>({el,q:el.dataset.q,t:el.querySelector('.qt'),h:el.querySelector('.qh'),last:-1}));
-QX.forEach(o=>{o.el.querySelector('.qr').textContent=o.el.dataset.r;if(RM){o.t.innerHTML=hlLine(o.q);o.el.classList.add('done')}});
+/* ---------- scroll-driven queries + business/tech mode ---------- */
+let MODE='biz';try{MODE=localStorage.getItem('ms-mode')||'biz'}catch(_){}
+const QX=$$('.qx').map(el=>({el,t:el.querySelector('.qt'),h:el.querySelector('.qh'),p:el.querySelector('.qp'),last:-1}));
+const qtext=o=>MODE==='tech'?o.el.dataset.q:o.el.dataset.qb;
+const qrender=(o,s)=>MODE==='tech'?hlLine(s):e(s);
+QX.forEach(o=>{o.el.querySelector('.qr').textContent=o.el.dataset.r});
 let qraf=0;function qtick(){qraf=0;const vh=innerHeight;for(const o of QX){const r=o.el.getBoundingClientRect();if(r.bottom<0||r.top>vh)continue;
- const span=r.height-vh,p=Math.max(0,Math.min(1,(vh*.35-r.top)/(span+vh*.35)));
- const n=Math.round(Math.max(0,Math.min(1,p/.62))*o.q.length);
- if(n!==o.last){o.last=n;o.t.innerHTML=hlLine(o.q.slice(0,n))}
- o.h.style.opacity=n?0:1;o.el.classList.toggle('done',p>.7);o.el.style.setProperty('--qp',p.toFixed(3))}}
-if(!RM){addEventListener('scroll',()=>{if(!qraf)qraf=requestAnimationFrame(qtick)},{passive:true});addEventListener('resize',qtick);qtick()}
+ const q=qtext(o),span=r.height-vh,p=RM?1:Math.max(0,Math.min(1,(vh*.35-r.top)/(span+vh*.35)));
+ const n=Math.round(Math.max(0,Math.min(1,p/.62))*q.length);
+ if(n!==o.last){o.last=n;o.t.innerHTML=qrender(o,q.slice(0,n))}
+ o.h.style.opacity=n?0:1;o.el.classList.toggle('done',p>.7)}}
+function setMode(m){MODE=m;try{localStorage.setItem('ms-mode',m)}catch(_){}root.classList.toggle('biz',m==='biz');
+ $$('.mode .ml').forEach(b=>b.classList.toggle('on',b.dataset.mode===m));const sw=$('msw');if(sw)sw.setAttribute('aria-checked',m==='tech');
+ QX.forEach(o=>{o.last=-1;o.p.textContent=m==='tech'?'$':'→';if(RM)o.t.innerHTML=qrender(o,qtext(o))});qtick()}
+document.addEventListener('click',ev=>{const b=ev.target.closest('.mode [data-mode]');const s=ev.target.closest('#msw');if(!b&&!s)return;const m=b?b.dataset.mode:(MODE==='tech'?'biz':'tech');setMode(m);track('mode-'+m)});
+setMode(MODE);
+addEventListener('scroll',()=>{if(!qraf)qraf=requestAnimationFrame(qtick)},{passive:true});addEventListener('resize',qtick);
 observeRv();onScroll();
 })();
