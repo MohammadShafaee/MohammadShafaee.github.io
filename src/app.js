@@ -74,6 +74,11 @@ setTimeout(()=>play(0),700);
 /* ---------- work ---------- */
 const pipeHTML=p=>`<div class="pp">${p.map((n,i)=>`${i?`<span class="pa" style="--i:${i}"></span>`:''}<div class="pn">${e(n[0])}<small>${e(n[1])}</small></div>`).join('')}</div>`;
 $('bento').innerHTML=W.map((w,i)=>`<button class="tile ${w.cls||''} rv" style="--rd:${i}" type="button" data-cs="${i}" id="w${i}">${w.media?`<div class="tm">${w.media}</div>`:`<div class="tm pp2">${pipeHTML(w.pipe)}</div>`}<div class="tb"><div class="tk"><span class="dot"></span>${e(w.cat)}</div><h3>${e(w.t)}</h3><p>${e(w.d)}</p><div class="kpis">${w.kp.map(k=>`<span>${e(k)}</span>`).join('')}</div><span class="more">${UI.read} <i>→</i></span></div></button>`).join('');
+{const bn=$('bento'),bd=$('bdots'),n=W.length;bd.innerHTML=W.map((_,i)=>`<button type="button" data-b="${i}"></button>`).join('')+`<span id="bcnt"></span>`;
+ const cur=()=>{const t=bn.querySelector('.tile');return t?Math.round(bn.scrollLeft/(t.offsetWidth+12)):0};
+ const upd=()=>{const i=Math.min(n-1,cur());$$('button',bd).forEach((b,j)=>b.classList.toggle('on',j===i));$('bcnt').textContent=`${i+1} / ${n}`};
+ bn.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});
+ bd.addEventListener('click',ev=>{const b=ev.target.closest('[data-b]');if(b){const t=bn.querySelector('.tile');bn.scrollTo({left:+b.dataset.b*(t.offsetWidth+12),behavior:'smooth'})}});upd()}
 $('bento').addEventListener('pointermove',ev=>{const t=ev.target.closest('.tile');if(!t)return;const r=t.getBoundingClientRect();t.style.setProperty('--mx',ev.clientX-r.left+'px');t.style.setProperty('--my',ev.clientY-r.top+'px')});
 const openDlg=d=>{d.showModal();const s=d.querySelector('.sheet');if(s)s.scrollTop=0};
 function openCase(i){const w=W[i];

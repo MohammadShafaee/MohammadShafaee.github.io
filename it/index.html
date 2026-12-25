@@ -120,7 +120,7 @@ section{padding:112px 0 0}
 .more{margin-top:6px;font-size:14px;font-weight:500;display:inline-flex;align-items:center;gap:6px}
 .more i{font-style:normal;transition:transform .3s var(--ease)}.tile:hover .more i{transform:translateX(4px)}
 .wide{flex-direction:row!important}.wide .tb{flex:1;justify-content:center}.wide .pipe{flex:1.25;padding:24px;display:flex;align-items:center;border-left:1px solid var(--line);background:var(--card2)}
-@media(max-width:900px){.bento{grid-template-columns:1fr}.tile,.tile.big,.tile.wide{grid-column:auto;grid-row:auto}.tile.big .tb{display:flex}.wide{flex-direction:column!important}.wide .pipe{border-left:0;border-top:1px solid var(--line)}}
+@media(max-width:900px){.bento{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:24px;margin:0 -24px;padding:4px 24px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}.bento::-webkit-scrollbar{display:none}.bento .tile{flex:0 0 86%;scroll-snap-align:start;transform:none!important}.tile,.tile.big,.tile.wide{grid-column:auto;grid-row:auto}.tile.big .tb{display:flex}.wide{flex-direction:column!important}.wide .pipe{border-left:0;border-top:1px solid var(--line)}}
 /* pipeline */
 .pp{display:flex;flex-wrap:wrap;gap:6px;align-items:center;width:100%}
 .pn{border:1px solid var(--line2);background:var(--card);border-radius:10px;padding:7px 10px;font-size:13px;font-weight:500;line-height:1.25}
@@ -387,6 +387,8 @@ dialog[open]{animation:din .45s var(--ease)}
 .lmenu a{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:9px;text-decoration:none;font-size:14.5px}
 .lmenu a:hover{background:var(--bg2)}.lmenu a[aria-current]{color:var(--acct)}.lmenu a span{margin-left:auto;font:11.5px var(--mono);color:var(--mute)}
 @media(max-width:480px){#theme{display:none}.brand span:last-child{font-size:15px}.hd .w{gap:10px}}
+.bdots{display:none}
+@media(max-width:900px){.bdots{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:16px}.bdots button{width:8px;height:8px;border-radius:4px;border:0;padding:0;background:var(--line2);transition:width .35s var(--ease),background .35s}.bdots button.on{width:22px;background:var(--acc)}.bdots span{font:500 12px var(--mono);color:var(--mute);margin-left:8px;min-width:34px}}
 </style></head><body>
 <a class="sr" href="#main">Vai al contenuto</a>
 <header class="hd" id="hd"><div class="w">
@@ -430,7 +432,7 @@ dialog[open]{animation:din .45s var(--ease)}
 <div class="qx" aria-hidden="true" data-q="python builds.py --list --sort=impact" data-r="4 progetti trovati"><div class="qs"><div class="w"><div class="qh">scorri per eseguire ↓</div><div class="qq"><span class="qp">$</span><span class="qt"></span><span class="caret"></span></div><div class="qr"></div></div></div></div>
 <section id="work"><div class="w">
  <div class="shd"><div><p class="eb rv">Progetti scelti</p><h2 class="rv">Costruiti fuori dal lavoro, per imparare in fretta e testare idee.</h2></div><p class="lede rv" style="max-width:38ch;margin:0">Ogni progetto ha un case study: architettura, risultati, decisioni e cosa si rompe ancora.</p></div>
- <div class="bento" id="bento"></div>
+ <div class="bento" id="bento"></div><div class="bdots" id="bdots" aria-hidden="true"></div>
 </div></section>
 
 <div class="qx" aria-hidden="true" data-q="SELECT * FROM experience WHERE company = &#x27;Danieli&#x27;;" data-r="1 riga · Danieli · gen 2025 – oggi"><div class="qs"><div class="w"><div class="qh">scorri per eseguire ↓</div><div class="qq"><span class="qp">$</span><span class="qt"></span><span class="caret"></span></div><div class="qr"></div></div></div></div>
@@ -675,6 +677,11 @@ setTimeout(()=>play(0),700);
 /* ---------- work ---------- */
 const pipeHTML=p=>`<div class="pp">${p.map((n,i)=>`${i?`<span class="pa" style="--i:${i}"></span>`:''}<div class="pn">${e(n[0])}<small>${e(n[1])}</small></div>`).join('')}</div>`;
 $('bento').innerHTML=W.map((w,i)=>`<button class="tile ${w.cls||''} rv" style="--rd:${i}" type="button" data-cs="${i}" id="w${i}">${w.media?`<div class="tm">${w.media}</div>`:`<div class="tm pp2">${pipeHTML(w.pipe)}</div>`}<div class="tb"><div class="tk"><span class="dot"></span>${e(w.cat)}</div><h3>${e(w.t)}</h3><p>${e(w.d)}</p><div class="kpis">${w.kp.map(k=>`<span>${e(k)}</span>`).join('')}</div><span class="more">${UI.read} <i>→</i></span></div></button>`).join('');
+{const bn=$('bento'),bd=$('bdots'),n=W.length;bd.innerHTML=W.map((_,i)=>`<button type="button" data-b="${i}"></button>`).join('')+`<span id="bcnt"></span>`;
+ const cur=()=>{const t=bn.querySelector('.tile');return t?Math.round(bn.scrollLeft/(t.offsetWidth+12)):0};
+ const upd=()=>{const i=Math.min(n-1,cur());$$('button',bd).forEach((b,j)=>b.classList.toggle('on',j===i));$('bcnt').textContent=`${i+1} / ${n}`};
+ bn.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});
+ bd.addEventListener('click',ev=>{const b=ev.target.closest('[data-b]');if(b){const t=bn.querySelector('.tile');bn.scrollTo({left:+b.dataset.b*(t.offsetWidth+12),behavior:'smooth'})}});upd()}
 $('bento').addEventListener('pointermove',ev=>{const t=ev.target.closest('.tile');if(!t)return;const r=t.getBoundingClientRect();t.style.setProperty('--mx',ev.clientX-r.left+'px');t.style.setProperty('--my',ev.clientY-r.top+'px')});
 const openDlg=d=>{d.showModal();const s=d.querySelector('.sheet');if(s)s.scrollTop=0};
 function openCase(i){const w=W[i];

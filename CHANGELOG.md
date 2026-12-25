@@ -16,6 +16,7 @@ Every version is saved as its own branch on GitHub, so any of them can be restor
 | v10 | `version-10` | AI twin: FAQ-only (no free-text guessing), WhatsApp button with pre-filled message, copy-email button |
 | v11 | `version-11` | 5 hero KPIs (4+ years Python, 4 builds), smaller stack logos, thesis card under the degree, Danieli results as swipe carousel, shorter copy (KPI labels, demo caption, project cards without bullets), shorter manifesto scroll |
 | v12 | `version-12` | Recruiter-proof pass: soft-skill adjectives replaced by "Proof, not adjectives"; skills without proof hidden; Danieli cut to 5 first-person cards incl. PL/SQL to PySpark migration (90+ procedures); "a project that went wrong" story; Eurodisplay rewritten with what I actually did |
+| v25 | 2026-12-25 | Projects: swipe carousel on phones with dots and counter (grid kept on desktop) | `version-25` |
 | v24 | 2026-12-18 | Ontology / data mesh: "took part in" instead of "designed/built", all 4 languages | `version-24` |
 | v23 | 2026-12-17 | Languages back: /it/ /de/ /fr/ pages with flag menu + ⌘K, auto-pick from browser or ?lang=, choice remembered. Technical terms kept in English | `version-23` |
 | v22 | 2026-12-17 | Thesis card uses a cropped seal thumbnail; architecture layers open in a sheet with prev/next | `version-22` |

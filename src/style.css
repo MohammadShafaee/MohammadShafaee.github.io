@@ -110,7 +110,7 @@ section{padding:112px 0 0}
 .more{margin-top:6px;font-size:14px;font-weight:500;display:inline-flex;align-items:center;gap:6px}
 .more i{font-style:normal;transition:transform .3s var(--ease)}.tile:hover .more i{transform:translateX(4px)}
 .wide{flex-direction:row!important}.wide .tb{flex:1;justify-content:center}.wide .pipe{flex:1.25;padding:24px;display:flex;align-items:center;border-left:1px solid var(--line);background:var(--card2)}
-@media(max-width:900px){.bento{grid-template-columns:1fr}.tile,.tile.big,.tile.wide{grid-column:auto;grid-row:auto}.tile.big .tb{display:flex}.wide{flex-direction:column!important}.wide .pipe{border-left:0;border-top:1px solid var(--line)}}
+@media(max-width:900px){.bento{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:24px;margin:0 -24px;padding:4px 24px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}.bento::-webkit-scrollbar{display:none}.bento .tile{flex:0 0 86%;scroll-snap-align:start;transform:none!important}.tile,.tile.big,.tile.wide{grid-column:auto;grid-row:auto}.tile.big .tb{display:flex}.wide{flex-direction:column!important}.wide .pipe{border-left:0;border-top:1px solid var(--line)}}
 /* pipeline */
 .pp{display:flex;flex-wrap:wrap;gap:6px;align-items:center;width:100%}
 .pn{border:1px solid var(--line2);background:var(--card);border-radius:10px;padding:7px 10px;font-size:13px;font-weight:500;line-height:1.25}
@@ -377,3 +377,5 @@ dialog[open]{animation:din .45s var(--ease)}
 .lmenu a{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:9px;text-decoration:none;font-size:14.5px}
 .lmenu a:hover{background:var(--bg2)}.lmenu a[aria-current]{color:var(--acct)}.lmenu a span{margin-left:auto;font:11.5px var(--mono);color:var(--mute)}
 @media(max-width:480px){#theme{display:none}.brand span:last-child{font-size:15px}.hd .w{gap:10px}}
+.bdots{display:none}
+@media(max-width:900px){.bdots{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:16px}.bdots button{width:8px;height:8px;border-radius:4px;border:0;padding:0;background:var(--line2);transition:width .35s var(--ease),background .35s}.bdots button.on{width:22px;background:var(--acc)}.bdots span{font:500 12px var(--mono);color:var(--mute);margin-left:8px;min-width:34px}}
