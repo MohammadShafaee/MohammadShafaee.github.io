@@ -379,3 +379,12 @@ dialog[open]{animation:din .45s var(--ease)}
 @media(max-width:480px){#theme{display:none}.brand span:last-child{font-size:15px}.hd .w{gap:10px}}
 .bdots{display:none}
 @media(max-width:900px){.bdots{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:16px}.bdots button{width:8px;height:8px;border-radius:4px;border:0;padding:0;background:var(--line2);transition:width .35s var(--ease),background .35s}.bdots button.on{width:22px;background:var(--acc)}.bdots span{font:500 12px var(--mono);color:var(--mute);margin-left:8px;min-width:34px}}
+.sg{display:block;padding:0}
+.sgh{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;padding:20px 0;text-align:left;font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.sgh em{font-style:normal;font-size:11px;border:1px solid var(--line2);border-radius:999px;padding:1px 7px}
+.sgh i{margin-left:auto;width:9px;height:9px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translate(-2px,-2px);transition:transform .35s var(--ease)}
+.sg.open .sgh i{transform:rotate(-135deg)}.sg.open .sgh{color:var(--ink)}
+.sgb{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--ease)}.sg.open .sgb{grid-template-rows:1fr}
+.sgb>.cl{overflow:hidden;padding:0 2px}.sg.open .sgb>.cl{padding-bottom:22px}
+.si{display:inline-grid;place-items:center;width:14px;height:14px;flex:none}.si svg,.si img{width:14px;height:14px;object-fit:contain}
+.si svg[stroke]{color:var(--mute)}

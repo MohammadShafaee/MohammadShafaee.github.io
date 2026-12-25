@@ -100,6 +100,7 @@ $('acc').addEventListener('click',ev=>{const b=ev.target.closest('.ai>button');i
 const XTECH={src:["SAP","Oracle","MES","JDBC","Key Vault"],brz:["Auto Loader","Delta Lake","PySpark"],slv:["PySpark","Delta MERGE","Data-quality checks"],gld:["Spark SQL","Delta Lake"],sem:["Metric Views","Ontology","Unity Catalog"],bi:["Power BI","DAX","Star schema"],ai:["Copilot Studio","Databricks Genie","Tool calling","RAG"],sec:["Private Endpoints","VNet","Key Vault","Entra ID","Managed identity"],ops:["Git","Azure DevOps","pytest","Asset Bundles"]};
 const XFILE={src:"ingest_sap.py",brz:"bronze.py",slv:"silver.py",gld:"gold.sql",sem:"metric_view.yaml",bi:"measures.dax",ai:"agent_tools.py",sec:"network.sh",ops:"azure-pipelines.yml"};
 const XCODE=__XCODE__;
+__ICONS__
 const ORDER=['src','brz','slv','gld','sem','bi','ai','sec','ops'];
 const ly=k=>`<button class="ly" type="button" data-l="${k}" id="ly-${k}"><b>${e(XN[k][0])}</b><small>${e(XSUB[k])}</small></button>`;
 $('dgi').innerHTML=`<svg class="wire" id="wire" aria-hidden="true"></svg><div class="col"><small>1 · INGEST</small>${ly('src')}</div><div class="col med"><small>2 · MEDALLION</small>${['brz','slv','gld'].map(ly).join('')}</div><div class="col"><small>3 · SEMANTIC</small>${ly('sem')}</div><div class="col"><small>4 · CONSUME</small>${ly('bi')}${ly('ai')}</div><div class="rail"><small>CROSS-CUTTING · EVERY LAYER</small>${ly('sec')}${ly('ops')}</div>`;
@@ -122,7 +123,9 @@ new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){wires();setTimeout(wi
 /* ---------- skills ---------- */
 const USE={};const add=(k,lab,go,src)=>{(USE[k]=USE[k]||[]).push({lab,go,src})};
 D.forEach((d,i)=>d.k.forEach(k=>add(k,d.t,'dan'+i,'Danieli')));W.forEach((w,i)=>w.k.forEach(k=>add(k,w.t,'w'+i,UI.own)));
-$('sk').innerHTML=Object.entries(HARD).map(([g,ks])=>{const kk=ks.filter(k=>USE[k]);return kk.length?`<div class="sr2"><h3>${e(g)}</h3><div class="cl">${kk.map(k=>`<button class="ch" type="button" data-sk="${e(k)}" aria-expanded="false">${e(k)}<sup>${USE[k].length}</sup></button>`).join('')}</div></div>`:''}).join('');
+const icon=k=>ICO[k]?`<span class="si">${ICO[k]}</span>`:'';
+$('sk').innerHTML=Object.entries(HARD).map(([g,ks],gi)=>{const kk=ks.filter(k=>USE[k]);return kk.length?`<div class="sr2 sg${gi<2?' open':''}"><button class="sgh" type="button" aria-expanded="${gi<2}"><span>${e(g)}</span><em>${kk.length}</em><i aria-hidden="true"></i></button><div class="sgb"><div class="cl">${kk.map(k=>`<button class="ch" type="button" data-sk="${e(k)}" aria-expanded="false">${icon(k)}${e(k)}<sup>${USE[k].length}</sup></button>`).join('')}</div></div></div>`:''}).join('');
+$('sk').addEventListener('click',ev=>{const h=ev.target.closest('.sgh');if(!h)return;const g=h.parentElement,o=!g.classList.contains('open');g.classList.toggle('open',o);h.setAttribute('aria-expanded',o);track('skills-group')});
 let pop=null;const closePop=()=>{if(pop){pop.remove();pop=null;$$('.ch[aria-expanded=true]').forEach(b=>b.setAttribute('aria-expanded','false'))}};
 $('sk').addEventListener('click',ev=>{const b=ev.target.closest('[data-sk]');if(!b)return;const was=b.getAttribute('aria-expanded')==='true';closePop();if(was)return;
  b.setAttribute('aria-expanded','true');pop=document.createElement('div');pop.className='pop';pop.setAttribute('role','dialog');

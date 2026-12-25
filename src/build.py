@@ -22,7 +22,7 @@ def build(lang):
             if en not in body:
                 raise SystemExit(f'[{lang}] missing in body: {en[:70]}')
             body = body.replace(en, tr)
-    js = app0.replace('__TX__', rd(f'tx_{lang}.js')).replace('__XCODE__', xcode)
+    js = app0.replace('__TX__', rd(f'tx_{lang}.js')).replace('__XCODE__', xcode).replace('__ICONS__', rd('icons.js'))
     title, desc = HEAD[lang]
     alts = ''.join(f'<link rel="alternate" hreflang="{l}" href="{URL[l]}">' for l in LANGS) + f'<link rel="alternate" hreflang="x-default" href="{URL["en"]}">'
     head = f'''<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
